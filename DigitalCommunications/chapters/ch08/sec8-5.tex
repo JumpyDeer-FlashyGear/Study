@@ -1,0 +1,35 @@
+\section{Coded Modulation, Interleaving and Joint Coding}
+\label{sec:8.5}
+
+Coding works best when it is designed together with the modulation, the channel and the source.
+
+\textbf{Textbook:} Goldsmith, Sec.~8.9, 8.10 and 8.12.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain the idea of coded modulation;
+    \item size an interleaver for a fading channel; and
+    \item explain joint source and channel coding.
+\end{itemize}
+
+\subsection*{Coded Modulation}
+\label{subsec:8.5.1}
+
+Instead of using more bandwidth, add the redundant bit by using a larger constellation. \textbf{Trellis-coded modulation} splits the constellation into subsets of well-separated points (\emph{set partitioning}); the code protects the choice of subset. It gains 3--6 dB without extra bandwidth. Most modern systems use \textbf{bit-interleaved coded modulation}: a binary code, an interleaver and Gray-labelled QAM.
+
+\subsection*{Interleaving}
+\label{subsec:8.5.2}
+
+A deep fade destroys many bits in a row. An \textbf{interleaver} writes coded symbols into a table row by row and sends them column by column, so that a burst becomes scattered single errors after de-interleaving. The spread must exceed the coherence time, and it adds delay.
+
+\begin{examplebox}{Example 1 (Interleaver Size)}
+A link runs at 19.2 ksymbol/s with \(f_D = 50\) Hz.
+
+\medskip
+\(T_c \approx 0.38/50 = 7.6\) ms, or about 146 symbols. Neighbouring code symbols should be sent at least 146 symbols apart, so the table needs at least 146 rows. With 10 columns it holds 1460 symbols and adds about 76 ms at each end. For a slow walker with \(f_D = 2\) Hz, the same design would need 25 times more delay.
+\end{examplebox}
+
+\subsection*{Joint Source and Channel Coding}
+\label{subsec:8.5.3}
+
+Shannon's \textbf{separation theorem} says that compression and error protection can be designed separately without loss, if blocks may be arbitrarily long and the channel is known. With short delays or changing channels this no longer holds. Then it pays to protect important bits more (\emph{unequal error protection}), for instance the headers or coarse layers of a video.

@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[exFrame, thick] (-0.5,0) -- (11,0);
+\draw[very thick] (0,0) -- (0,3) node[above] {TX};
+\draw[very thick] (10,0) -- (10,1.5) node[above] {RX};
+\draw[flow, primaryColor] (0,3) -- node[above] {direct path, length $l$} (10,1.5);
+\draw[flow, rmkFrame] (0,3) -- (6.667,0) -- (10,1.5);
+\node[rmkFrame, above] at (3.2,0.3) {reflected path $x+x'$};
+\node[left] at (0,1.5) {$h_t$};
+\node[right] at (10,0.75) {$h_r$};
+\draw[<->, >={Stealth}] (0,-0.5) -- node[below] {distance $d$} (10,-0.5);
+\end{tikzpicture}
+\end{document}

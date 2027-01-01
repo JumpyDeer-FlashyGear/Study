@@ -1,0 +1,53 @@
+\section{Passband Modulation}
+\label{sec:4.4}
+
+Passband modulation puts the information on the amplitude, phase or frequency of a carrier.
+
+\textbf{Textbook:} Goldsmith, Sec.~5.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe PAM, PSK, QAM and FSK;
+    \item use Gray labelling; and
+    \item compare data rate, energy and robustness.
+\end{itemize}
+
+\subsection*{The Main Families}
+\label{subsec:4.4.1}
+
+\begin{itemize}
+    \item \textbf{M-PAM:} \(M\) amplitudes on one basis function.
+    \item \textbf{M-PSK:} \(M\) equally spaced phases with constant energy. It tolerates nonlinear amplifiers.
+    \item \textbf{M-QAM:} amplitudes on both basis functions. It packs more bits for the same energy but needs a linear amplifier.
+    \item \textbf{M-FSK:} \(M\) different frequencies. It uses more bandwidth but little power.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch04-constellations.pdf}
+
+\textbf{Figure 4.3:} Three constellations.
+\end{center}
+
+With \textbf{Gray labelling}, neighbouring points differ in one bit, so the most common symbol error causes only one bit error.
+
+\textbf{\(\pi/4\)-QPSK} (used in VDES) rotates the QPSK constellation by \(45^\circ\) on every second symbol. The signal never jumps through zero, which eases the amplifier's task. \textbf{Differential} PSK puts the bits on the phase \emph{change}, so the receiver needs no absolute phase reference, at a cost of up to about 3 dB.
+
+\subsection*{Energy and Distance}
+\label{subsec:4.4.2}
+
+Error probability is set mainly by the smallest distance \(d_{\min}\) compared with the noise.
+
+\begin{examplebox}{Example 1 (8-PSK and 16-QAM)}
+Both have average energy \(E_s\).
+
+\medskip
+\textbf{8-PSK:} \(d_{\min} = 2\sqrt{E_s}\sin(\pi/8) = 0.765\sqrt{E_s}\).
+
+\textbf{16-QAM:} with coordinates \(\pm d/2,\pm 3d/2\), the average energy is \(E_s = 2.5\,d^2\), so \(d_{\min} = 0.632\sqrt{E_s}\).
+
+16-QAM carries one bit more, yet its points are only \(20\log_{10}(0.765/0.632) = 1.7\) dB closer.
+\end{examplebox}
+
+\begin{examplebox}{Example 2 (VDES Rates)}
+A 100 kHz VDE-TER channel runs at 76.8 ksymbol/s. 16-QAM gives \(4\times76.8 = 307.2\) kbit/s before coding, and \(230.4\) kbit/s with a rate \(3/4\) code, ignoring burst overheads.
+\end{examplebox}

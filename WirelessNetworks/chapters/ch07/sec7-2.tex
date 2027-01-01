@@ -1,0 +1,48 @@
+\section{Splitting the Connection}
+\label{sec:7.2}
+
+TCP acknowledges data from end to end. This guarantees reliability, but every acknowledgement arrives at least one full RTT after its data. \textbf{TCP Split} shortens that loop by ending the TCP connection at the access points.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe the split architecture and its protocol layers;
+    \item explain the two reasons for the speed-up; and
+    \item compute the rate of each segment and the end-to-end bottleneck.
+\end{itemize}
+
+\begin{definitionbox}{TCP Split (Performance Enhancing Proxy)}
+The path is cut into three connections: TCP from the sender to AP1, a \textbf{Satellite Transport Protocol (STP)}, a specialised Selective Repeat ARQ, from AP1 to AP2, and TCP from AP2 to the receiver.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch07-split.pdf}
+
+\textbf{Figure 7.2:} Protocol layers with a split connection.
+\end{center}
+
+\subsection*{Why It Helps}
+\label{subsec:7.2.1}
+
+The sender now receives acknowledgements from AP1 after \(\mathrm{RTT}_{w1}\ll\mathrm{RTT_{tot}}\). Therefore:
+\begin{itemize}
+    \item the same window allows a much higher rate; and
+    \item the window grows much sooner, since slow start doubles it once per (short) round (Figure~7.3).
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/ch07-ladder.pdf}
+
+\textbf{Figure 7.3:} A shorter loop gives more rounds in the same time.
+\end{center}
+
+The end-to-end rate is that of the slowest of the three connections:
+\[
+R_{\mathrm{split}}=\min\bigl\{R_{w1},\,R_{\mathrm{STP}},\,R_{w2}\bigr\}.
+\]
+STP must keep the satellite pipe full, which needs a window of at least \(B_{\mathrm{sat}}\,\mathrm{RTT_{sat}}\) bits.
+
+\begin{examplebox}{Example 1 (Removing the Bottleneck)}
+With the values of Section~\ref{sec:7.1}, each wired connection allows \(8\times64\times1024/0.05=10.5\) Mbit/s. STP needs a window of \(960\,000/8192=118\) segments, rounded up. The satellite rate of 2 Mbit/s now limits the transfer, up from 0.9 Mbit/s: a gain of 2.2.
+
+Reaching a window of 64 from 1 takes six doublings: \(6\times580=3.48\) s end to end, but \(6\times50=0.3\) s when split.
+\end{examplebox}

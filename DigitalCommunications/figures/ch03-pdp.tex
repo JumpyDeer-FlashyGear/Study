@@ -1,0 +1,12 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=6cm, xlabel={Delay $\tau$ [$\mu$s]}, ylabel={Relative power}, ymin=0, ymax=1.15, xmin=-0.4, xmax=4]
+\addplot+[ycomb, primaryColor, very thick, mark=*, mark options={fill=primaryColor}] coordinates {(0,1) (1,0.501) (3,0.1)};
+\draw[rmkFrame, thick, dashed] (axis cs:0.5,0) -- node[right, pos=0.85] {mean delay} (axis cs:0.5,1.15);
+\end{axis}
+\end{tikzpicture}
+\end{document}

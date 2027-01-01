@@ -1,0 +1,83 @@
+\section{Modelling SR-ARQ: Counting Rounds}
+\label{sec:5.3}
+
+The question is how many frames it takes to deliver all \(K\) PDUs of one TCP packet.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item state the assumptions of the model;
+    \item set up the recursion for the number of unresolved PDUs; and
+    \item carry out the recursion by hand for a small case.
+\end{itemize}
+
+\subsection*{Rounds and Assumptions}
+\label{subsec:5.3.1}
+
+In \textbf{round}~1 all \(K\) PDUs are sent in one frame. In each later round, only the lost ones are sent again (Figure~5.3). A PDU is \textbf{resolved} once it is received correctly.
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/ch05-rounds-frames.pdf}
+
+\textbf{Figure 5.3:} Three rounds for a packet of five PDUs.
+\end{center}
+
+The model assumes that:
+\begin{enumerate}
+    \item a whole TCP packet is sent within a single frame;
+    \item the channel stays in one state, G or B, for the whole frame;
+    \item the link layer handles one TCP packet at a time. Real systems interleave several; simulations showed that this simplification is accurate; and
+    \item PDU errors within a frame are independent, given the channel state.
+\end{enumerate}
+
+\subsection*{The Recursion}
+\label{subsec:5.3.2}
+
+\begin{definitionbox}{State Function}
+\(\Psi(i,k,c)\) is the probability that, after round \(i\), \(k\) PDUs are still unresolved and the channel during round \(i\) was in state \(c\).
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 1 (Recursion for SR-ARQ)}
+For round 1,
+\[
+\Psi(1,k,c)=\pi_c\binom{K}{k}P_{ec}^{\,k}(1-P_{ec})^{K-k}.
+\]
+For \(i>1\),
+\[
+\Psi(i,k,c)=\sum_{c'\in\{G,B\}}\sum_{r=k}^{K}\Psi(i-1,r,c')\,P_{c'c}\;g(r-k,r,c),
+\]
+where
+\[
+g(x,r,c)=\binom{r}{x}P_{ec}^{\,r-x}(1-P_{ec})^{x}
+\]
+is the probability that exactly \(x\) of \(r\) resent PDUs get through in state \(c\).
+\end{theorembox}
+
+Read the recursion from the inside out: start with \(r\) unresolved PDUs and channel \(c'\), move the channel to \(c\), then let \(r-k\) of them succeed (Figure~5.4).
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/ch05-transition.pdf}
+
+\textbf{Figure 5.4:} One step of the recursion.
+\end{center}
+
+\begin{examplebox}{Example 2 (Two PDUs, Two Rounds)}
+Let \(K=2\), \(P_{eG}=0.1\), \(P_{eB}=0.5\) and \(P_{GB}=P_{BG}=0.2\).
+
+\textbf{Round 1.} With \(\pi_c=0.5\):
+\[
+\Psi(1,2,G)=0.005,\;\; \Psi(1,1,G)=0.09,\;\; \Psi(1,2,B)=0.125,\;\; \Psi(1,1,B)=0.25 .
+\]
+
+\textbf{Move the channel.} Let \(A(k,c)=\sum_{c'}\Psi(1,k,c')P_{c'c}\):
+\[
+A(2,G)=0.029,\;\; A(1,G)=0.122,\;\; A(2,B)=0.101,\;\; A(1,B)=0.218 .
+\]
+
+\textbf{Round 2.}
+\begin{align*}
+\Psi(2,2,G)&=0.029\,(0.1)^2=0.00029,\\
+\Psi(2,1,G)&=0.029\,(2)(0.1)(0.9)+0.122\,(0.1)=0.01742,\\
+\Psi(2,2,B)&=0.101\,(0.5)^2=0.02525,\\
+\Psi(2,1,B)&=0.101\,(0.5)+0.218\,(0.5)=0.1595 .
+\end{align*}
+\end{examplebox}

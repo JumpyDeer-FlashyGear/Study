@@ -1,0 +1,40 @@
+\section{The Diversity--Multiplexing Trade-off}
+\label{sec:7.4}
+
+Antennas can buy reliability or rate, but not the most of both at once.
+
+\textbf{Textbook:} Goldsmith, Sec.~10.5.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item define multiplexing and diversity gain at high SNR; and
+    \item read and use the optimal trade-off curve.
+\end{itemize}
+
+\subsection*{Definitions}
+\label{subsec:7.4.1}
+
+A scheme has \textbf{multiplexing gain} \(r\) if its rate grows as \(r\log_2\rho\), and \textbf{diversity gain} \(d\) if its error probability falls as \(\rho^{-d}\).
+
+\begin{theorembox}{Theorem 1 (Optimal Trade-off)}
+For independent Rayleigh fading and long enough codewords, the best diversity at integer \(r\) is
+\[
+d^*(r) = (M_t-r)(M_r-r),\qquad 0\le r\le\min(M_t,M_r),
+\]
+with straight lines between these points.
+\end{theorembox}
+
+\begin{center}
+\includegraphics{figures/ch07-dmt.pdf}
+
+\textbf{Figure 7.2:} Optimal trade-off curves.
+\end{center}
+
+A practical system picks its point by need: more streams when the channel is good, more diversity when it is poor or delay is tight.
+
+\begin{examplebox}{Example 2 (A \(2\times 2\) Link)}
+The optimal curve goes through \((r,d) = (0,4), (1,1), (2,0)\).
+
+\medskip
+Alamouti coding with a constellation growing with SNR gets \(d = 4(1-r)\) for \(r\le1\): optimal at \(r=0\), but it can never exceed one symbol per channel use. Sending independent streams reaches \(r=2\) but with less diversity.
+\end{examplebox}

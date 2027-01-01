@@ -1,0 +1,99 @@
+\section{The Two-State Model and Exact Transitions}
+\label{sec:3.3}
+
+Two states, Good and Bad, are often enough to capture bursts of errors. This section builds that model, computes its transitions exactly, and shows how to compare a model with measurements.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item build a two-state channel model;
+    \item write the exact transition probabilities using the bivariate Rayleigh density; and
+    \item measure the gap between two distributions with the Kullback--Leibler divergence.
+\end{itemize}
+
+\subsection*{The Two-State Channel}
+\label{subsec:3.3.1}
+
+One threshold \(\gamma_{\mathrm{th}}\) splits the SNR into Good (\(\ge\gamma_{\mathrm{th}}\)) and Bad. If the slot is short, the SNR is nearly constant within it, and errors in a slot can be treated as independent. This is the \textbf{block-fading} model.
+
+\begin{center}
+\includegraphics{figures/ch03-two-state.pdf}
+
+\textbf{Figure 3.3:} The Good/Bad chain.
+\end{center}
+
+With equally likely states,
+\[
+P[\gamma<\gamma_{\mathrm{th}}] = 1-e^{-\gamma_{\mathrm{th}}/\gamma_0}=\tfrac12
+\;\Rightarrow\;
+\gamma_{\mathrm{th}} = \gamma_0\ln 2 .
+\]
+The transitions are
+\[
+P_{GB} = \frac{N(\gamma_{\mathrm{th}})T}{\pi_G},\qquad
+P_{BG} = \frac{N(\gamma_{\mathrm{th}})T}{\pi_B},\qquad
+P_{GG}=1-P_{GB},\qquad P_{BB}=1-P_{BG}.
+\]
+The number of slots spent in a state before leaving it is on average one over the exit probability, so the mean error burst lasts about \(1/P_{BG}\) slots.
+
+The state error rates follow from Theorem~3 of Section~\ref{sec:3.2}:
+\[
+P_{eG} = \frac{1}{\pi_G}\int_{\gamma_{\mathrm{th}}}^{\infty}p_\Gamma(x)P_{\mathrm{PDU}}(x)\,dx,
+\qquad
+P_{eB} = \frac{1}{\pi_B}\int_0^{\gamma_{\mathrm{th}}}p_\Gamma(x)P_{\mathrm{PDU}}(x)\,dx .
+\]
+
+\begin{examplebox}{Example 1 (Good/Bad Model)}
+Let \(\gamma_0=10\), \(f_m=10\) Hz, \(T=1\) ms, BPSK and \(\ell=1000\) bits.
+
+\medskip
+\textbf{Solution.} \(\gamma_{\mathrm{th}}=6.93\), \(N=10.43\) s\(^{-1}\), so \(P_{GB}=P_{BG}=0.0209\). Bursts last about 48 slots.
+Numerical integration gives \(P_{eG}=0.0083\) and \(P_{eB}=0.81\): the errors are concentrated in the Bad state.
+\end{examplebox}
+
+\subsection*{Exact Transition Probabilities}
+\label{subsec:3.3.2}
+
+The crossing-rate formula is an approximation. The exact method looks at the envelope at two instants \(T\) apart, \(r_1=|g(t_1)|\) and \(r_2=|g(t_1+T)|\), normalised so that \(\mathrm E[r^2]=1\). Since \(\gamma = \gamma_0 r^2\), the SNR threshold becomes the envelope threshold \(a=\sqrt{\gamma_{\mathrm{th}}/\gamma_0}\).
+
+\begin{definitionbox}{Bivariate Rayleigh Density}
+\[
+f(r_1,r_2) = \frac{4r_1r_2}{1-\rho^2}\exp\!\left(-\frac{r_1^2+r_2^2}{1-\rho^2}\right)I_0\!\left(\frac{2r_1r_2\rho}{1-\rho^2}\right),
+\quad \rho = J_0(2\pi f_mT),
+\]
+where \(I_0\) is the modified Bessel function of order zero. The value \(\rho\) measures how much the channel remembers after \(T\) seconds.
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 2 (Exact Transitions)}
+\[
+P_{GB} = \frac{1}{\pi_G}\int_a^{\infty}\!\!\int_0^{a}f(r_1,r_2)\,dr_2\,dr_1,
+\qquad
+P_{BG} = \frac{1}{\pi_B}\int_0^{a}\!\!\int_a^{\infty}f(r_1,r_2)\,dr_2\,dr_1 .
+\]
+\end{theorembox}
+
+Each is the probability of the pair of states divided by the probability of the starting state (Bayes' rule). The same integrals over other intervals give any \(K\)-state chain.
+For Example~1, \(\rho=0.99901\) and numerical integration gives \(P_{GB}=0.0209\), matching the approximation.
+
+\subsection*{Comparing Distributions}
+\label{subsec:3.3.3}
+
+\begin{definitionbox}{Kullback--Leibler Divergence}
+\[
+D_{\mathrm{KL}}(p\,\|\,q) = \sum_i p_i\log_2\frac{p_i}{q_i}.
+\]
+It measures how badly \(q\) approximates the true distribution \(p\), in bits. It is zero when \(p=q\), and it is not symmetric.
+\end{definitionbox}
+
+It is never negative. \emph{Jensen's inequality} says \(f(\mathrm E[X])\le\mathrm E[f(X)]\) for convex \(f\), and \(-\log_2\) is convex, so
+\[
+D_{\mathrm{KL}} = \mathrm E_p\!\left[-\log_2\frac{q}{p}\right] \ge -\log_2\mathrm E_p\!\left[\frac{q}{p}\right] = -\log_2\sum_i q_i = 0 .
+\]
+
+\begin{examplebox}{Example 3 (Divergence)}
+For \(p=(0.9,0.1)\) and \(q=(0.8,0.2)\):
+\[
+D_{\mathrm{KL}} = 0.9\log_2\tfrac{0.9}{0.8}+0.1\log_2\tfrac{0.1}{0.2} = 0.053 \text{ bit}.
+\]
+\end{examplebox}
+
+Rossi, Badia and Zorzi (2006) used it to compare packet delay distributions from Markov models with simulation. Treating errors as independent was clearly poor, two channel states helped a lot, and going beyond about 10 states of their expanded model gave no further gain.

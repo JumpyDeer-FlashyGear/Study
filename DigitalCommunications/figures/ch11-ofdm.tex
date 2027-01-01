@@ -1,0 +1,16 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node (x) at (0,0) {$X[i]$};
+\node[blk] (i) at (2.2,0) {IFFT};
+\node[blk] (cp) at (5,0) {Add cyclic\\prefix};
+\node[blk] (ch) at (8.2,0) {Channel\\$h[n]$, noise};
+\node[blk] (rm) at (8.2,-2.3) {Remove cyclic\\prefix};
+\node[blk] (f) at (5,-2.3) {FFT};
+\node[blk] (eq) at (2.2,-2.3) {Divide by\\$H[i]$};
+\node (o) at (0,-2.3) {$\hat X[i]$};
+\draw[flow] (x) -- (i); \draw[flow] (i) -- (cp); \draw[flow] (cp) -- (ch); \draw[flow] (ch) -- (rm);
+\draw[flow] (rm) -- (f); \draw[flow] (f) -- (eq); \draw[flow] (eq) -- (o);
+\end{tikzpicture}
+\end{document}

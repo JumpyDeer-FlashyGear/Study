@@ -1,0 +1,121 @@
+\section{Complexity, Code Length and Comparison}
+\label{sec:4.5}
+
+Decoding costs time and battery. A good scheme needs high throughput at an affordable complexity.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute the expected decoding time of each scheme;
+    \item explain when splitting a code block helps; and
+    \item choose a scheme and code rate for given channel conditions.
+\end{itemize}
+
+\subsection*{Decoding Time per Segment}
+\label{subsec:4.5.1}
+
+Let \(T_d(e)\) be the time to decode a segment with \(e\) symbol errors (measured by experiment). It grows almost linearly up to \(e=t\). Beyond that the decoder gives up, so the time drops and then stays flat.
+
+\begin{center}
+\includegraphics{figures/ch04-decoding.pdf}
+
+\textbf{Figure 4.4:} Shape of the decoding time (schematic).
+\end{center}
+
+Averaging over the number of errors,
+\[
+\hat C_d = \sum_{e=0}^{N}\binom{N}{e}P_S^e(1-P_S)^{N-e}\,T_d(e).
+\]
+
+\subsection*{Complexity of the Three Schemes}
+\label{subsec:4.5.2}
+
+First step analysis applies again. The header error rate does not appear, because a packet with a bad header is never RS-decoded.
+
+\begin{theorembox}{Theorem 1 (Expected Decoding Time per Packet)}
+\[
+\mathrm E[C_d^{\mathrm I}] = \frac{\hat C_d}{1-P_T},
+\qquad
+\mathrm E[C_d^{\mathrm{II}}(M)] = \frac{M\hat C_d}{p_{0,0}(M)} .
+\]
+For type III, let \(C(f)\) be the decoding time until \(f\) failed segments all stop failing:
+\[
+C(f) = \frac{f\,\hat C_d+\sum_{x=1}^{f-1}\sum_{e=0}^{f-x}p_{e,x}(f)\,C(x)}{1-P_F^f},
+\]
+\[
+\mathrm E[C_d^{\mathrm{III}}(M)] = \frac{M\hat C_d+\sum_{f=1}^{M}\sum_{e=0}^{M-f}p_{e,f}(M)\,C(f)}{1-\sum_{f=1}^{M}p_{0,f}(M)B(f)-\sum_{f=0}^{M-1}\sum_{e=1}^{M-f}p_{e,f}(M)} .
+\]
+\end{theorembox}
+
+With \(C_e\) the encoding time of one block (independent of channel errors), the total time per useful bit is
+\[
+\mathrm E[C_{\mathrm{tot}}] = \frac{MC_e+\mathrm E[C_d(M)]}{MKb-C},
+\]
+with \(M=1\) for type I.
+
+\begin{examplebox}{Example 2 (Decoding Time)}
+Suppose, for illustration, \(\hat C_d = 200\,\mu\)s, \(C_e=100\,\mu\)s, \(M=6\), the (255,229) code and \(P_T=0.1\) with \(P_E\approx0\).
+
+\medskip
+\textbf{Type II.} \(6\cdot200/0.9^6 = 2258\,\mu\)s, so the total is \((600+2258)/10800 = 0.26\,\mu\)s per bit.
+
+\textbf{Type III.} Each segment is resent on its own until it decodes, so the decoding time is \(6\cdot200/0.9 = 1333\,\mu\)s and the total is \(0.18\,\mu\)s per bit.
+\end{examplebox}
+
+\subsection*{Does a Longer Code Help?}
+\label{subsec:4.5.3}
+
+Compare (a) one \((N,K)\) block with (b) two independent \((N/2,K/2)\) blocks, which have the same rate. Block (a) corrects \(t=\lfloor (N-K)/2\rfloor\) errors anywhere. Each block in (b) corrects only \(t'=\lfloor (N-K)/4\rfloor\).
+
+\begin{itemize}
+    \item If there are \(e\le t\) errors in total, (a) always succeeds, but (b) fails a block that gets more than \(t'\) of them.
+    \item If \(e>t\), (a) always fails, but (b) may still save one block.
+\end{itemize}
+
+With \(P_e(n,k)\) the block error probability, the mean number of information symbols recovered is
+\[
+\text{(a) } K\bigl(1-P_e(N,K)\bigr),
+\qquad
+\text{(b) } K\bigl(1-P_e(N/2,K/2)\bigr).
+\]
+
+\begin{examplebox}{Example 3 (One Block or Two)}
+Compare (10,6) with two (5,3) blocks.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(P_S\) & (a) symbols recovered & (b) symbols recovered\\
+\midrule
+0.1 & 5.58 & 5.51\\
+0.4 & 1.00 & 2.02\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch04-split.pdf}
+
+\textbf{Figure 4.5:} Long codes win below a threshold error rate, short codes above it.
+\end{center}
+
+This is why, at equal rate, type II with short segments can beat type I when the channel is very noisy.
+
+\subsection*{Performance Summary}
+\label{subsec:4.5.4}
+
+\begin{center}
+\includegraphics{figures/ch04-harq1.pdf}
+
+\textbf{Figure 4.6:} HARQ-I moves the throughput drop to higher error rates than plain ARQ.
+\end{center}
+
+\begin{itemize}
+    \item A lower code rate tolerates more errors but lowers the flat part of the curve.
+    \item At a fixed rate, a smaller \(N\) wastes more on headers; changing \(N\) alone gives little control.
+    \item HARQ-III is best in both throughput and complexity, but needs extra bookkeeping to resend individual segments.
+    \item HARQ-I and II have similar throughput, and which one is ahead depends on the error rate. HARQ-II needs less computation because its codewords are shorter.
+\end{itemize}
+
+\textbf{Adaptive HARQ} changes the code rate with the channel. For HARQ-I, the set called RS-I-1 is chosen for the highest throughput, and RS-I-2 for lower complexity.
+Choi and Shin prefer adaptive HARQ-II as the practical compromise.

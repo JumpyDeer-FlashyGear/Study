@@ -1,0 +1,13 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[ax] (0,0) -- (9,0) node[below] {symbol errors $e$};
+\draw[ax] (0,0) -- (0,4.2) node[left] {$T_d(e)$};
+\draw[very thick, primaryColor] (0,0.5) -- (0.4,1.2) -- (5,3.5);
+\draw[very thick, primaryColor] (5.2,2.3) -- (8.5,2.3);
+\draw[dashed] (5,0) node[below] {$t$} -- (5,3.5);
+\node[above] at (2.3,2.6) {corrects the errors};
+\node[above] at (7,2.3) {gives up (failure)};
+\end{tikzpicture}
+\end{document}

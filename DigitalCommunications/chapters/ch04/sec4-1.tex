@@ -1,0 +1,62 @@
+\section{The Communication Chain and VDES}
+\label{sec:4.1}
+
+A digital link turns bits into a radio wave and back again. This section shows the whole chain, then a real system that uses it.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item name each block of a digital communication system and its job;
+    \item describe the VHF Data Exchange System (VDES) and its spectrum; and
+    \item compute the data rate and symbol energy of a VDES waveform.
+\end{itemize}
+
+\subsection*{The Chain}
+\label{subsec:4.1.1}
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{figures/ch04-chain.pdf}
+
+\textbf{Figure 4.1:} A digital communication system.
+\end{center}
+
+\begin{itemize}
+    \item The \textbf{source coder} removes needless repetition from the data; the decoder restores it.
+    \item The \textbf{channel coder} adds structured extra bits so that errors can be corrected.
+    \item The \textbf{modulator} maps groups of bits to waveforms; the demodulator decides which waveform was sent.
+    \item The radio stages move the signal to the carrier frequency and amplify it, and do the reverse at the receiver.
+\end{itemize}
+
+Digital transmission is used because errors can be detected and corrected, data can be compressed and encrypted, and one design can carry voice, images and files.
+
+\subsection*{VDES and Its Spectrum}
+\label{subsec:4.1.2}
+
+VDES is the maritime data system defined in Recommendation ITU-R M.2092. It uses the VHF maritime band, 156.025--162.025 MHz, and has these parts:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Part & Purpose & Modulation\\
+\midrule
+AIS & position reports (161.975, 162.025 MHz) & GMSK, 9.6 kbit/s\\
+ASM & short messages (161.950, 162.000 MHz) & \(\pi/4\)-QPSK\\
+VDE-TER & data between ships and shore & \(\pi/4\)-QPSK, 8-PSK, 16-QAM\\
+VDE-SAT & data via satellites & BPSK, QPSK, 8-PSK, 16-QAM\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+VDE channels are 25, 50 or 100 kHz wide on land, with symbol rates of 19.2, 38.4 and 76.8 ksymbol/s. The satellite link uses forward error correction (turbo codes, Section~\ref{sec:8.4}) and, for its weakest links, spreading (Section~\ref{sec:12.1}). Access is time-divided: each minute has 2250 slots of 26.67 ms, shared with AIS, which always has priority.
+
+A VHF wave is about 1.9 m long. It travels far over the sea and can reach low-orbit satellites with simple ship antennas, but the band is narrow, so spectrum must be used carefully.
+
+\begin{examplebox}{Example 1 (A Very Robust Satellite Downlink)}
+The waveform SAT-MCS-0.50-2 carries 312 information bits in a burst of 392 ms, at 4200 symbol/s, and needs a carrier-to-noise-density ratio \(C/N_0 = 31.6\) dBHz.
+
+\medskip
+\textbf{Data rate.} \(312/0.392 = 796\) bit/s.
+
+\textbf{Energy per symbol.} \(E_s/N_0 = C/N_0 - 10\log_{10}R_s = 31.6 - 36.2 = -4.6\) dB (the standard lists \(-4.5\) dB).
+
+The signal is weaker than the noise in each symbol. A rate \(1/4\) code and a spreading factor of 8 make it decodable.
+\end{examplebox}

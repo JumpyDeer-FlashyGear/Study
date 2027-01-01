@@ -1,0 +1,72 @@
+\section{Shadowing and Outage}
+\label{sec:1.3}
+
+Two receivers at the same distance usually see different powers, because different obstacles stand in the way. Shadowing models this spread statistically.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe log-normal shadowing and combine it with path loss;
+    \item estimate the shadowing variance from measurements; and
+    \item compute the probability of outage and the margin needed to meet a target.
+\end{itemize}
+
+\subsection*{Log-Normal Shadowing}
+\label{subsec:1.3.1}
+
+Measurements show that the ratio \(\psi = P_t/P_r\) due to obstacles is \textbf{log-normal}: its value in dB is Gaussian. With \(\xi = 10/\ln 10\) and \(\mu\), \(\sigma\) the mean and standard deviation of \(\psi_{\mathrm{dB}}\),
+\[
+p(\psi) = \frac{\xi}{\sqrt{2\pi}\,\sigma\,\psi}\exp\!\left(-\frac{(10\log_{10}\psi-\mu)^2}{2\sigma^2}\right), \quad \psi>0.
+\]
+Changing variable to \(\psi_{\mathrm{dB}} = 10\log_{10}\psi\) (and multiplying by the derivative \(d\psi/d\psi_{\mathrm{dB}} = \psi/\xi\)) gives an ordinary Gaussian density.
+
+\begin{definitionbox}{Combined Path Loss and Shadowing}
+\[
+\left(\frac{P_r}{P_t}\right)_{\!\mathrm{dB}} = K_{\mathrm{dB}} - 10\gamma\log_{10}\frac{d}{d_0} - \psi_{\mathrm{dB}},
+\qquad \psi_{\mathrm{dB}}\sim\mathcal{N}(0,\sigma^2).
+\]
+Path loss gives the average, and shadowing varies the power around it.
+\end{definitionbox}
+
+In linear units the same statement reads \(g(t) = g_{\mathrm{PL}}(t)\,g_{\mathrm{SH}}(t)\), with \(g_{\mathrm{SH}} = 10^{\sigma x(t)/10}\) and \(x(t)\) a zero-mean, unit-variance Gaussian process.
+Note that for a signal amplitude gain \(a(t)\), the power gain is \(a^2(t)\).
+
+\subsection*{Estimating the Variance}
+\label{subsec:1.3.2}
+
+To estimate the shadowing variance, average the squared gaps between data and fitted model:
+\[
+\sigma^2 = \frac{1}{n}\sum_{i=1}^{n}\bigl(M_i - M_{\mathrm{model}}(d_i)\bigr)^2 .
+\]
+
+\begin{examplebox}{Example 1 (Variance)}
+For the five measurements of Section~\ref{sec:1.2}, with \(\gamma=3.71\), the gaps are \(-1.38, 4.78, 4.54, -4.30, -1.60\) dB. Hence \(\sigma^2 = 13.29\ \mathrm{dB}^2\) and \(\sigma = 3.65\) dB.
+\end{examplebox}
+
+\subsection*{Outage Probability}
+\label{subsec:1.3.3}
+
+\begin{definitionbox}{Outage}
+A link is in \textbf{outage} when the received power is below the minimum \(P_{\min}\) needed for acceptable performance.
+\end{definitionbox}
+
+The Gaussian tail function is \(Q(z) = P[X>z] = \tfrac12\operatorname{erfc}(z/\sqrt2)\) for \(X\sim\mathcal N(0,1)\), and \(Q(-z)=1-Q(z)\).
+
+\begin{theorembox}{Theorem 2 (Outage with Path Loss and Shadowing)}
+Let \(\bar P_r(d) = P_t + K_{\mathrm{dB}} - 10\gamma\log_{10}(d/d_0)\) be the mean received power in dBm. Then
+\[
+p_{\mathrm{out}}(P_{\min},d) = P[P_r(d)<P_{\min}] = Q\!\left(\frac{\bar P_r(d) - P_{\min}}{\sigma}\right).
+\]
+\end{theorembox}
+
+The difference \(\bar P_r - P_{\min}\) is the \textbf{fading margin}: the larger it is, the rarer the outage.
+
+\begin{examplebox}{Example 3 (Outage)}
+Using the fitted model, \(P_t = 10\) dBm, \(d=150\) m and \(P_{\min}=-110.5\) dBm, find the outage probability.
+
+\medskip
+\textbf{Solution.} \(\bar P_r = 10 - 112.3 = -102.3\) dBm, so
+\[
+p_{\mathrm{out}} = Q\!\left(\frac{-102.3+110.5}{3.65}\right) = Q(2.26) \approx 0.012 .
+\]
+About 1.2\% of the locations at 150 m are in outage.
+\end{examplebox}

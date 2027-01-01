@@ -1,0 +1,43 @@
+\section{OTFS and AFDM}
+\label{sec:11.5}
+
+At high speed, Doppler destroys OFDM orthogonality. Two newer modulations are designed for channels that spread in both delay and Doppler.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe the delay--Doppler grid of OTFS and its resolution;
+    \item describe the chirp subcarriers of AFDM; and
+    \item choose the main parameters for a given channel.
+\end{itemize}
+
+\subsection*{OTFS}
+\label{subsec:11.5.1}
+
+\textbf{Orthogonal time frequency space} (OTFS) places symbols on a grid of delays and Doppler shifts. A transform (the inverse symplectic finite Fourier transform) spreads each symbol over the whole time--frequency block, after which an OFDM-like modulator sends it. Every symbol therefore sees all the fading of the block, and the channel looks almost constant and sparse on the grid.
+
+\begin{definitionbox}{Grid Resolution}
+With \(M\) subcarriers of spacing \(\Delta f\) and \(N\) symbols of length \(T = 1/\Delta f\),
+\[
+\Delta\tau = \frac{1}{M\Delta f},
+\qquad
+\Delta\nu = \frac{1}{NT}.
+\]
+\end{definitionbox}
+
+\subsection*{AFDM}
+\label{subsec:11.5.2}
+
+\textbf{Affine frequency division multiplexing} (AFDM) uses \emph{chirps} as subcarriers: signals whose frequency changes steadily with time. It is built from an FFT and two chirp multiplications, with parameters \(c_1\) and \(c_2\). It needs a chirp-adjusted cyclic prefix. With \(c_1\) matched to the largest Doppler shift, the receiver can tell apart paths that differ in delay or Doppler, which gives full diversity. With \(c_1=c_2=0\) it becomes OFDM.
+
+For whole-number Doppler shifts up to \(\alpha_{\max}\) subcarrier spacings and delays up to \(l_{\max}\) samples, one uses
+\[
+c_1 = \frac{2\alpha_{\max}+1}{2N},
+\]
+and requires \((l_{\max}+1)(2\alpha_{\max}+1)\le N\).
+
+\begin{examplebox}{Example 1 (Sizing Both)}
+\textbf{OTFS.} With \(M = 512\), \(\Delta f = 15\) kHz and \(N = 128\), \(\Delta\tau = 130\) ns and \(\Delta\nu = 117\) Hz. With only \(N = 14\) symbols, \(\Delta\nu\) would be 1.07 kHz: a fine Doppler resolution needs a long block.
+
+\medskip
+\textbf{AFDM.} With \(N = 256\), \(\alpha_{\max} = 2\) and \(l_{\max} = 8\): \(c_1 = 5/512\), and \(9\times5 = 45\le256\), so the paths can be separated.
+\end{examplebox}

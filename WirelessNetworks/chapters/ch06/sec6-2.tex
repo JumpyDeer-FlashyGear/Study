@@ -1,0 +1,48 @@
+\section{Long Fat Networks and the Cubic Window}
+\label{sec:6.2}
+
+The \textbf{bandwidth-delay product (BDP)}, capacity times RTT, is the amount of data that must be in flight to keep a path busy. When it is large, Reno's one segment per RTT is far too slow.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item quantify why Reno wastes capacity on large BDP paths;
+    \item write the CUBIC window function and compute \(K\); and
+    \item explain the concave and convex parts of the curve.
+\end{itemize}
+
+\begin{examplebox}{Example 1 (Recovering on a 10 Gbit/s Path)}
+Let \(\mathrm{RTT}=100\) ms and segments of 1250 bytes. The BDP is \(10^{10}\times0.1/10^4=100\,000\) segments. Starting from a window of 50\,000, Reno needs 50\,000 round-trip times, that is 5000 s or about 1.4 hours, to fill the path. A single loss in that time sends it back.
+\end{examplebox}
+
+\subsection*{The Idea of CUBIC}
+\label{subsec:6.2.1}
+
+CUBIC makes the window a function of the \emph{time since the last loss}, not of the number of round-trip times. It grows quickly when far below the window at which the loss happened, slows down near it, and speeds up again beyond it.
+
+\begin{definitionbox}{CUBIC Window Function}
+With \(W_{\max}\) the window when the last loss occurred and \(t\) the time since then,
+\[
+W(t)=C\,(t-K)^3+W_{\max},\qquad K=\sqrt[3]{\frac{b\,W_{\max}}{C}} .
+\]
+\(C\) sets how aggressive the growth is. The lecture uses \(b=0.2\) and \(C=0.4\).
+\end{definitionbox}
+
+\(K\) follows from the starting point: right after the loss \(W(0)=(1-b)W_{\max}\), so \(CK^3=bW_{\max}\). \(K\) is the time needed to climb back to \(W_{\max}\) if nothing else is lost. The lecture also calls it \(T\).
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/ch06-cubic.pdf}
+
+\textbf{Figure 6.2:} CUBIC window for \(W_{\max}=100\), \(b=0.2\), \(C=0.4\).
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Concave part} (\(t<K\)): fast recovery that levels off near the point where trouble occurred, which avoids many losses at once.
+    \item \textbf{Plateau} (\(t\approx K\)): the window hardly changes while the path is well used.
+    \item \textbf{Convex part} (\(t>K\)): no loss at \(W_{\max}\) suggests that more capacity is free, so the sender probes faster and faster.
+\end{itemize}
+
+Older variants used only convex growth, which pushes hardest exactly where the path saturates.
+
+\begin{examplebox}{Example 2 (Using Newly Freed Capacity)}
+\(\mathrm{RTT}=50\) ms. Capacity rises from 2000 to 3000 segments while the window is at 2000. Reno needs 1000 rounds, or 50 s. For CUBIC on its plateau, \(0.4\,(t-K)^3=1000\) gives \(t-K=13.6\) s.
+\end{examplebox}

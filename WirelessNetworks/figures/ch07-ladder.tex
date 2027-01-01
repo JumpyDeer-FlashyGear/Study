@@ -1,0 +1,10 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x/\n in {0/Sender, 4/Receiver, 7.5/Sender, 9/AP1, 11.5/Receiver} {\draw[thick] (\x,0) node[above] {\n} -- (\x,-6.6);}
+\foreach \y in {0,-3} {\draw[flow, primaryColor] (0,\y) -- (4,\y-1.5); \draw[flow, rmkFrame] (4,\y-1.5) -- (0,\y-3);}
+\foreach \y in {0,-0.9,-1.8,-2.7,-3.6,-4.5} {\draw[flow, primaryColor] (7.5,\y) -- (9,\y-0.45); \draw[flow, rmkFrame] (9,\y-0.45) -- (7.5,\y-0.9);}
+\node at (2,-7) {end to end: 2 rounds}; \node at (9.5,-7) {split: 6 rounds in less time};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\section{Pulse Shaping}
+\label{sec:4.5}
+
+Rectangular pulses spread energy far into neighbouring channels. Smoother pulses keep it inside, if they do not disturb each other.
+
+\textbf{Textbook:} Goldsmith, Sec.~5.5.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item state the Nyquist condition for no inter-symbol interference;
+    \item use the raised cosine pulse; and
+    \item compute the bandwidth of a shaped signal.
+\end{itemize}
+
+\subsection*{The Nyquist Criterion}
+\label{subsec:4.5.1}
+
+Let \(p(t)\) be the pulse after both transmit and receive filters. Sampling at multiples of \(T_s\) sees no interference from other symbols if \(p(0)=1\) and \(p(kT_s)=0\) for \(k\ne0\). In frequency,
+\[
+\sum_{n}P\!\left(f+\frac{n}{T_s}\right) = T_s .
+\]
+
+\begin{definitionbox}{Raised Cosine Pulse}
+Its spectrum is flat for \(|f|\le(1-\beta)/(2T_s)\), falls as a half cosine up to \((1+\beta)/(2T_s)\), and is zero beyond. The \textbf{roll-off} \(\beta\in[0,1]\) sets the excess bandwidth. A passband signal occupies
+\[
+B = (1+\beta)R_s .
+\]
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figures/ch04-rc.pdf}
+
+\textbf{Figure 4.4:} Raised cosine spectra.
+\end{center}
+
+A larger \(\beta\) uses more bandwidth, but the pulse tails die faster and timing errors matter less. The filter is normally split into a \textbf{root raised cosine} at each end, so that the receive filter is also the matched filter.
+
+\begin{examplebox}{Example 1 (Checking VDES Bandwidths)}
+ASM uses 9.6 ksymbol/s with \(\beta = 0.35\), so \(B = 1.35\times9.6 = 13.0\) kHz.
+
+\medskip
+The satellite waveforms use 33.6 ksymbol/s with \(\beta = 0.25\), so \(B = 1.25\times33.6 = 42\) kHz inside a 50 kHz channel.
+
+Both match the signal bandwidths listed in the standard.
+\end{examplebox}

@@ -1,0 +1,57 @@
+\section{Combined Path Loss and Shadowing}
+\label{sec:2.2}
+
+Path loss gives the average and shadowing gives the spread around it. Together they set how much of a cell is covered.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.7.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item fit a path loss exponent and shadowing spread to measurements; and
+    \item compute the covered fraction of a circular cell.
+\end{itemize}
+
+\subsection*{The Combined Model}
+\label{subsec:2.2.1}
+
+\[
+P_{r,\mathrm{dBm}} = P_{t,\mathrm{dBm}} + K_{\mathrm{dB}} - 10\gamma\log_{10}\frac{d}{d_0} + \psi_{\mathrm{dB}}.
+\]
+
+Given measured gains \(M(d_i)\) in dB, choose \(\gamma\) to minimise the sum of squared errors between \(M(d_i)\) and the model. The variance of the remaining errors estimates \(\sigma^2\).
+
+\begin{examplebox}{Example 1 (Fitting a Model)}
+With \(K_{\mathrm{dB}}=-40\) and \(d_0=1\) m, gains of \(-72, -101, -109, -122\) dB are measured at \(10, 50, 100, 200\) m.
+
+\medskip
+Let \(x_i = 10\log_{10}d_i\) and \(y_i = M(d_i) - K_{\mathrm{dB}}\). The model says \(y_i = -\gamma x_i\), and the best fit is
+\[
+\gamma = -\frac{\sum_i x_i y_i}{\sum_i x_i^2} = 3.51 .
+\]
+The errors \(y_i + \gamma x_i\) are \(3.07, -1.41, 1.15, -1.29\) dB. The mean of their squares is \(3.61\), so \(\sigma \approx 1.9\) dB.
+\end{examplebox}
+
+\subsection*{Cell Coverage Area}
+\label{subsec:2.2.2}
+
+Because of shadowing, the edge of a cell is not a clean circle. The \textbf{coverage area} \(C\) is the expected fraction of a disc of radius \(R\) where \(P_r \ge P_{\min}\).
+
+\begin{theorembox}{Theorem 2 (Coverage Area)}
+\[
+C = Q(a) + \exp\!\left(\frac{2-2ab}{b^2}\right) Q\!\left(\frac{2-ab}{b}\right),
+\]
+\[
+a = \frac{P_{\min}-\bar P_r(R)}{\sigma},
+\qquad
+b = \frac{10\gamma\log_{10}e}{\sigma}.
+\]
+\end{theorembox}
+
+It follows from averaging \(1-p_{\mathrm{out}}(r)\) over all points of the disc. If the mean power at the edge equals \(P_{\min}\), then \(a=0\) and the edge is covered only half the time, yet \(C\) is well above one half because inner points are stronger.
+
+\begin{examplebox}{Example 3 (Coverage of a 100 m Cell)}
+Use Example~2 of Section~\ref{sec:2.1} with \(R = 100\) m.
+
+\medskip
+\(a = (-90+80)/6 = -1.667\) and \(b = 35\times0.4343/6 = 2.533\). Theorem~2 gives \(C = 0.988\). Only 95\% of the edge is covered, but almost 99\% of the whole area.
+\end{examplebox}

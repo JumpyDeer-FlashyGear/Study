@@ -1,0 +1,65 @@
+\section{The CUBIC Algorithm}
+\label{sec:6.3}
+
+The sender applies the cubic curve step by step, one acknowledgement at a time.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item carry out the actions taken on a loss and on each acknowledgement;
+    \item decide which of the three regions the sender is in; and
+    \item state how a real implementation differs from the lecture.
+\end{itemize}
+
+\subsection*{On a Loss}
+\label{subsec:6.3.1}
+
+When three duplicate acknowledgements signal a loss, record \(W_{\max}=\mathrm{cwnd}\), set \(\mathrm{cwnd}=(1-b)W_{\max}\) and restart the clock at \(t=0\). Fast retransmit and recovery are unchanged from standard TCP.
+
+\subsection*{The Reno Reference}
+\label{subsec:6.3.2}
+
+On short or slow paths the cubic curve can grow more slowly than Reno. CUBIC therefore also tracks the window that a Reno-like sender would have, using \(a=3b/(2-b)\) from Section~\ref{sec:6.1}:
+\[
+W_{\mathrm{TCP}}(t)=(1-b)\,W_{\max}+\frac{3b}{2-b}\,\frac{t}{\mathrm{RTT}} .
+\]
+In code, each batch of acknowledgements adds \(\frac{3b}{2-b}\) times (acknowledged segments)\,/\,cwnd.
+
+\subsection*{On Each Acknowledgement}
+\label{subsec:6.3.3}
+
+\begin{theorembox}{Theorem 1 (The Three Regions)}
+\begin{itemize}
+    \item \textbf{TCP-friendly:} if \(\mathrm{cwnd}<W_{\mathrm{TCP}}(t)\), set \(\mathrm{cwnd}=W_{\mathrm{TCP}}(t)\).
+    \item \textbf{Concave:} otherwise, if \(\mathrm{cwnd}<W_{\max}\), increase cwnd by \(\bigl(W(t+\mathrm{RTT})-\mathrm{cwnd}\bigr)/\mathrm{cwnd}\).
+    \item \textbf{Convex:} otherwise, use the same increase.
+\end{itemize}
+\end{theorembox}
+
+About cwnd acknowledgements arrive in one RTT, so the increases add up to \(W(t+\mathrm{RTT})-\mathrm{cwnd}\): the window reaches the target one round later. The RTT only paces the updates; the shape of the growth depends on \(t\) alone.
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figures/ch06-friendly.pdf}
+
+\textbf{Figure 6.3:} The cubic curve against the Reno reference. CUBIC follows whichever is higher.
+\end{center}
+
+\begin{examplebox}{Example 2 (Which Region?)}
+Let \(W_{\max}=100\), so \(K=\sqrt[3]{50}=3.68\) s and \(\mathrm{cwnd}\) starts at 80.
+
+\textbf{Long path, RTT 100 ms, \(t=2\) s.} \(W(2)=98.09\) and \(W_{\mathrm{TCP}}=80+\frac13\cdot20=86.7\). The cubic curve is higher and below 100: concave region. The target is \(W(2.1)=98.41\), so each acknowledgement adds \(0.32/98.09=0.0033\) segments.
+
+\textbf{Short path, RTT 10 ms, \(t=0.5\) s.} \(W(0.5)=87.1\) but \(W_{\mathrm{TCP}}=80+\frac13\cdot50=96.7\): TCP-friendly region, \(\mathrm{cwnd}=96.7\).
+\end{examplebox}
+
+\subsection*{Further Rules in the Standard}
+\label{subsec:6.3.4}
+
+\begin{itemize}
+    \item \textbf{Fast convergence:} if this \(W_{\max}\) is smaller than the previous one, capacity seems to be shrinking. Reduce \(W_{\max}\) further, to \(W_{\max}(2-b)/2\), to leave room for other flows.
+    \item \textbf{Timeout:} react as standard TCP does, but with CUBIC's reduction factor for the slow-start threshold. In the next congestion avoidance phase, \(K=0\).
+    \item \textbf{Slow start:} below the threshold, ordinary or hybrid slow start is used.
+\end{itemize}
+
+\begin{remarkbox}{Remark (Lecture Values and Standard Values)}
+The standard writes \(\beta=1-b\) for the fraction that is \emph{kept}, and recommends \(\beta=0.7\), that is \(b=0.3\), with \(C=0.4\). The lecture follows the original paper with \(b=0.2\). RFC 8312, used in the course, was replaced in 2023 by RFC 9438. In an exam, use the values on the sheet.
+\end{remarkbox}

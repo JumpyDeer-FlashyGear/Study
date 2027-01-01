@@ -1,0 +1,11 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk, minimum width=4.2cm] (p) at (0,0) {Round $i-1$, channel $c'$\\$r$ PDUs unresolved};
+\node[blk, minimum width=4.2cm] (q) at (9,0) {Round $i$, channel $c$\\$k$ PDUs unresolved};
+\draw[flow] (p) -- node[above] {$P_{c'c}$} node[below] {$g(r-k,r,c)$} (q);
+\node[font=\small] at (0,-1.2) {$\Psi(i-1,r,c')$};
+\node[font=\small] at (9,-1.2) {$\Psi(i,k,c)$};
+\end{tikzpicture}
+\end{document}

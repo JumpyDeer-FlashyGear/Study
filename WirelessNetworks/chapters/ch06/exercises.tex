@@ -1,0 +1,30 @@
+\subsection*{Exercises}
+\label{subsec:6.ex}
+
+Use \(b=0.2\), \(C=0.4\) and the formula sheet form of \(E[W]\) unless stated otherwise.
+
+\textbf{A.} Windows.
+\begin{enumerate}[label=\arabic*.]
+    \item For AIMD\((2,1/4)\) and \(p=10^{-4}\), find \(W\) and the send rate at \(\mathrm{RTT}=80\) ms.
+    \item For \(W_{\max}=500\), find \(K\), \(W(0)\), \(W(K/2)\) and \(W(2K)\).
+    \item Repeat the computation of \(K\) with \(b=0.3\). What changes in the first rounds after a loss?
+\end{enumerate}
+
+\textbf{B.} Algorithm.
+\begin{enumerate}[label=\arabic*.]
+    \item \(W_{\max}=200\), \(\mathrm{RTT}=40\) ms, \(t=1\) s and cwnd equals \(W(1)\). Find the region and the new cwnd or the increase per acknowledgement.
+    \item Losses occur at windows of 300 and then 240. Find the \(W_{\max}\) used after the second one with fast convergence.
+\end{enumerate}
+
+\textbf{C.} Exam style, forwards. A path has \(p=0.005\) and \(\mathrm{RTT}=250\) ms.
+\begin{enumerate}[label=\arabic*.]
+    \item Decide whether CUBIC is in TCP-friendly mode.
+    \item Find the send rate in segments/s and the goodput for 1460-byte payloads.
+\end{enumerate}
+
+\textbf{D.} Exam style, backwards. A flow needs 20 Mbit/s of payload with 1460-byte payloads and \(\mathrm{RTT}=120\) ms.
+\begin{enumerate}[label=\arabic*.]
+    \item Find the needed mean window.
+    \item Find the largest allowed \(p\) for CUBIC and for Reno.
+    \item What receiver window is needed?
+\end{enumerate}

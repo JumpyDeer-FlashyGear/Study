@@ -1,0 +1,53 @@
+\section{Receiver Structure and Decision Regions}
+\label{sec:4.3}
+
+The receiver must guess which message was sent from a noisy waveform, with as few errors as possible.
+
+\textbf{Textbook:} Goldsmith, Sec.~5.1.3 and 5.1.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain why a few numbers are enough to make the best decision;
+    \item apply the maximum likelihood rule; and
+    \item move a decision threshold when messages are not equally likely.
+\end{itemize}
+
+\subsection*{Sufficient Statistics}
+\label{subsec:4.3.1}
+
+Correlate \(r(t)\) with each basis function to get \(r_j = \int_0^T r(t)\phi_j(t)\,dt = s_{ij} + n_j\). The noise terms \(n_j\) are independent Gaussians with variance \(N_0/2\). The part of the noise outside the signal space does not depend on the message, so it can be discarded. The numbers \(r_1,\dots,r_N\) are \textbf{sufficient statistics}: they keep everything useful.
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch04-receiver.pdf}
+
+\textbf{Figure 4.2:} Correlator receiver.
+\end{center}
+
+A \textbf{matched filter}, with impulse response \(\phi_j(T-t)\), sampled at time \(T\), gives the same output and maximises the signal-to-noise ratio of the sample.
+
+\subsection*{Maximum Likelihood Decision}
+\label{subsec:4.3.2}
+
+\begin{theorembox}{Theorem 1 (Optimal Decision in AWGN)}
+The rule that minimises errors picks the message with the largest \(p(m_i)\,p(\symbf r\mid \symbf s_i)\) (the MAP rule). For equally likely messages this is the \textbf{maximum likelihood} rule, which in AWGN means choosing the point closest to \(\symbf r\).
+\end{theorembox}
+
+The \textbf{decision region} of a point is the set of received vectors that are decided for it. Boundaries are the perpendicular bisectors between neighbouring points.
+
+\begin{examplebox}{Example 2 (Nearest Point)}
+Points \((\pm0.707, \pm0.707)\) are equally likely and \(\symbf r = (0.9,-0.2)\) is received.
+
+\medskip
+The nearest point has the same signs as \(\symbf r\): \((0.707,-0.707)\), at squared distance \(0.037+0.257 = 0.29\). The next one, \((0.707,0.707)\), is at \(0.86\).
+\end{examplebox}
+
+\begin{examplebox}{Example 3 (Unequal Priors)}
+Binary points \(s_1=+1\), \(s_2=-1\), with \(N_0 = 0.5\) and \(p(m_1)=0.8\).
+
+\medskip
+The MAP rule decides \(m_1\) if
+\[
+r > \frac{N_0}{4}\ln\frac{p(m_2)}{p(m_1)} = \frac{0.5}{4}\ln 0.25 = -0.173 .
+\]
+The threshold moves towards the less likely point, enlarging the region of the likely one.
+\end{examplebox}

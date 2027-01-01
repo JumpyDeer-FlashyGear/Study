@@ -1,0 +1,57 @@
+\section{Envelope and Power Distributions}
+\label{sec:3.3}
+
+The receiver performance depends on the strength \(z = \sqrt{r_I^2+r_Q^2}\) of the signal, called the envelope.
+
+\textbf{Textbook:} Goldsmith, Sec.~3.2.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item choose between Rayleigh, Rician and Nakagami fading;
+    \item compute the probability of a deep fade; and
+    \item compute how often fades occur and how long they last.
+\end{itemize}
+
+\subsection*{Three Distributions}
+\label{subsec:3.3.1}
+
+\begin{definitionbox}{Fading Distributions}
+\textbf{Rayleigh} (no dominant path): \(p(z) = \dfrac{2z}{P_r}e^{-z^2/P_r}\). The power \(z^2\) is exponential with mean \(P_r\).
+
+\textbf{Rician} (one strong path plus weak ones): described by \(K\), the ratio of the power in the strong path to the power in the others. \(K=0\) gives Rayleigh, and large \(K\) means almost no fading.
+
+\textbf{Nakagami-\(m\)}: a flexible family fitted to measurements. \(m=1\) gives Rayleigh, and \(m\to\infty\) gives no fading.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figures/ch03-pdfs.pdf}
+
+\textbf{Figure 3.2:} Envelope densities with mean power 1.
+\end{center}
+
+\subsection*{Level Crossings and Fade Duration}
+\label{subsec:3.3.2}
+
+Let \(\rho = Z/\sqrt{P_r}\) be a threshold relative to the root-mean-square level.
+
+\begin{theorembox}{Theorem 1 (Rayleigh Fade Statistics)}
+The number of downward crossings of \(Z\) per second and the average time spent below \(Z\) are
+\[
+L_Z = \sqrt{2\pi}\,f_D\,\rho\,e^{-\rho^2},
+\qquad
+\bar t_Z = \frac{e^{\rho^2}-1}{\rho f_D\sqrt{2\pi}} .
+\]
+\end{theorembox}
+
+Long fades affect many bits in a row, which matters for the coding of Chapter~8.
+
+\begin{examplebox}{Example 2 (A 10 dB Fade)}
+Under Rayleigh fading with \(f_D = 50\) Hz, how often is the power 10 dB below its mean, and for how long?
+
+\medskip
+\textbf{Probability.} The power is exponential, so \(P[z^2 < 0.1P_r] = 1-e^{-0.1} = 0.095\).
+
+\textbf{Rate and duration.} \(\rho = \sqrt{0.1} = 0.316\), giving \(L_Z = 35.9\) fades per second, each lasting \(\bar t_Z = 2.65\) ms on average.
+
+The product \(35.9\times 0.00265 = 0.095\) matches the probability.
+\end{examplebox}

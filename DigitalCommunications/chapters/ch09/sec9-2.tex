@@ -1,0 +1,41 @@
+\section{Adaptive Transmission Systems}
+\label{sec:9.2}
+
+An adaptive system changes how it transmits to match the channel.
+
+\textbf{Textbook:} Goldsmith, Sec.~9.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item draw an adaptive system with feedback; and
+    \item state when adaptation is possible.
+\end{itemize}
+
+\subsection*{Structure}
+\label{subsec:9.2.1}
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{figures/ch09-adaptive.pdf}
+
+\textbf{Figure 9.1:} Adaptive transmission with feedback.
+\end{center}
+
+The receiver estimates the SNR, usually from pilot symbols, and sends it (or a chosen mode) back. The transmitter then picks constellation, code rate and power.
+
+Three conditions must hold:
+\begin{itemize}
+    \item the channel changes slowly compared with the feedback delay;
+    \item the estimate is accurate and the feedback reliable; and
+    \item the hardware can switch mode, which should not happen too often.
+\end{itemize}
+
+If fading is too fast, the system can adapt to the slower shadowing and average SNR instead.
+
+\begin{examplebox}{Example 1 (Is the Feedback Fresh?)}
+A system has a 2 ms feedback delay at 2 GHz (\(\lambda = 0.15\) m).
+
+\medskip
+The delay must be well below \(T_c \approx 0.38\lambda/v\). Asking for \(T_c\ge 10\times2\) ms gives \(v\le 0.38\times0.15/0.02 = 2.9\) m/s. The system can track a walker, not a car.
+\end{examplebox}
+
+VDES applies this idea: a receiving station reports a \textbf{channel quality indicator} \(\mathrm{CQI} = 40+4\cdot\mathrm{SINR_{dB}}\), limited to 0--255.

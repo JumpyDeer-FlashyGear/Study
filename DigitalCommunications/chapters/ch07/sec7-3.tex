@@ -1,0 +1,37 @@
+\section{Beamforming}
+\label{sec:7.3}
+
+Instead of several streams, all antennas can work together for one stream.
+
+\textbf{Textbook:} Goldsmith, Sec.~10.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item choose beamforming weights; and
+    \item decide when beamforming is better than multiplexing.
+\end{itemize}
+
+\subsection*{One Stream on the Best Direction}
+\label{subsec:7.3.1}
+
+Send \(\symbf x = \symbf v\,s\) and combine \(z = \symbf u^{\mathsf H}\symbf y\), with \(\|\symbf v\| = \|\symbf u\| = 1\).
+
+\begin{theorembox}{Theorem 1 (Best Weights)}
+The SNR is largest when \(\symbf u\) and \(\symbf v\) are the singular vectors of the largest singular value \(\sigma_{\max}\). Then
+\[
+\gamma = \sigma_{\max}^2\,\rho,
+\qquad
+C = B\log_2\bigl(1+\sigma_{\max}^2\rho\bigr).
+\]
+\end{theorembox}
+
+With independent Rayleigh entries, beamforming has diversity order \(M_tM_r\). It needs only the vector \(\symbf v\) to be fed back.
+
+Beamforming is near-optimal at low SNR or when one singular value dominates. At high SNR with a well-conditioned channel, sending several streams gives much more capacity.
+
+\begin{examplebox}{Example 2 (Beamforming Gain)}
+For the channel of Section~\ref{sec:7.2}, \(\symbf u = \symbf v = (1,1)^{\mathsf T}/\sqrt2\) and \(\sigma_{\max} = 1.5\).
+
+\medskip
+\(\gamma = 22.5\), or 13.5 dB, and \(C/B = \log_2 23.5 = 4.55\) bit/s/Hz, compared with 4.88 for two streams.
+\end{examplebox}

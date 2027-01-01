@@ -1,0 +1,153 @@
+% !TeX program = lualatex
+\documentclass[11pt, a4paper]{report}
+
+\input{preamble.tex}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+
+        \fill[darkSlate] (current page.north west) rectangle 
+                         ([xshift=6cm] current page.south west);
+    
+        \fill[secondaryColor] ([xshift=6cm] current page.north west) rectangle
+                              ([xshift=6.2cm] current page.south west);
+        
+        \node[opacity=0.1, circle, fill=white, minimum size=15cm] at
+          ([xshift=3cm, yshift=5cm] current page.south west) {};
+        \node[opacity=0.1, circle, fill=white, minimum size=8cm] at 
+          ([xshift=3cm, yshift=-5cm] current page.north west) {};
+        
+  
+        \node[anchor=north west, inner sep=0] at 
+          ([xshift=8cm, yshift=-6cm] current page.north west) {
+            \begin{minipage}{11cm}          
+                \raggedright                  
+                \color{darkSlate}
+                \sffamily
+                \fontsize{54}{64}\selectfont
+                \textbf{Wireless Networks}
+                \par\vspace{0.6cm}            
+                \fontsize{20}{25}\selectfont
+                \textcolor{primaryColor}{Channels, Sensing, Error Models and Hybrid ARQ}
+            \end{minipage}
+        };
+        
+        \node[anchor=south west, inner sep=0] at 
+          ([xshift=8cm, yshift=-24cm] current page.north west) {
+            \begin{minipage}{10cm}
+                \color{darkSlate}
+                \sffamily\large
+                \textbf{Author:} \\
+                Just a Student
+            \end{minipage}
+        };
+
+        \node[rotate=90, anchor=north, text=white] at 
+          ([xshift=3cm, yshift=-0.4cm] current page.west) {
+            \sffamily\fontsize{28}{28}\selectfont \textbf{WIRELESS \hspace{2cm} NETWORKS}
+        };
+    \end{tikzpicture}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}         
+\pdfbookmark[0]{Contents}{toc}
+
+\pagestyle{empty}             
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}       
+\pagestyle{fancy}             
+\sectionpage{Channel Models}
+\input{chapters/ch01/sec1-1.tex}
+\newpage
+\input{chapters/ch01/sec1-2.tex}
+\newpage
+\input{chapters/ch01/sec1-3.tex}
+\newpage
+\input{chapters/ch01/sec1-4.tex}
+\newpage
+\input{chapters/ch01/sec1-5.tex}
+\newpage
+\input{chapters/ch01/exercises.tex}
+
+\sectionpage{Joint Communication and Sensing}
+\input{chapters/ch02/sec2-1.tex}
+\newpage
+\input{chapters/ch02/sec2-2.tex}
+\newpage
+\input{chapters/ch02/sec2-3.tex}
+\newpage
+\input{chapters/ch02/exercises.tex}
+
+\sectionpage{Link Layer Error Models}
+\input{chapters/ch03/sec3-1.tex}
+\newpage
+\input{chapters/ch03/sec3-2.tex}
+\newpage
+\input{chapters/ch03/sec3-3.tex}
+\newpage
+\input{chapters/ch03/exercises.tex}
+
+\sectionpage{Hybrid ARQ}
+\input{chapters/ch04/sec4-1.tex}
+\newpage
+\input{chapters/ch04/sec4-2.tex}
+\newpage
+\input{chapters/ch04/sec4-3.tex}
+\newpage
+\input{chapters/ch04/sec4-4.tex}
+\newpage
+\input{chapters/ch04/sec4-5.tex}
+\newpage
+\input{chapters/ch04/exercises.tex}
+
+\sectionpage{Protocol Stack Analysis}
+\input{chapters/ch05/sec5-1.tex}
+\newpage
+\input{chapters/ch05/sec5-2.tex}
+\newpage
+\input{chapters/ch05/sec5-3.tex}
+\newpage
+\input{chapters/ch05/sec5-4.tex}
+\newpage
+\input{chapters/ch05/sec5-5.tex}
+\newpage
+\input{chapters/ch05/sec5-6.tex}
+\newpage
+\input{chapters/ch05/exercises.tex}
+
+\sectionpage{TCP CUBIC}
+\input{chapters/ch06/sec6-1.tex}
+\newpage
+\input{chapters/ch06/sec6-2.tex}
+\newpage
+\input{chapters/ch06/sec6-3.tex}
+\newpage
+\input{chapters/ch06/sec6-4.tex}
+\newpage
+\input{chapters/ch06/sec6-5.tex}
+\newpage
+\input{chapters/ch06/exercises.tex}
+
+\sectionpage{TCP Split}
+\input{chapters/ch07/sec7-1.tex}
+\newpage
+\input{chapters/ch07/sec7-2.tex}
+\newpage
+\input{chapters/ch07/sec7-3.tex}
+\newpage
+\input{chapters/ch07/exercises.tex}
+
+\appendix
+\sectionpage{Exam Preparation}
+\input{chapters/appA/secA-1.tex}
+\newpage
+\input{chapters/appA/secA-2.tex}
+\newpage
+\input{chapters/appA/exercises.tex}
+
+\end{document}

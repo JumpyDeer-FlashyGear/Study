@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{n/.style={blk, minimum width=2cm}}
+\node[n] (tx) at (0,0) {TCP\\sender}; \node[n] (a1) at (3.5,0) {AP1};
+\node[n] (s) at (7,2.3) {Satellite}; \node[n] (a2) at (10.5,0) {AP2}; \node[n] (rx) at (14,0) {TCP\\receiver};
+\draw[thick, <->] (tx) -- node[below] {wired $w_1$} (a1);
+\draw[thick, <->] (a2) -- node[below] {wired $w_2$} (rx);
+\draw[thick, dashed, <->] (a1) -- node[above left] {$\tau_{\mathrm{sat}}$} (s);
+\draw[thick, dashed, <->] (s) -- node[above right] {$\tau_{\mathrm{sat}}$} (a2);
+\draw[decorate, decoration={brace, amplitude=6pt, mirror}] (3.5,-0.9) -- node[below=8pt] {$\mathrm{RTT}_{\mathrm{sat}}$} (10.5,-0.9);
+\end{tikzpicture}
+\end{document}

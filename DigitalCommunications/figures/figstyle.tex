@@ -1,0 +1,23 @@
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage[english]{babel}
+\babelfont{rm}{IBM Plex Serif}
+\babelfont{sf}{IBM Plex Sans}
+\babelfont{tt}{IBM Plex Mono}
+\setmathfont{IBM Plex Math}
+\unimathsetup{ math-style = ISO, bold-style = ISO, partial = upright }
+\definecolor{primaryColor}{HTML}{005A9C}
+\definecolor{secondaryColor}{HTML}{4DA6FF}
+\definecolor{darkSlate}{HTML}{002366}
+\definecolor{defFrame}{HTML}{1565C0}
+\definecolor{thmFrame}{HTML}{2E7D32}
+\definecolor{exFrame}{HTML}{424242}
+\definecolor{rmkFrame}{HTML}{EF6C0F}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\tikzset{
+  ax/.style={->, thick, >={Stealth}},
+  flow/.style={->, thick, >={Stealth}},
+  blk/.style={draw=primaryColor, thick, rounded corners, fill=primaryColor!8, align=center, minimum height=9mm, inner sep=5pt},
+  stt/.style={draw=primaryColor, thick, circle, fill=primaryColor!8, minimum size=11mm},
+}

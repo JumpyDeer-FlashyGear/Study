@@ -1,0 +1,49 @@
+\section{Performance in Flat Fading}
+\label{sec:5.3}
+
+In fading, \(\gamma_s\) is random. What matters depends on how long a fade lasts compared with the data.
+
+\textbf{Textbook:} Goldsmith, Sec.~6.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item choose between outage probability and average error probability;
+    \item compute both under Rayleigh fading; and
+    \item explain why fading is so costly.
+\end{itemize}
+
+\subsection*{Which Measure?}
+\label{subsec:5.3.1}
+
+\begin{itemize}
+    \item \textbf{Slow fading} (a fade covers many symbols): use the \textbf{outage probability} \(P_{\mathrm{out}} = P[\gamma_s<\gamma_0]\), the fraction of time the link is unusable.
+    \item \textbf{Fading that changes about every symbol}: use the \textbf{average error probability}
+    \[
+    \bar P_s = \int_0^\infty P_s(\gamma)\,p(\gamma)\,d\gamma .
+    \]
+    \item With both shadowing and fading, combine them: outage over shadowing of the average over fading.
+\end{itemize}
+
+\begin{theorembox}{Theorem 1 (Rayleigh Fading)}
+With mean SNR \(\bar\gamma\), the SNR is exponential, so \(P_{\mathrm{out}} = 1-e^{-\gamma_0/\bar\gamma}\). For BPSK,
+\[
+\bar P_b = \frac12\left(1-\sqrt{\frac{\bar\gamma_b}{1+\bar\gamma_b}}\right) \approx \frac{1}{4\bar\gamma_b}.
+\]
+\end{theorembox}
+
+For other distributions, the average is often easiest to get from the \textbf{moment generating function} \(\mathcal M(s) = \mathrm E[e^{s\gamma}]\).
+
+\begin{center}
+\includegraphics{figures/ch05-ber.pdf}
+
+\textbf{Figure 5.1:} BPSK with and without Rayleigh fading.
+\end{center}
+
+\begin{examplebox}{Example 2 (At 20 dB)}
+For \(\bar\gamma_b = 100\):
+
+\medskip
+AWGN gives \(P_b = Q(\sqrt{200}) \approx 10^{-45}\). Rayleigh fading gives \(\bar P_b = 2.5\times10^{-3}\).
+
+The average is dominated by the rare deep fades. It falls only tenfold for every 10 dB. Diversity (Chapter~6) is the cure.
+\end{examplebox}

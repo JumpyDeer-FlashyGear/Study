@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \y/\i in {1.5/1, 0/2, -1.5/M} {
+  \node (r\i) at (0,\y) {branch $\i$};
+  \node[blk] (w\i) at (3.5,\y) {weight $a_{\i}$};
+  \draw[flow] (r\i) -- (w\i);
+}
+\node[stt] (s) at (7,0) {$\sum$};
+\draw[flow] (w1) -- (s); \draw[flow] (w2) -- (s); \draw[flow] (wM) -- (s);
+\node[blk] (d) at (10,0) {Detector};
+\draw[flow] (s) -- (d);
+\end{tikzpicture}
+\end{document}

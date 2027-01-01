@@ -1,0 +1,31 @@
+\subsection*{Exercises}
+\label{subsec:5.ex}
+
+Use the lecture parameters unless stated otherwise.
+
+\textbf{A.} Link budget and channel.
+\begin{enumerate}[label=\arabic*.]
+    \item Find \(\gamma_0\) in dB at \(d=80\) m.
+    \item For \(\mathrm{TCP}_\ell=1000\) bytes, \(\mathrm{PDU}_\ell=500\) bits and \(\mathrm{PDU}_h=20\) bits, find \(K\). How long does one round 1 transmission take, and does it fit in a 10 ms frame?
+    \item For \(f_m=5\) Hz and \(T=10\) ms, find \(P_{GB}\), the burstiness, and \(P_{BG}(4)\).
+\end{enumerate}
+
+\textbf{B.} SR-ARQ.
+\begin{enumerate}[label=\arabic*.]
+    \item With \(K=1\), \(P_{eG}=0.05\), \(P_{eB}=0.6\) and \(P_{GB}=P_{BG}=0.1\), find \(P[\eta>1]\), \(P[\eta>2]\) and \(E[\eta_3]\).
+    \item Repeat \(P[\eta>2]\) for independent frames and explain the difference.
+    \item Prove that \(\sum_{n=1}^{M}nP[\eta=n]+M\,P[\eta>M]=\sum_{n=0}^{M-1}P[\eta>n]\).
+\end{enumerate}
+
+\textbf{C.} Exam style, forwards. A link has \(P_{eG}=0\), \(P_{eB}=0.2\), \(K=10\), \(M=2\), \(P_{GB}=P_{BG}=0.3\) and \(T=10\) ms.
+\begin{enumerate}[label=\arabic*.]
+    \item Find \(P^{(1)}_{\mathrm{TCP}}\) and \(\mathrm{RTT}_1\).
+    \item With \(\mathrm{RTT}_2=100\) ms, \(P^{(2)}_{\mathrm{TCP}}=0.002\), \(\mathrm{TCP}_\ell=1500\) bytes and the lecture TCP values, find \(\eta'_{\mathrm{TCP}}\) before the link limit is applied.
+\end{enumerate}
+
+\textbf{D.} Exam style, backwards. A TCP connection must send at least 50 segments/s with \(\mathrm{RTT}=200\) ms.
+\begin{enumerate}[label=\arabic*.]
+    \item Ignoring timeouts and with \(b=2\), find the largest allowed \(p\).
+    \item With no wired loss, \(K=20\) and independent attempts, find the largest PDU error probability allowed for \(M=3\).
+    \item Explain whether including timeouts would make this limit looser or tighter.
+\end{enumerate}

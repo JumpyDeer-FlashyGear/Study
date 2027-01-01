@@ -1,0 +1,43 @@
+\section{Effect of Doppler Spread}
+\label{sec:5.4}
+
+Differential modulation assumes the channel does not change between two symbols. Movement breaks this assumption.
+
+\textbf{Textbook:} Goldsmith, Sec.~6.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain the irreducible error floor caused by Doppler; and
+    \item compute that floor for differential BPSK.
+\end{itemize}
+
+\subsection*{The Error Floor}
+\label{subsec:5.4.1}
+
+Differential detection uses the previous symbol as its reference. If the channel phase has moved, the reference is wrong even without noise, so raising the power does not help.
+
+\begin{theorembox}{Theorem 1 (DPSK in Fast Rayleigh Fading)}
+\[
+\bar P_b = \frac{1+\bar\gamma_b(1-\rho)}{2(1+\bar\gamma_b)},
+\qquad
+\rho = J_0(2\pi f_D T_b),
+\]
+where \(\rho\) is the channel correlation over one bit. As \(\bar\gamma_b\to\infty\), \(\bar P_b\to(1-\rho)/2 \approx \frac12(\pi f_D T_b)^2\).
+\end{theorembox}
+
+\begin{center}
+\includegraphics{figures/ch05-floor.pdf}
+
+\textbf{Figure 5.2:} Error floors at 9.6 kbit/s.
+\end{center}
+
+The floor grows with \((f_D T_b)^2\), so it matters for slow links at high speed. At high data rates it is negligible.
+
+\begin{examplebox}{Example 2 (A Fast Vehicle)}
+A 9.6 kbit/s DPSK link has \(f_D = 80\) Hz.
+
+\medskip
+\(\rho = J_0(2\pi\times80/9600) = 0.999315\), so the floor is \((1-\rho)/2 = 3.4\times10^{-4}\).
+
+Doubling the bit rate would divide the floor by about four.
+\end{examplebox}

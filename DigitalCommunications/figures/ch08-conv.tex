@@ -1,0 +1,16 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node (u) at (0,0) {input $u$};
+\node[blk, minimum width=12mm] (s1) at (3,0) {$s_1$};
+\node[blk, minimum width=12mm] (s2) at (5.5,0) {$s_2$};
+\draw[flow] (u) -- (s1); \draw[flow] (s1) -- (s2);
+\node[stt] (a) at (4,2) {$\oplus$};
+\node[stt] (b) at (4,-2) {$\oplus$};
+\draw[flow] (1.5,0) |- (a); \draw[flow] (s1.north) -- (a); \draw[flow] (s2) -- (a);
+\draw[flow] (1.5,0) |- (b); \draw[flow] (s2) -- (b);
+\draw[flow] (a) -- ++(4,0) node[right] {$c_1 = u+s_1+s_2$};
+\draw[flow] (b) -- ++(4,0) node[right] {$c_2 = u+s_2$};
+\end{tikzpicture}
+\end{document}

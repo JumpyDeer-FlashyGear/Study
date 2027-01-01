@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{b/.style={blk, minimum width=3.4cm, minimum height=13mm}}
+\node[b] (a) at (0,0) {Link budget\\$\gamma_0$};
+\node[b] (b) at (4.6,0) {Two-state chain\\$P_{eG},P_{eB},P_{c'c}$};
+\node[b] (c) at (9.2,0) {SR-ARQ analysis\\$P^{(1)}_{\mathrm{TCP}},\mathrm{RTT}_1$};
+\node[b] (d) at (9.2,-2.3) {Add wired part\\$p,\ \mathrm{RTT}$};
+\node[b] (e) at (4.6,-2.3) {TCP Reno model\\$B(\mathrm{RTT},p)$};
+\node[b] (f) at (0,-2.3) {Compare with\\link capacity};
+\draw[flow] (a) -- (b); \draw[flow] (b) -- (c); \draw[flow] (c) -- (d);
+\draw[flow] (d) -- (e); \draw[flow] (e) -- (f);
+\end{tikzpicture}
+\end{document}

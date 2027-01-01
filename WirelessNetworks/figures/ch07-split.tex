@@ -1,0 +1,17 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{l/.style={draw, thick, minimum width=2.1cm, minimum height=7mm, anchor=south, font=\small, inner sep=0pt}, t/.style={l, fill=primaryColor!20}, s/.style={l, fill=rmkFrame!22}, o/.style={l, fill=exFrame!8}}
+\foreach \x in {0,13} {\node[t] at (\x,2.1) {TCP}; \node[o] at (\x,1.4) {IP}; \node[o] at (\x,0.7) {LL}; \node[o] at (\x,0) {PHY};}
+\foreach \x/\u/\v in {3.2/TCP/STP, 9.8/STP/TCP} {
+\ifdim \x pt<5pt \node[t, minimum width=1.3cm] at (\x-0.65,2.1) {\u}; \node[s, minimum width=1.3cm] at (\x+0.65,2.1) {\v};
+\else \node[s, minimum width=1.3cm] at (\x-0.65,2.1) {\u}; \node[t, minimum width=1.3cm] at (\x+0.65,2.1) {\v}; \fi
+\node[o, minimum width=2.6cm] at (\x,1.4) {IP}; \node[o, minimum width=2.6cm] at (\x,0.7) {LL}; \node[o, minimum width=2.6cm] at (\x,0) {PHY};}
+\node[o] at (6.5,0.7) {LL}; \node[o] at (6.5,0) {PHY};
+\node at (0,-0.5) {sender}; \node at (3.2,-0.5) {AP1}; \node at (6.5,-0.5) {satellite}; \node at (9.8,-0.5) {AP2}; \node at (13,-0.5) {receiver};
+\draw[<->, thick] (0,3.2) -- node[above] {TCP} (2.5,3.2);
+\draw[<->, thick, rmkFrame] (3.9,3.2) -- node[above] {STP} (9.1,3.2);
+\draw[<->, thick] (10.5,3.2) -- node[above] {TCP} (13,3.2);
+\end{tikzpicture}
+\end{document}

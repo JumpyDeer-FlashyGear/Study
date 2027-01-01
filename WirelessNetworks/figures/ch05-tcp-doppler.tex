@@ -1,0 +1,20 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=7.5cm, grid=major, tick label style={font=\small}, legend style={font=\small, at={(1.02,1)}, anchor=north west}, xlabel={Doppler frequency $f_m$ [Hz]}, ylabel={TCP throughput [Mbit/s]}, xmin=0, xmax=50, ymin=0, ymax=1.4]
+\addplot[thick, primaryColor, mark=*] coordinates {(0.5,0.001045) (1,0.001045) (2,0.001045) (3,0.001045) (5,0.001045) (7,0.001045) (10,0.001045) (15,0.001045) (20,0.001045) (25,0.001045) (30,0.001045) (35,0.001045) (38,0.001045) (42,0.001045) (46,0.001045) (50,0.001045)};
+\addlegendentry{$M=1$}
+\addplot[thick, thmFrame, mark=square*] coordinates {(0.5,0.0021544) (1,0.0022137) (2,0.0023386) (3,0.0024724) (5,0.0027689) (7,0.0031082) (10,0.0037083) (15,0.0049786) (20,0.0065278) (25,0.0080825) (30,0.0092946) (35,0.0099482) (38,0.01006) (42,0.0099398) (46,0.0096168) (50,0.0092217)};
+\addlegendentry{$M=2$}
+\addplot[thick, rmkFrame, mark=triangle*] coordinates {(0.5,0.022745) (1,0.023624) (2,0.025474) (3,0.027453) (5,0.03182) (7,0.036768) (10,0.045361) (15,0.062895) (20,0.083302) (25,0.10302) (30,0.11803) (35,0.12602) (38,0.12738) (42,0.12592) (46,0.12198) (50,0.11714)};
+\addlegendentry{$M=3$}
+\addplot[thick, exFrame, mark=diamond*] coordinates {(0.5,0.42206) (1,0.43157) (2,0.45114) (3,0.47145) (5,0.51428) (7,0.55983) (10,0.63239) (15,0.75799) (20,0.87147) (25,0.95372) (30,1.002) (35,1.0235) (38,1.027) (42,1.0233) (46,1.0129) (50,0.99938)};
+\addlegendentry{$M=5$}
+\addplot[thick, secondaryColor, mark=o] coordinates {(0.5,1.1907) (1,1.1911) (2,1.1917) (3,1.1924) (5,1.1936) (7,1.1949) (10,1.1966) (15,1.1992) (20,1.2013) (25,1.2028) (30,1.2037) (35,1.2042) (38,1.2042) (42,1.2042) (46,1.204) (50,1.2037)};
+\addlegendentry{$M=15$}
+\end{axis}
+\end{tikzpicture}
+\end{document}

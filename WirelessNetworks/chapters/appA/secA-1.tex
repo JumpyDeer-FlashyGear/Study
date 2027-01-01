@@ -1,0 +1,64 @@
+\section{What the Written Exam Asks}
+\label{sec:A.1}
+
+The written exam lasts three hours and dimensions a wireless system. In \textbf{type A} problems the physical layer is given and the performance is asked. In \textbf{type B} problems a performance target is given and the distance, power or interference level is asked. Recent papers chain five to seven questions, so early results feed later ones.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item recognise the skills that recur in past papers;
+    \item find where each skill is taught; and
+    \item plan a solution chain before calculating.
+\end{itemize}
+
+\subsection*{Skills Seen in Recent Papers}
+\label{subsec:A.1.1}
+
+The list is based on the papers of February 2025, January 2026, February 2026 and September 2026. A future paper may differ.
+
+\begin{center}
+\begin{tabular}{p{8.2cm}p{6.5cm}}
+\toprule
+Skill & Where to study it\\
+\midrule
+Path loss, link budget, dB conversions & Sections~\ref{sec:1.1}, \ref{sec:1.2}, \ref{sec:5.1}\\
+Fitting the path loss exponent and shadowing spread & Sections~\ref{sec:1.2} and \ref{sec:1.3}, lecture exercises\\
+Outage with shadowing & Section~\ref{sec:1.3}\\
+SNR with an interfering access point; worst location & IEEE 802.11 lectures and exercises\\
+Choosing the modulation and coding scheme (MCS) & IEEE 802.11 lectures\\
+802.11 delay and throughput; packet length & IEEE 802.11 lectures; Section~\ref{sec:4.2} for the idea of an optimal length\\
+Residual error with limited attempts & Sections~\ref{sec:4.2} and \ref{sec:5.4}\\
+TCP Reno or NewReno rate; bottleneck check & Section~\ref{sec:5.5}\\
+TCP CUBIC and its TCP-friendly region & Sections~\ref{sec:6.3} and \ref{sec:6.4}\\
+Splitting a TCP connection (not in these four papers) & Chapter 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+IEEE 802.11 is not yet covered by these notes, and it carries much of the exam. Use the slides for it.
+
+\subsection*{A Method for Every Problem}
+\label{subsec:A.1.2}
+
+\begin{enumerate}
+    \item Draw the chain: power and distance, SNR, bit error, packet error, delay and loss, throughput.
+    \item Mark what is given and what is asked. Walk forwards (type A) or backwards (type B).
+    \item Note the units on every line: dB or linear, bits or bytes, segments or bit/s.
+    \item State the worst-case location and why, when a whole area must be served.
+    \item Check that the answer is plausible: probabilities in \([0,1]\), throughput below the nominal rate.
+\end{enumerate}
+
+\begin{examplebox}{Example 1 (A Backward Chain)}
+A packet of 1000 bytes must be lost with probability at most 1\% after up to 3 independent attempts. BPSK is used without coding and without fading, so \(P_b=Q(\sqrt{2\gamma})\). What SNR is needed?
+
+\textbf{Per attempt.} \(q^3\le0.01\) gives \(q\le0.215\).
+
+\textbf{Per bit.} \(1-(1-P_b)^{8000}\le q\) gives \(P_b\le 3.03\times10^{-5}\). The exponent counts bits, not bytes.
+
+\textbf{SNR.} \(Q(x)=3.03\times10^{-5}\) at \(x\approx4.01\), so \(\gamma=x^2/2=8.04\), or 9.1 dB.
+
+The link budget then turns this SNR into a distance or a transmit power.
+\end{examplebox}
+
+\begin{remarkbox}{Remark (Read the Formula Sheet Every Time)}
+Conventions change between papers: the medium guard interval, the noise density, the form of the path loss formula and the approximation used for \(Q(\cdot)\). Use the ones printed on that paper. Also replace the variable \(x\) with the last digit of the student ID where asked.
+\end{remarkbox}

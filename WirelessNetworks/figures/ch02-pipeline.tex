@@ -1,0 +1,13 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk] (a) {Send known\\pilot};
+\node[blk, right=6mm of a] (b) {Cross-correlate\\$\to$ CIR};
+\node[blk, right=6mm of b] (c) {Find peaks\\$\to$ delays};
+\node[blk, below=8mm of c] (d) {Follow each peak\\over time};
+\node[blk, left=6mm of d] (e) {DFT\\$\to$ Doppler};
+\node[blk, left=6mm of e] (f) {Distance and\\velocity};
+\foreach \x/\y in {a/b, b/c, c/d, d/e, e/f} \draw[flow] (\x) -- (\y);
+\end{tikzpicture}
+\end{document}

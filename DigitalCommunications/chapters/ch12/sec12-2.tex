@@ -1,0 +1,54 @@
+\section{LoRa Modulation}
+\label{sec:12.2}
+
+LoRa is a long-range, low-power modulation made for sensors. It sends \emph{chirps}, whose frequency sweeps across the band.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain how a chirp carries bits;
+    \item compute symbol time and bit rate; and
+    \item estimate sensitivity.
+\end{itemize}
+
+\subsection*{Chirp Symbols}
+\label{subsec:12.2.1}
+
+The \textbf{spreading factor} SF (7 to 12) sets the number of different symbols, \(M = 2^{\mathrm{SF}}\). Each symbol is an up-chirp over bandwidth \(B\) that starts at a different frequency and wraps around (Figure~12.1).
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch12-chirps.pdf}
+
+\textbf{Figure 12.1:} Three LoRa symbols.
+\end{center}
+
+The receiver multiplies by a down-chirp, which turns each symbol into a single tone, then finds the tone with an FFT.
+
+\begin{definitionbox}{LoRa Rates}
+\[
+T_s = \frac{2^{\mathrm{SF}}}{B},
+\qquad
+R_b = \mathrm{SF}\,\frac{B}{2^{\mathrm{SF}}}\,\frac{4}{4+n},
+\]
+where the code rate is \(4/(4+n)\) with \(n = 1,\dots,4\).
+\end{definitionbox}
+
+Each step in SF roughly doubles the time on air and allows about 2.5 dB weaker signals.
+
+\begin{examplebox}{Example 1 (SF7 Against SF12)}
+\(B = 125\) kHz, code rate \(4/5\), receiver noise figure 6 dB. Typical required SNRs from Semtech datasheets are \(-7.5\) dB (SF7) and \(-20\) dB (SF12).
+
+\medskip
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & SF7 & SF12\\
+\midrule
+Symbol time & 1.02 ms & 32.8 ms\\
+Bit rate & 5469 bit/s & 293 bit/s\\
+Sensitivity & \(-124.5\) dBm & \(-137\) dBm\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sensitivity is \(-174 + 10\log_{10}B + \mathrm{NF} + \mathrm{SNR}_{\mathrm{req}}\). SF12 gains 12.5 dB of range budget for a rate 19 times lower.
+\end{examplebox}

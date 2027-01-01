@@ -1,0 +1,72 @@
+\section{Modelling the Link Layer Channel}
+\label{sec:3.1}
+
+Network protocols care about which packets arrive correctly, not about the waveform. This section connects the link budget to a model of packet errors over time.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item distinguish service and protocol data units;
+    \item compute the average SNR from antenna, circuit and noise parameters; and
+    \item describe a finite-state Markov chain and find its steady state.
+\end{itemize}
+
+\subsection*{Data Units}
+\label{subsec:3.1.1}
+
+\begin{definitionbox}{SDU and PDU}
+A layer's \textbf{Service Data Unit (SDU)} is the data it receives from a neighbouring layer. Its \textbf{Protocol Data Unit (PDU)} is the packet it builds and hands on for transmission. A PDU may be smaller than the SDU (the SDU is \emph{segmented}) or larger (a header is added).
+\end{definitionbox}
+
+In this chapter the link layer (LL) PDU is the unit that is transmitted, lost and retransmitted.
+
+\subsection*{The Full Link Budget}
+\label{subsec:3.1.2}
+
+Let the TX and RX have antenna gains \(G_{\mathrm{tx}},G_{\mathrm{rx}}\) and circuit losses \(A_{\mathrm{tx}},A_{\mathrm{rx}}\), and let the receiver filter have system noise temperature \(T_S\) and bandwidth \(B\).
+
+\begin{theorembox}{Theorem 1 (Average SNR)}
+\[
+\gamma_0 = \frac{P_{\mathrm{rx}}}{k_B T_S B}
+= \underbrace{\frac{P_{\mathrm{tx}}G_{\mathrm{tx}}}{A_{\mathrm{tx}}}}_{\text{transmitter (EIRP)}}\cdot
+\underbrace{\frac{G_{\mathrm{rx}}}{A_{\mathrm{rx}}T_S}}_{\text{receiver}}\cdot
+\frac{1}{k_B B}\cdot\frac{1}{\mathit{PL}(d,\lambda)},
+\]
+with Boltzmann's constant \(k_B = 1.38\times10^{-23}\) J/K.
+\end{theorembox}
+
+The L03 slide prints \(k_B\) with exponent \(+23\); it must be \(-23\).
+
+\begin{examplebox}{Example 2 (Noise Power and SNR)}
+A receiver has \(T_S=300\) K and \(B=10\) MHz, and receives \(P_{\mathrm{rx}}=-100\) dBW.
+
+\medskip
+\textbf{Solution.} \(k_BT_SB = 4.14\times10^{-14}\) W \(=-133.8\) dBW. Hence \(\gamma_0 = -100+133.8 = 33.8\) dB.
+\end{examplebox}
+
+The average is not enough: fading makes the SNR move around \(\gamma_0\), and errors come in groups while it is low. A model must capture this memory.
+
+\subsection*{Finite-State Markov Chains}
+\label{subsec:3.1.3}
+
+Divide time into slots of length \(T\), one PDU each, and let \(X_n\) be the channel state in slot \(n\), one of \(\{0,\dots,K-1\}\).
+
+\begin{definitionbox}{Markov Chain}
+In a \textbf{Markov chain}, the next state depends only on the current one, through the transition probabilities \(P_{ij} = P[X_{n+1}=j\mid X_n=i]\). Each row of \(\mathbf P=[P_{ij}]\) sums to 1.
+The \textbf{steady-state probability} \(\pi_j\) is the long-run fraction of slots spent in state \(j\).
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 3 (Steady State)}
+The row vector \(\symbf{\pi}=(\pi_0,\dots,\pi_{K-1})\) solves
+\[
+\symbf{\pi} = \symbf{\pi}\mathbf P
+\quad\Longleftrightarrow\quad
+\symbf{\pi}(\mathbf P-\mathbf I)=\mathbf 0,
+\qquad \sum_{i=0}^{K-1}\pi_i = 1 .
+\]
+\end{theorembox}
+
+It expresses \emph{flow balance}: in the long run, the probability flowing into a state equals the flow out of it.
+
+\begin{examplebox}{Example 4 (Two States)}
+If \(P_{01}=0.1\) and \(P_{10}=0.4\), balance gives \(0.1\,\pi_0 = 0.4\,\pi_1\). With \(\pi_0+\pi_1=1\), \(\pi_0=0.8\) and \(\pi_1=0.2\).
+\end{examplebox}

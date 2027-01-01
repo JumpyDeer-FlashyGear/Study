@@ -1,0 +1,53 @@
+\section{TCP Throughput}
+\label{sec:5.5}
+
+TCP sees only two numbers from everything below it: the round-trip time and the packet loss probability.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item use the TCP Reno throughput formula;
+    \item convert packets per second into bit/s at the right layer; and
+    \item check whether TCP or the radio link is the bottleneck.
+\end{itemize}
+
+\subsection*{The Reno Formula}
+\label{subsec:5.5.1}
+
+\begin{theorembox}{Theorem 1 (TCP Reno Send Rate)}
+\[
+B(\mathrm{RTT},p)=\min\left\{\frac{W_{\max}}{\mathrm{RTT}},\;
+\frac{1}{\mathrm{RTT}\sqrt{\dfrac{2bp}{3}}+T_0\min\!\left\{1,\,3\sqrt{\dfrac{3bp}{8}}\right\}p\,(1+32p^2)}\right\}
+\]
+in \textbf{segments per second}.
+\end{theorembox}
+
+\(W_{\max}\) is the largest window in segments, \(b\) the number of packets covered by one acknowledgement, and \(T_0\) the average retransmission timeout. The first term is the window limit. In the second, the square-root part accounts for losses repaired quickly and the \(T_0\) part for timeouts. The lecture values are \(W_{\max}=64\), \(b=2\) and \(T_0=2.5\) s.
+
+\subsection*{Which Bits Are Counted}
+\label{subsec:5.5.2}
+
+The link layer can deliver at most
+\[
+\eta_{\mathrm{SR}} = R_{LL}\,\frac{\mathrm{PDU}_\ell-\mathrm{PDU}_h}{\mathrm{PDU}_\ell}\,\bigl(1-\bar P_{\mathrm{PDU}}\bigr)\quad[\mathrm{bit/s}],
+\]
+counting TCP and IP headers as useful bits. The TCP rate including headers is therefore limited by it:
+\[
+\eta'_{\mathrm{TCP}}=\min\{8\,\mathrm{TCP}_\ell\,B,\;\eta_{\mathrm{SR}}\}.
+\]
+Here \(\mathrm{TCP}_\ell\) and \(\mathrm{TCP}_h\) are in bytes. The application receives only the payload, a fraction \((\mathrm{TCP}_\ell-\mathrm{TCP}_h)/\mathrm{TCP}_\ell\) of this.
+
+\begin{examplebox}{Example 2 (Full Chain at 50 m)}
+Take \(f_m=2\) Hz, \(M=5\), \(\mathrm{RTT}_2=250\) ms and \(P^{(2)}_{\mathrm{TCP}}=0.001\).
+
+\textbf{Link layer.} The recursion gives \(P^{(1)}_{\mathrm{TCP}}=0.0048\) and \(E[\eta_5]=2.01\).
+
+\textbf{End to end.} \(\mathrm{RTT}=0.0201+0.25=0.2701\) s and \(p=0.0058\).
+
+\textbf{TCP.} The square-root term is \(0.2701\sqrt{4p/3}=0.02374\). The timeout term is \(2.5\times0.198\times p\times1.001=0.00287\). So \(B=1/0.02661=37.6\) segments/s, far below \(W_{\max}/\mathrm{RTT}=237\).
+
+\textbf{Compare.} \(8\times1500\times37.6=451\) kbit/s, while \(\eta_{\mathrm{SR}}=1.29\) Mbit/s. TCP losses, not the link capacity, set the limit. The application gets \(451\times1460/1500=439\) kbit/s.
+\end{examplebox}
+
+\begin{remarkbox}{Remark (A Small Loss Matters)}
+In Example~2 fewer than 0.5\% of packets are lost on the radio hop, yet TCP uses only about a third of the link. Allowing \(M=15\) leaves only the wired loss and gives 1.19 Mbit/s.
+\end{remarkbox}

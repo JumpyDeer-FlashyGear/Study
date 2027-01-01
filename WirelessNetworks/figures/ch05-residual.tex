@@ -1,0 +1,20 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=13cm, height=7.5cm, grid=major, tick label style={font=\small}, legend style={font=\small, at={(1.02,1)}, anchor=north west}, xlabel={Doppler frequency $f_m$ [Hz]}, ylabel={$P^{(1)}_{\mathrm{TCP}}$}, xmin=0, xmax=50, ymin=1e-7, ymax=1]
+\addplot[thick, primaryColor, mark=*] coordinates {(0.5,0.49984) (1,0.49984) (2,0.49984) (3,0.49984) (5,0.49984) (7,0.49984) (10,0.49984) (15,0.49984) (20,0.49984) (25,0.49984) (30,0.49984) (35,0.49984) (38,0.49984) (42,0.49984) (46,0.49984) (50,0.49984)};
+\addlegendentry{$M=1$}
+\addplot[thick, thmFrame, mark=square*] coordinates {(0.5,0.38049) (1,0.37648) (2,0.36846) (3,0.36047) (5,0.34455) (7,0.32881) (10,0.30568) (15,0.26935) (20,0.23818) (25,0.21495) (30,0.20034) (35,0.19339) (38,0.19226) (42,0.19348) (46,0.19684) (50,0.20115)};
+\addlegendentry{$M=2$}
+\addplot[thick, rmkFrame, mark=triangle*] coordinates {(0.5,0.1225) (1,0.11993) (2,0.11488) (3,0.10994) (5,0.10045) (7,0.091479) (10,0.079064) (15,0.061387) (20,0.048001) (25,0.039093) (30,0.03396) (35,0.031646) (38,0.031276) (42,0.031674) (46,0.032785) (50,0.034235)};
+\addlegendentry{$M=3$}
+\addplot[thick, exFrame, mark=diamond*] coordinates {(0.5,0.0054541) (1,0.0052277) (2,0.0047965) (3,0.0043934) (5,0.0036675) (7,0.0030417) (10,0.0022721) (15,0.0013697) (20,0.00083747) (25,0.00055549) (30,0.00041919) (35,0.000364) (38,0.00035554) (42,0.00036465) (46,0.00039068) (50,0.00042602)};
+\addlegendentry{$M=5$}
+\addplot[thick, secondaryColor, mark=o] coordinates {(0.5,0.00021417) (1,0.00020098) (2,0.00017663) (3,0.00015484) (5,0.00011809) (7,8.9197e-05) (10,5.7586e-05) (15,2.6954e-05) (20,1.2886e-05) (25,6.9613e-06) (30,4.5634e-06) (35,3.6926e-06) (38,3.5646e-06) (42,3.7024e-06) (46,4.106e-06) (50,4.6754e-06)};
+\addlegendentry{$M=7$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{document}

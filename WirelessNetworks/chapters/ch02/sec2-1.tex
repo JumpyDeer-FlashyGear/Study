@@ -1,0 +1,88 @@
+\section{Sensing with Communication Signals}
+\label{sec:2.1}
+
+A radio signal that carries data also bounces off objects. \textbf{Joint communication and sensing} uses those reflections to learn about the surroundings, following the radar (Radio Detection and Ranging) principle.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain why communication networks are used for sensing;
+    \item compute the strength of a reflected path with the radar equation; and
+    \item write the delay, Doppler shift and channel response of moving targets.
+\end{itemize}
+
+\begin{remarkbox}{Exam Focus}
+L00 lists sensing as a course topic, but its two exam exercise types are about link budgets, link layer error models and protocol performance. Treat this chapter as lower priority for the written exercise, and check with the instructor.
+\end{remarkbox}
+
+\subsection*{Why Sense with Radio?}
+\label{subsec:2.1.1}
+
+Cameras fail in darkness or behind obstacles, and may record more than privacy allows. Radio avoids both problems.
+Connected devices (over 14 billion in 2021) already exchange signals everywhere, so sensing needs little or no new hardware.
+IEEE 802.11bf, released in 2025, adds sensing to Wi-Fi, both below 7 GHz and at 60 GHz, and sensing is expected to be a core part of 6G.
+
+The two goals view the channel differently. Communication cares about the received SNR and describes the channel statistically. Sensing cares about the individual targets (plus unwanted reflectors, called \emph{clutter}) and describes the channel mostly geometrically.
+
+\subsection*{The Channel as a List of Targets}
+\label{subsec:2.1.2}
+
+With a LoS path (index 0) and \(N(t)\) reflections,
+\[
+g(t,\tau) = \alpha_{0}(t)e^{j\phi_{0}(t)}\delta\bigl(\tau-\tau_{0}(t)\bigr) + \sum_{n=1}^{N(t)}\alpha_n(t)e^{j\phi_n(t)}\delta\bigl(\tau-\tau_n(t)\bigr).
+\]
+
+\begin{center}
+\includegraphics{figures/ch02-geometry.pdf}
+
+\textbf{Figure 2.1:} Direct path and one reflected path.
+\end{center}
+
+\begin{definitionbox}{Radar Cross-Section}
+The \textbf{radar cross-section (RCS)} \(\sigma_{\mathrm{RCS}}\), in m\(^2\), measures how visible an object is. If \(S_i\) is the power density (W/m\(^2\)) hitting it, the scattered power is \(P = \sigma_{\mathrm{RCS}}S_i\), taken as re-radiated equally in all directions. It depends on material, size relative to \(\lambda\), angle and polarisation.
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 1 (Path Amplitudes)}
+\[
+\alpha_0 = \sqrt{G_tG_r}\,\frac{\lambda}{4\pi d_0},
+\qquad
+\alpha_n = \sqrt{\frac{G_tG_r\,\lambda^2\,\sigma_{\mathrm{RCS},n}}{(4\pi)^3\,d_{\mathrm{tx}}^2\,d_{\mathrm{rx}}^2}} .
+\]
+\end{theorembox}
+
+The second is the \textbf{radar equation}. A reflected path loses power twice, once on each leg.
+The phase added by the reflection itself depends on shape and material; it is usually modelled statistically and can help identify the material.
+
+\begin{examplebox}{Example 2 (Echo versus Direct Path)}
+Let \(d_0=10\) m, \(d_{\mathrm{tx}}=d_{\mathrm{rx}}=8\) m and \(\sigma_{\mathrm{RCS}}=1\) m\(^2\). The power ratio is
+\[
+\frac{\alpha_1^2}{\alpha_0^2} = \frac{\sigma_{\mathrm{RCS}}\,d_0^2}{4\pi\,d_{\mathrm{tx}}^2d_{\mathrm{rx}}^2} = \frac{100}{4\pi\cdot 4096} = 1.94\times10^{-3},
+\]
+so the echo is about 27 dB weaker than the direct path.
+\end{examplebox}
+
+\subsection*{Delay and Doppler}
+\label{subsec:2.1.3}
+
+Observe the channel for a short time \(T\) starting at \(t_0=0\). Target \(n\) at position \(\mathbf x_n\) moves with velocity \(\mathbf v_n\). The path length is \(d_n(t) = \|\mathbf x_n(t)-\mathbf x_{\mathrm{tx}}\| + \|\mathbf x_n(t)-\mathbf x_{\mathrm{rx}}\|\). For small motion it is approximately linear:
+\[
+d_n(t) \approx d_n(0) + (\mathbf u_{\mathrm{tx}}+\mathbf u_{\mathrm{rx}})^{\mathsf T}\mathbf v_n\,t,
+\]
+where \(\mathbf u_{\mathrm{tx}}\) and \(\mathbf u_{\mathrm{rx}}\) are unit vectors pointing from TX and RX to the target. The delay is \(\tau_n = d_n/c\) and the phase is \(-2\pi f_c\tau_n\).
+
+\begin{theorembox}{Theorem 3 (Phase of a Moving Target)}
+\[
+\phi_n(t) \approx \phi_n(0) + 2\pi f_{D,n}t,
+\qquad
+f_{D,n} = \frac{v_n}{\lambda},
+\qquad
+v_n = -(\mathbf u_{\mathrm{tx}}+\mathbf u_{\mathrm{rx}})^{\mathsf T}\mathbf v_n .
+\]
+\(v_n\) is the rate at which the path gets shorter. The constant \(\phi_n(0)\) is absorbed into the path's complex amplitude.
+\end{theorembox}
+
+If TX and RX do not move, the LoS and all static reflectors have \(f_D=0\), which helps separate moving targets from clutter.
+Over the time \(T\), targets move so little compared with \(c\) that the delay is taken as constant. Sampling at times \(kT_s\) gives
+\[
+g(kT_s,\tau) = \sum_{n} a_n\,e^{j2\pi f_{D,n}kT_s}\,\delta(\tau-\tau_n),
+\]
+with \(a_n\) the complex amplitude. The unknowns to sense are the number of paths, \(a_n\) (size and material), \(\tau_n\) (distance) and \(f_{D,n}\) (velocity).

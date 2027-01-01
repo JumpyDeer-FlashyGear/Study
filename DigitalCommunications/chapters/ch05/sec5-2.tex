@@ -1,0 +1,51 @@
+\section{Error Probability in AWGN}
+\label{sec:5.2}
+
+With noise only, the error probability depends on the ratio of energy to noise.
+
+\textbf{Textbook:} Goldsmith, Sec.~6.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item relate \(E_s/N_0\), \(E_b/N_0\) and SNR;
+    \item compute error probabilities for common modulations; and
+    \item find the energy needed for a target error rate.
+\end{itemize}
+
+\subsection*{Energy Ratios}
+\label{subsec:5.2.1}
+
+Let \(\gamma_s = E_s/N_0\) and \(\gamma_b = E_b/N_0 = \gamma_s/\log_2 M\). The received SNR is \(P_r/(N_0B) = E_s/(N_0BT_s)\), which equals \(\gamma_s\) when \(BT_s = 1\).
+
+\subsection*{Formulas}
+\label{subsec:5.2.2}
+
+\begin{theorembox}{Theorem 1 (Error Probabilities)}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Modulation & Error probability\\
+\midrule
+BPSK, Gray QPSK & \(P_b = Q\bigl(\sqrt{2\gamma_b}\bigr)\)\\
+Coherent binary FSK & \(P_b = Q\bigl(\sqrt{\gamma_b}\bigr)\)\\
+M-PSK & \(P_s \approx 2Q\bigl(\sqrt{2\gamma_s}\sin(\pi/M)\bigr)\)\\
+Square M-QAM & \(P_s \approx 4\left(1-\frac{1}{\sqrt M}\right)Q\!\left(\sqrt{\frac{3\gamma_s}{M-1}}\right)\)\\
+Binary DPSK & \(P_b = \frac12 e^{-\gamma_b}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+With Gray labelling, \(P_b\approx P_s/\log_2 M\).
+\end{theorembox}
+
+All of them have the form \(\alpha_M Q(\sqrt{\beta_M\gamma_s})\) except DPSK: \(\alpha_M\) counts neighbours and \(\beta_M\) reflects their distance.
+
+\begin{examplebox}{Example 2 (The Price of More Bits)}
+What \(E_b/N_0\) gives \(P_b = 10^{-5}\)?
+
+\medskip
+\textbf{BPSK.} Solving \(Q(\sqrt{2\gamma_b}) = 10^{-5}\) gives 9.6 dB.
+
+\textbf{16-QAM.} With \(P_b \approx \frac34 Q\bigl(\sqrt{4\gamma_b/5}\bigr)\), the answer is 13.4 dB.
+
+16-QAM sends four times as fast in the same bandwidth and needs 3.8 dB more energy per bit.
+\end{examplebox}

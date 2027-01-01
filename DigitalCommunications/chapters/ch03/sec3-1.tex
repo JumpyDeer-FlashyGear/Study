@@ -1,0 +1,51 @@
+\section{The Time-Varying Channel}
+\label{sec:3.1}
+
+Reflections give the receiver many copies of the signal. Movement changes them over time. This section describes the channel as a filter that changes.
+
+\textbf{Textbook:} Goldsmith, Sec.~3.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item write the time-varying impulse response of a multipath channel;
+    \item decide whether two paths can be told apart; and
+    \item explain where fading comes from.
+\end{itemize}
+
+\subsection*{Sum of Paths}
+\label{subsec:3.1.1}
+
+Path \(n\) has amplitude \(\alpha_n(t)\), delay \(\tau_n(t)\) and Doppler phase \(\phi_{D_n}(t)\) (the phase built up by movement). Its total phase is
+\[
+\phi_n(t) = 2\pi f_c\tau_n(t) - \phi_{D_n}(t).
+\]
+
+\begin{definitionbox}{Time-Varying Impulse Response}
+The received baseband signal is \(v(t) = \int c(\tau,t)\,u(t-\tau)\,d\tau\) with
+\[
+c(\tau,t) = \sum_{n=0}^{N(t)-1}\alpha_n(t)\,e^{-j\phi_n(t)}\,\delta\bigl(\tau-\tau_n(t)\bigr).
+\]
+\(c(\tau,t)\) is the response at time \(t\) to an impulse sent \(\tau\) seconds earlier.
+\end{definitionbox}
+
+\subsection*{Resolvable and Non-Resolvable Paths}
+\label{subsec:3.1.2}
+
+A signal of bandwidth \(B_u\) varies on a time scale of \(1/B_u\).
+\begin{itemize}
+    \item Two paths are \textbf{resolvable} if \(|\tau_1-\tau_2| \gg 1/B_u\): the receiver sees two separate copies.
+    \item Otherwise they are \textbf{non-resolvable}: they merge into one path whose size depends on their phases.
+\end{itemize}
+
+Since \(f_c\tau\) is large, a tiny change in delay turns the phase completely. Merged paths therefore add up or cancel as the receiver moves, which is \textbf{fading}.
+
+The \textbf{delay spread} \(T_m\) is the time between the first and the last significant copy. If \(T_m \ll 1/B_u\), all paths merge (narrowband fading). Otherwise the copies of one symbol spill into the next.
+
+\begin{examplebox}{Example 1 (Two Paths)}
+A receiver gets two copies that travelled 1000 m and 1300 m.
+
+\medskip
+The delays are 3.33 \(\mu\)s and 4.33 \(\mu\)s, a difference of 1 \(\mu\)s. For a 200 kHz signal, \(1/B_u = 5\) \(\mu\)s, so the paths merge. For a 5 MHz signal, \(1/B_u = 0.2\) \(\mu\)s, so they are resolvable.
+
+The same room or city can thus behave differently for different signals.
+\end{examplebox}

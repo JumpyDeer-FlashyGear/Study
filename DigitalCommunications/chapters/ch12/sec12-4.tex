@@ -1,0 +1,46 @@
+\section{Multiple Access}
+\label{sec:12.4}
+
+Multiple access decides how users share time, frequency and codes.
+
+\textbf{Textbook:} Goldsmith, Sec.~14.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compare FDMA, TDMA, CDMA and random access; and
+    \item compute the throughput of ALOHA.
+\end{itemize}
+
+\subsection*{Fixed Sharing}
+\label{subsec:12.4.1}
+
+\begin{itemize}
+    \item \textbf{FDMA:} each user gets a frequency band. Simple, with guard bands between users.
+    \item \textbf{TDMA:} users take turns in time slots. Needs synchronisation and guard times.
+    \item \textbf{CDMA:} all send at once with different codes. The limit comes from mutual interference.
+    \item \textbf{OFDMA and SDMA:} share OFDM subcarriers, or separate users in space with many antennas.
+\end{itemize}
+
+\subsection*{Random Access}
+\label{subsec:12.4.2}
+
+When users send rarely and unpredictably, reserving resources is wasteful. In \textbf{ALOHA} a user simply sends; if two packets collide, both are sent again after a random delay.
+
+\begin{theorembox}{Theorem 1 (ALOHA Throughput)}
+With \(G\) attempts per packet time on average (Poisson arrivals), the successful throughput is
+\[
+S = G\,e^{-2G}\ \text{(pure)},
+\qquad
+S = G\,e^{-G}\ \text{(slotted)}.
+\]
+The maxima are 0.184 at \(G = 0.5\) and 0.368 at \(G = 1\).
+\end{theorembox}
+
+\textbf{Carrier sensing} (listen before sending, as in Wi-Fi) does better when delays are short. VDES and AIS use TDMA with slot reservation, plus random choice of slots for first access.
+
+\begin{examplebox}{Example 2 (A Slotted Channel)}
+A channel has 2250 slots per minute, as in VDES. Suppose stations used plain slotted ALOHA with 900 attempts per minute.
+
+\medskip
+\(G = 900/2250 = 0.4\), so \(S = 0.4e^{-0.4} = 0.268\) of slots carry a successful packet, about 603 per minute. A fraction \(1-e^{-0.4} = 33\%\) of attempts collide, which is why VDES prefers to reserve slots.
+\end{examplebox}

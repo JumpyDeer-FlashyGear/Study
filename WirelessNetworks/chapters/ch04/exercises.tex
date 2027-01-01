@@ -1,0 +1,31 @@
+\subsection*{Exercises}
+\label{subsec:4.ex}
+
+Use CRC \(=32\), \(C=192\), \(H=252\) and \(O=144\) bits unless stated otherwise.
+
+\textbf{A.} Codes and ARQ.
+\begin{enumerate}[label=\arabic*.]
+    \item For a (511,307) RS code, give \(t\), the rate, and the most and fewest wrong bits that are surely handled by \(t\) symbol corrections.
+    \item Find \(\eta_{\mathrm{no}}\) for MTU \(=2400\) bits and \(P_b=10^{-4}\).
+    \item Find \(x^\star\) for \(o=320\) bits and \(P_b=10^{-5}\).
+\end{enumerate}
+
+\textbf{B.} HARQ.
+\begin{enumerate}[label=\arabic*.]
+    \item For \(P_F=0.2\), \(P_E=0\) and \(M=2\), find \(p_{0,0}\), \(p_{0,1}\) and \(p_{0,2}\).
+    \item With the same values, \(P_h=0\) and the (255,229) code, find \(\eta_{\mathrm{II}}\) and \(\eta_{\mathrm{III}}\).
+    \item Show that HARQ-III with \(M=1\) has the same throughput as HARQ-I.
+\end{enumerate}
+
+\textbf{C.} Exam style, forwards. A link has \(\gamma_0=15\) dB, BPSK, \(f_m=10\) Hz and slots of 1 ms.
+\begin{enumerate}[label=\arabic*.]
+    \item Build a two-state model with \(\gamma_{\mathrm{th}}=3\).
+    \item Using the average bit error rate as if errors were independent, find the plain ARQ efficiency for MTU \(=1000\) bits. Why may this be inaccurate?
+\end{enumerate}
+
+\textbf{D.} Exam style, backwards. Plain ARQ with MTU \(=4000\) bits must reach \(\eta_{\mathrm{no}}\ge0.7\) (take \(P_h=0\)).
+\begin{enumerate}[label=\arabic*.]
+    \item Find the largest allowed \(P_b\).
+    \item For BPSK in a channel without fading, \(P_b=Q(\sqrt{2\gamma})\). Find the needed SNR, then the maximum distance with \(P_t=20\) dBm, noise \(-95\) dBm and path loss \(40+35\log_{10}d\) dB.
+    \item Repeat with Rayleigh fading, using \(P_b\approx 1/(4\gamma_0)\) for large \(\gamma_0\). Comment on the difference.
+\end{enumerate}

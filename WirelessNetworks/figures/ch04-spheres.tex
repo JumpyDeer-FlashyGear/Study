@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \x/\n in {0/1, 5/2} {
+  \draw[primaryColor, thick, dashed] (\x,0) circle (2);
+  \fill[primaryColor] (\x,0) circle (3pt) node[below] {$C_{\n}$};
+  \draw[->] (\x,0) -- node[left] {$t$} ++(90:2);
+}
+\fill[thmFrame] (1,0.8) circle (3pt) node[above] {a};
+\fill[rmkFrame] (2.5,1.5) circle (3pt) node[above] {b};
+\fill[red!70!black] (4,-0.9) circle (3pt) node[below] {c};
+\node[anchor=west, align=left] at (7.4,0) {a: corrected to $C_1$\\b: decoding failure\\c: sent $C_1$, decoded as $C_2$\\ \phantom{c: }(decoding error)};
+\end{tikzpicture}
+\end{document}

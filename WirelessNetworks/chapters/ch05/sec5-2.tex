@@ -1,0 +1,82 @@
+\section{The Channel Seen by the Link Layer}
+\label{sec:5.2}
+
+The fading channel is reduced to the two-state Markov chain of Section~\ref{sec:3.3}, with one step per frame. Each state is either Good (G) or Bad (B).
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item find the PDU error probability in each channel state;
+    \item compute the burst length and the transitions over several frames; and
+    \item separate the effect of distance from the effect of Doppler frequency.
+\end{itemize}
+
+\subsection*{Error Probability per State}
+\label{subsec:5.2.1}
+
+The threshold is the median of the exponential SNR, \(\gamma_{\mathrm{th}}=\gamma_0\ln 2\), so both states have steady-state probability \(\pi_G=\pi_B=0.5\). A PDU is lost if any of its bits is wrong:
+\[
+P_{\mathrm{PDU}}(\gamma) = 1-\bigl(1-P_{\mathrm{bit}}(\gamma)\bigr)^{\mathrm{PDU}_\ell}.
+\]
+Averaging over the SNR values inside each state, as in Theorem~3 of Section~\ref{sec:3.2}, gives
+\[
+P_{eG} = \frac{1}{\pi_G}\int_{\gamma_{\mathrm{th}}}^{\infty} f(\gamma)P_{\mathrm{PDU}}(\gamma)\,d\gamma,
+\qquad
+P_{eB} = \frac{1}{\pi_B}\int_{0}^{\gamma_{\mathrm{th}}} f(\gamma)P_{\mathrm{PDU}}(\gamma)\,d\gamma,
+\]
+with \(f(\gamma)=e^{-\gamma/\gamma_0}/\gamma_0\). The integrals are solved numerically.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\(d\) & \(\gamma_0\) & \(P_{eG}\) & \(P_{eB}\) & average \(\bar P_{\mathrm{PDU}}\)\\
+\midrule
+30 m & 218.8 & \(\approx0\) & 0.033 & 0.017\\
+50 m & 34.8 & \(\approx0\) & 0.200 & 0.100\\
+70 m & 10.4 & \(\approx0\) & 0.595 & 0.297\\
+100 m & 2.87 & 0.438 & \(\approx1\) & 0.719\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Transitions and Burstiness}
+\label{subsec:5.2.2}
+
+With \(P_{c'c}\) the probability of moving from state \(c'\) to state \(c\) in one frame, the level crossing approximation of Section~\ref{sec:3.2} gives
+\[
+P_{GB}=P_{BG}\approx\frac{N(\gamma_{\mathrm{th}})\,T}{0.5}\approx 2.09\,f_mT ,
+\]
+where \(f_m\) is the Doppler frequency. It holds only when \(f_mT\) is small. For fast fading, use the exact transitions of Section~\ref{sec:3.3}.
+
+\begin{definitionbox}{Burstiness}
+The mean number of consecutive frames spent in the Bad state,
+\[
+\beta = \sum_{i=1}^{\infty} i\,P_{BB}^{\,i-1}P_{BG} = \frac{1}{P_{BG}} .
+\]
+\end{definitionbox}
+
+If frames were independent, \(P_{BG}=\pi_G\) and \(\beta_{\mathrm{iid}}=1/\pi_G=2\) here. A slowly fading channel has \(\beta\ge\beta_{\mathrm{iid}}\): errors cluster. As \(f_m\) grows, \(\beta\) shrinks towards the independent case.
+
+\subsection*{Waiting Longer Between Retransmissions}
+\label{subsec:5.2.3}
+
+A PDU lost in one frame is normally resent in the next. If it is resent \(n\) frames later, the channel has had more time to change. Only the transition matrix changes: use \(\mathbf P^n\) instead of \(\mathbf P\).
+
+\begin{theorembox}{Theorem 1 (Two-State Chain over \(n\) Frames)}
+With \(\mu = 1-P_{GB}-P_{BG}\),
+\[
+P_{BG}(n)=\pi_G\,(1-\mu^n),\qquad P_{GB}(n)=\pi_B\,(1-\mu^n).
+\]
+\end{theorembox}
+
+The gain in reliability costs delay, since each round now starts \(n\) frames after the previous one.
+
+\begin{examplebox}{Example 2 (Pedestrian Channel)}
+Let \(f_m=2\) Hz and \(T=10\) ms. Then \(P_{GB}\approx 2.09\times0.02=0.0417\), and a fade lasts \(\beta=24\) frames (240 ms) on average.
+After a loss in the Bad state, the chance that the channel is Good at the next attempt is 4.2\%. Waiting \(n=10\) frames, \(\mu=0.9166\), \(\mu^{10}=0.419\) and \(P_{BG}(10)=0.29\).
+
+At \(f_m=46\) Hz the approximation gives 0.96, which is wrong. The exact value is \(P_{GB}=0.488\): the frames are almost independent.
+\end{examplebox}
+
+\begin{remarkbox}{Remark (Distance versus Doppler)}
+\(P_{eG}\), \(P_{eB}\) and \(\bar P_{\mathrm{PDU}}\) depend only on \(\gamma_0\), hence on the link budget. \(P_{c'c}\) depends on \(f_mT\). Changing \(f_m\) at a fixed distance leaves the average loss unchanged and only changes how the losses are grouped.
+\end{remarkbox}

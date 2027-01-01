@@ -1,0 +1,46 @@
+\section{Capacity of Flat Fading Channels}
+\label{sec:9.1}
+
+In fading, capacity depends on who knows the channel state.
+
+\textbf{Textbook:} Goldsmith, Sec.~4.2.1 and 4.2.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute capacity with channel knowledge at the receiver only;
+    \item apply water-filling over time; and
+    \item explain channel inversion.
+\end{itemize}
+
+\subsection*{Model}
+\label{subsec:9.1.1}
+
+The received SNR \(\gamma\), at constant transmit power \(\bar P\), is random with distribution \(p(\gamma)\). The \textbf{channel state information} (CSI) is the value of \(\gamma\).
+
+\subsection*{Capacity Results}
+\label{subsec:9.1.2}
+
+\begin{theorembox}{Theorem 1 (Fading Capacity)}
+\textbf{CSI at the receiver only:}
+\[
+C = \int_0^\infty B\log_2(1+\gamma)\,p(\gamma)\,d\gamma \le B\log_2(1+\bar\gamma).
+\]
+\textbf{CSI at both ends:} use power \(P(\gamma)/\bar P = 1/\gamma_0 - 1/\gamma\) when \(\gamma\ge\gamma_0\), else stay silent. Then
+\[
+C = \int_{\gamma_0}^\infty B\log_2\!\left(\frac{\gamma}{\gamma_0}\right)p(\gamma)\,d\gamma,
+\]
+with \(\gamma_0\) set by the average power constraint.
+\end{theorembox}
+
+\textbf{Channel inversion} uses power proportional to \(1/\gamma\) to keep the received SNR constant. It gives \(C = B\log_2(1+1/\mathrm E[1/\gamma])\), which is zero in Rayleigh fading. \textbf{Truncated inversion} stops transmitting in the deepest fades and avoids this.
+
+\begin{examplebox}{Example 2 (Three Channel States)}
+Let \(\gamma\) be 0.5, 5 or 50 with probabilities 0.1, 0.5 and 0.4.
+
+\medskip
+\textbf{Receiver CSI:} \(C/B = 3.62\). (A non-fading channel with the same mean SNR, 22.55, gives 4.56.)
+
+\textbf{Both ends:} only the two good states are used. From \(\sum p\,(1/\gamma_0-1/\gamma) = 1\) we get \(\gamma_0 = 0.812\), powers of \(1.03\bar P\) and \(1.21\bar P\), and \(C/B = 3.69\).
+
+\textbf{Inversion:} \(C/B = 2.09\). Skipping the worst state raises it to 3.02.
+\end{examplebox}

@@ -1,0 +1,18 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk] (src) at (0,0) {Source\\coder};
+\node[blk] (enc) at (3,0) {Channel\\coder};
+\node[blk] (mod) at (6,0) {Modulator};
+\node[blk] (tx) at (9,0) {Up-conversion\\and amplifier};
+\node[blk] (ch) at (9,-2.5) {Channel\\and noise};
+\node[blk] (rx) at (9,-5) {Down-conversion};
+\node[blk] (dem) at (5.6,-5) {Demodulator};
+\node[blk] (dec) at (2.8,-5) {Channel\\decoder};
+\node[blk] (snk) at (0,-5) {Source\\decoder};
+\draw[flow] (src) -- (enc); \draw[flow] (enc) -- (mod); \draw[flow] (mod) -- (tx);
+\draw[flow] (tx) -- (ch); \draw[flow] (ch) -- (rx); \draw[flow] (rx) -- (dem);
+\draw[flow] (dem) -- (dec); \draw[flow] (dec) -- (snk);
+\end{tikzpicture}
+\end{document}

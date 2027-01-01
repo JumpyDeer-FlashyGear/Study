@@ -1,0 +1,33 @@
+\section{Challenges of Multicarrier Systems}
+\label{sec:11.4}
+
+OFDM handles delay spread well, but is sensitive in other ways.
+
+\textbf{Textbook:} Goldsmith, Sec.~12.5.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute the peak-to-average power ratio; and
+    \item estimate the interference caused by a frequency offset.
+\end{itemize}
+
+\subsection*{High Peaks}
+\label{subsec:11.4.1}
+
+A sum of many carriers sometimes adds in phase. The \textbf{peak-to-average power ratio} (PAPR) can reach \(N\) for constant-energy symbols. The amplifier must stay linear at these peaks, so it runs well below its maximum and wastes power. Remedies are clipping, special coding, and spreading the data with an extra transform before the IFFT (used in mobile uplinks).
+
+\subsection*{Timing and Frequency Errors}
+\label{subsec:11.4.2}
+
+A frequency offset (from oscillator error or Doppler) breaks orthogonality: subcarriers leak into each other, called \textbf{inter-carrier interference} (ICI). For a small offset \(\epsilon\), as a fraction of the spacing, the signal-to-interference ratio is about
+\[
+\mathrm{SIR} \approx \frac{3}{(\pi\epsilon)^2}.
+\]
+Timing errors are less harmful while they stay within the cyclic prefix. Narrow subcarriers help against delay spread but worsen the effect of offsets, so \(N\) is a compromise.
+
+\begin{examplebox}{Example 1 (Peaks and Offsets)}
+\textbf{Peaks.} With \(N = 64\), the worst PAPR is \(10\log_{10}64 = 18\) dB. It is rare, but peaks near 10 dB are common.
+
+\medskip
+\textbf{Offset.} With \(\epsilon = 0.02\), \(\mathrm{SIR} = 3/(0.02\pi)^2 = 760\), or 28.8 dB. This is enough for 16-QAM but limits 1024-QAM.
+\end{examplebox}

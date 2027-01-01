@@ -1,0 +1,30 @@
+\section{Nonbinary Block Codes}
+\label{sec:8.2}
+
+Codes can work on groups of bits, called symbols. This suits channels where errors arrive in bursts.
+
+\textbf{Textbook:} Goldsmith, Sec.~8.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe Reed--Solomon codes; and
+    \item compute the burst length they can always correct.
+\end{itemize}
+
+\subsection*{Reed--Solomon Codes}
+\label{subsec:8.2.1}
+
+\begin{theorembox}{Theorem 1 (Reed--Solomon Parameters)}
+A code over symbols of \(b\) bits has length \(N = 2^b-1\), carries \(K\) data symbols, has \(d_{\min} = N-K+1\), and corrects \(t = \lfloor(N-K)/2\rfloor\) symbol errors.
+\end{theorembox}
+
+No code with the same \(N\) and \(K\) has a larger minimum distance. A symbol with one wrong bit counts the same as one with all bits wrong, so clustered errors are cheap to correct. Shorter codes are made by \emph{shortening}: assuming some data symbols are zero and not sending them.
+
+A common trick is \textbf{concatenation}: an outer Reed--Solomon code cleans up the bursts left by an inner binary code.
+
+\begin{examplebox}{Example 2 (RS(255,223))}
+Symbols have 8 bits.
+
+\medskip
+\(t = (255-223)/2 = 16\) symbols. A burst of length \(L\) bits touches at most \(\lceil (L-1)/8\rceil+1\) symbols. This is at most 16 for \(L\le121\), so every burst up to 121 bits is corrected, at rate \(223/255 = 0.87\).
+\end{examplebox}

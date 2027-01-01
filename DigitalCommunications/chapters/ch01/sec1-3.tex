@@ -1,0 +1,62 @@
+\section{Path Loss Exponent and Measurement-Based Models}
+\label{sec:1.3}
+
+Real streets and buildings do not follow two rays. Designers use formulas fitted to measurements.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.5 and 2.10.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item use the simplified path loss model;
+    \item apply the Okumura--Hata formula; and
+    \item account for walls and floors in indoor links.
+\end{itemize}
+
+\subsection*{The Simplified Model}
+\label{subsec:1.3.1}
+
+\begin{definitionbox}{Simplified Path Loss Model}
+For \(d > d_0\),
+\[
+P_r = P_t\,K\left(\frac{d_0}{d}\right)^{\!\gamma},
+\qquad
+P_{r,\mathrm{dBm}} = P_{t,\mathrm{dBm}} + K_{\mathrm{dB}} - 10\gamma\log_{10}\frac{d}{d_0}.
+\]
+\(d_0\) is a reference distance (1--10 m indoors, 10--100 m outdoors), \(K\) is the gain at \(d_0\), and \(\gamma\) is the \textbf{path loss exponent}.
+\end{definitionbox}
+
+Typical exponents are 2 in free space, 2.7--3.5 in cities, up to 5 in dense urban areas, and 1.6--3.5 on one indoor floor. A larger \(\gamma\) limits range, but also limits interference between cells.
+
+\subsection*{Okumura--Hata Model}
+\label{subsec:1.3.2}
+
+Okumura measured signals around Tokyo, and Hata turned his curves into a formula. It is valid from 150 to 1500 MHz, for distances of 1 to 20 km and base stations 30 to 200 m high. In urban areas,
+\begin{align*}
+\mathit{PL} = {} & 69.55 + 26.16\log_{10}f_c - 13.82\log_{10}h_{te} - a(h_{re})\\
+& + (44.9 - 6.55\log_{10}h_{te})\log_{10}d,
+\end{align*}
+with \(f_c\) in MHz, antenna heights \(h_{te}\), \(h_{re}\) in metres and \(d\) in km. For small and medium cities,
+\[
+a(h_{re}) = (1.1\log_{10}f_c - 0.7)h_{re} - (1.56\log_{10}f_c - 0.8)\ \text{dB}.
+\]
+Corrections give suburban and rural values. The COST~231 extension covers 1.5--2 GHz. These models suit large cells; small urban cells need ray tracing or local measurements.
+
+\subsection*{Indoor Links}
+\label{subsec:1.3.3}
+
+Indoors, each floor and wall adds its own loss. A common model adds them to the simplified model:
+\[
+P_{r,\mathrm{dBm}} = P_{t,\mathrm{dBm}} - \mathit{PL}(d) - \sum_i \mathrm{FAF}_i - \sum_i \mathrm{PAF}_i .
+\]
+FAF is the floor attenuation factor (roughly 10--20 dB for the first floor, less for each further one) and PAF the partition attenuation factor (from about 1 dB for cloth to over 25 dB for metal). Signals entering a building from outside lose 8--20 dB at ground level.
+
+\begin{examplebox}{Example 1 (A Macrocell with Hata)}
+Take \(f_c = 900\) MHz, \(h_{te}=30\) m, \(h_{re}=1.5\) m, \(d = 5\) km in a medium city.
+
+\medskip
+\(a(1.5) = 0.016\) dB, and substituting gives \(\mathit{PL} \approx 151.0\) dB.
+
+\textbf{Suburban correction.} \(\mathit{PL}_{\mathrm{sub}} = \mathit{PL} - 2\left[\log_{10}(f_c/28)\right]^2 - 5.4 = 141.1\) dB.
+
+A suburban cell can therefore tolerate about 10 dB more than an urban one at the same distance.
+\end{examplebox}

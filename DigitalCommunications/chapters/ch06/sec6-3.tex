@@ -1,0 +1,58 @@
+\section{Transmit Diversity}
+\label{sec:6.3}
+
+A small device may have room for one antenna only. The base station can still provide diversity by using several transmit antennas.
+
+\textbf{Textbook:} Goldsmith, Sec.~7.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item design transmit weights when the channel is known; and
+    \item apply the Alamouti scheme when it is not.
+\end{itemize}
+
+\subsection*{Channel Known at the Transmitter}
+\label{subsec:6.3.1}
+
+Send the same symbol from every antenna, with weights proportional to the conjugates of the channel gains and total power fixed. The copies add in phase, giving the same SNR as MRC.
+
+\subsection*{The Alamouti Scheme}
+\label{subsec:6.3.2}
+
+Without channel knowledge, sending one symbol from two antennas gives no diversity: the two paths simply add into another random gain. Alamouti's idea is to code over two antennas and two symbol times, with half the power on each antenna.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & antenna 1 & antenna 2\\
+\midrule
+time 1 & \(s_1\) & \(s_2\)\\
+time 2 & \(-s_2^*\) & \(s_1^*\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The receiver gets \(y_1 = h_1s_1+h_2s_2+n_1\) and \(y_2 = -h_1s_2^*+h_2s_1^*+n_2\), and computes
+\[
+z_1 = h_1^*y_1 + h_2y_2^*,
+\qquad
+z_2 = h_2^*y_1 - h_1y_2^* .
+\]
+
+\begin{theorembox}{Theorem 1 (Alamouti Decoupling)}
+\[
+z_i = \bigl(|h_1|^2+|h_2|^2\bigr)s_i + \tilde n_i,\qquad i = 1,2.
+\]
+Each symbol gets diversity order 2, at full rate, with no channel knowledge at the transmitter. Splitting the power costs 3 dB compared with two-antenna MRC.
+\end{theorembox}
+
+\begin{examplebox}{Example 2 (Decoding)}
+Take \(h_1 = 1\), \(h_2 = j\), \(s_1 = 1\), \(s_2 = -1\), and ignore noise and power scaling.
+
+\medskip
+\(y_1 = 1 - j\) and \(y_2 = -(1)(-1) + j(1) = 1+j\).
+
+\(z_1 = (1-j) + j(1-j) = 2\) and \(z_2 = (-j)(1-j) - (1-j) = -2\).
+
+Both equal \((|h_1|^2+|h_2|^2)s_i = 2s_i\), so the symbols are separated exactly.
+\end{examplebox}

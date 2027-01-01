@@ -1,0 +1,13 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[ax] (0,0) -- (12.3,0) node[below left] {time (RTTs)};
+\draw[ax] (0,0) -- (0,4.6) node[right] {window};
+\draw[very thick, primaryColor] (0,2) -- (3.5,4) -- (3.5,2) -- (7,4) -- (7,2) -- (10.5,4) -- (10.5,2);
+\draw[dashed] (0,4) node[left] {$W$} -- (11.8,4);
+\draw[dashed] (0,2) node[left] {$(1-b)W$} -- (11.8,2);
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}] (3.5,1.6) -- node[below=6pt] {one cycle, $N$ rounds} (7,1.6);
+\node[rmkFrame] at (7,4.4) {loss};
+\end{tikzpicture}
+\end{document}

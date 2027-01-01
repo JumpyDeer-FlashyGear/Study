@@ -1,0 +1,50 @@
+\section{Adaptive Techniques}
+\label{sec:9.3}
+
+Rate, power and code can each be adapted, alone or together.
+
+\textbf{Textbook:} Goldsmith, Sec.~9.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item choose a QAM size for a target error rate;
+    \item compute switching thresholds; and
+    \item compute the average spectral efficiency.
+\end{itemize}
+
+\subsection*{What Can Be Adapted}
+\label{subsec:9.3.1}
+
+\textbf{Rate} by changing the constellation or symbol rate; \textbf{power} by water-filling or inversion; \textbf{code rate} by puncturing (dropping some coded bits). Practical systems use a table of \emph{modulation and coding schemes} (MCS) and adapt mainly the rate.
+
+\subsection*{Variable-Rate M-QAM}
+\label{subsec:9.3.2}
+
+\begin{theorembox}{Theorem 1 (QAM Size for a Target BER)}
+For \(M\ge4\), \(P_b \le 0.2\,\exp\bigl(-1.5\gamma/(M-1)\bigr)\). Keeping \(P_b\) at a target gives
+\[
+M(\gamma) = 1+K\gamma,
+\qquad
+K = \frac{-1.5}{\ln(5P_b)} < 1.
+\]
+\end{theorembox}
+
+The capacity formula is \(\log_2(1+\gamma)\); uncoded QAM behaves like capacity with the SNR reduced by the factor \(K\). Coding recovers part of this gap.
+
+\begin{examplebox}{Example 2 (Three Modes)}
+Target \(P_b = 10^{-3}\), so \(K = 0.283\). Modes are silence, 4-, 16- and 64-QAM.
+
+\medskip
+\textbf{Thresholds.} \(\gamma_M = (M-1)/K\): 10.3, 17.2 and 23.5 dB.
+
+\textbf{Average rate} under Rayleigh fading with \(\bar\gamma = 20\) dB: each mode is used with probability \(e^{-\gamma_{\mathrm{low}}/\bar\gamma}-e^{-\gamma_{\mathrm{high}}/\bar\gamma}\), giving 0.311, 0.481 and 0.108. The efficiency is
+\[
+2(0.311)+4(0.481)+6(0.108) = 3.19\ \text{bit/symbol}.
+\]
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch09-rates.pdf}
+
+\textbf{Figure 9.2:} Bits per symbol against SNR.
+\end{center}

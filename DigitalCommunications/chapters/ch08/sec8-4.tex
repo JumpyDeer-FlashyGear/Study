@@ -1,0 +1,39 @@
+\section{Turbo and LDPC Codes}
+\label{sec:8.4}
+
+These codes come within a fraction of a decibel of capacity, using long blocks and iterative decoding.
+
+\textbf{Textbook:} Goldsmith, Sec.~8.6 and 8.7.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain the structure of turbo and LDPC codes; and
+    \item run a simple bit-flipping decoder.
+\end{itemize}
+
+\subsection*{Turbo Codes}
+\label{subsec:8.4.1}
+
+Two small convolutional encoders work in parallel: one on the data, the other on a reordered (\emph{interleaved}) copy. Two soft decoders then take turns, each passing to the other how sure it is about every bit. After several rounds they usually agree. VDES uses this structure with code rates from \(1/4\) to \(5/6\).
+
+\subsection*{Low-Density Parity-Check Codes}
+\label{subsec:8.4.2}
+
+An LDPC code has a parity-check matrix with very few ones. It is drawn as a \textbf{Tanner graph}: bit nodes joined to the check nodes that involve them.
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch08-tanner.pdf}
+
+\textbf{Figure 8.2:} A small Tanner graph.
+\end{center}
+
+The decoder passes messages along the edges until all checks are satisfied. LDPC codes are used in 5G data channels and Wi-Fi.
+
+\begin{examplebox}{Example 1 (Bit Flipping)}
+101110 satisfies all four checks of Figure~8.2. Suppose 111110 is received.
+
+\medskip
+Checks 1 and 2 now have an odd number of ones and fail; checks 3 and 4 pass. Count the failed checks touching each bit: \(v_2\) has two, \(v_1, v_3, v_4, v_5\) one each, \(v_6\) none. Flip the worst bit, \(v_2\), and all checks pass.
+\end{examplebox}
+
+Real decoders pass probabilities instead of hard bits (\emph{belief propagation}), which performs much better.

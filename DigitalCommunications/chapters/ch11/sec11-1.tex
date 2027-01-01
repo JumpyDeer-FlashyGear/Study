@@ -1,0 +1,37 @@
+\section{Multiple and Overlapping Carriers}
+\label{sec:11.1}
+
+\textbf{Multicarrier modulation} splits one fast data stream into many slow ones, each on its own carrier. Each slow stream sees flat fading.
+
+\textbf{Textbook:} Goldsmith, Sec.~12.1 and 12.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item choose the number of subcarriers; and
+    \item explain why orthogonal subcarriers may overlap.
+\end{itemize}
+
+\subsection*{Splitting the Band}
+\label{subsec:11.1.1}
+
+With bandwidth \(B\) and \(N\) subchannels, each has width \(B_N = B/N\) and symbol time \(T_N \approx 1/B_N\). Choosing \(B_N \ll B_c\), or equivalently \(T_N\gg\sigma_T\), removes most ISI without an equaliser.
+
+Keeping the subchannels apart wastes spectrum, because practical pulses need excess bandwidth.
+
+\subsection*{Overlapping Subcarriers}
+\label{subsec:11.1.2}
+
+Carriers spaced \(1/T_N\) apart are \textbf{orthogonal} over a symbol: the integral of one times the other is zero. Their spectra overlap, yet each can be recovered exactly by correlation, and the total bandwidth is roughly halved compared with separated channels.
+
+\begin{center}
+\includegraphics{figures/ch11-subcarriers.pdf}
+
+\textbf{Figure 11.1:} Each spectrum is zero at the centres of the others.
+\end{center}
+
+\begin{examplebox}{Example 1 (Choosing \(N\))}
+\(B = 1\) MHz and \(\sigma_T = 5\) \(\mu\)s.
+
+\medskip
+\(B_c\approx 1/\sigma_T = 200\) kHz. Ask for \(B_N\le B_c/10 = 20\) kHz, so \(N\ge 50\). Take the power of two \(N = 64\): \(B_N = 15.6\) kHz and \(T_N = 64\) \(\mu\)s, about 13 times the delay spread.
+\end{examplebox}

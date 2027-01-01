@@ -1,0 +1,29 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[stt, minimum size=8mm] (v1) at (0.0,0) {$v_1$};
+\node[stt, minimum size=8mm] (v2) at (1.8,0) {$v_2$};
+\node[stt, minimum size=8mm] (v3) at (3.6,0) {$v_3$};
+\node[stt, minimum size=8mm] (v4) at (5.4,0) {$v_4$};
+\node[stt, minimum size=8mm] (v5) at (7.2,0) {$v_5$};
+\node[stt, minimum size=8mm] (v6) at (9.0,0) {$v_6$};
+\node[blk] (c1) at (0.9,-2.5) {check 1};
+\draw[thick] (v1) -- (c1);
+\draw[thick] (v2) -- (c1);
+\draw[thick] (v4) -- (c1);
+\node[blk] (c2) at (3.3,-2.5) {check 2};
+\draw[thick] (v2) -- (c2);
+\draw[thick] (v3) -- (c2);
+\draw[thick] (v5) -- (c2);
+\node[blk] (c3) at (5.7,-2.5) {check 3};
+\draw[thick] (v1) -- (c3);
+\draw[thick] (v3) -- (c3);
+\draw[thick] (v6) -- (c3);
+\node[blk] (c4) at (8.1,-2.5) {check 4};
+\draw[thick] (v4) -- (c4);
+\draw[thick] (v5) -- (c4);
+\draw[thick] (v6) -- (c4);
+
+\end{tikzpicture}
+\end{document}

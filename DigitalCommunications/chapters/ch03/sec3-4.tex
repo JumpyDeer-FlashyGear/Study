@@ -1,0 +1,53 @@
+\section{Wideband Fading}
+\label{sec:3.4}
+
+When the signal is wide enough to see separate delays, different frequencies fade differently.
+
+\textbf{Textbook:} Goldsmith, Sec.~3.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute the delay spread from a power delay profile;
+    \item relate delay spread to coherence bandwidth, and Doppler spread to coherence time; and
+    \item classify a channel.
+\end{itemize}
+
+\subsection*{Power Delay Profile}
+\label{subsec:3.4.1}
+
+The \textbf{power delay profile} \(A_c(\tau)\) is the average power arriving with delay \(\tau\). Its mean and root-mean-square (rms) spread are
+\[
+\mu_T = \frac{\int \tau A_c(\tau)\,d\tau}{\int A_c(\tau)\,d\tau},
+\qquad
+\sigma_T = \sqrt{\frac{\int (\tau-\mu_T)^2 A_c(\tau)\,d\tau}{\int A_c(\tau)\,d\tau}} .
+\]
+
+The \textbf{coherence bandwidth} \(B_c\) is the range of frequencies that fade together. It is inversely proportional to \(\sigma_T\); common rules are \(B_c\approx 1/\sigma_T\) for a loose estimate and \(B_c\approx 1/(5\sigma_T)\) for a strict one.
+
+\subsection*{Doppler Spread}
+\label{subsec:3.4.2}
+
+The Fourier transform of the channel correlation over both delay and time gives the \textbf{scattering function}, which shows the power at each delay and Doppler shift. The width of its Doppler part is the \textbf{Doppler spread} \(B_D\), and the coherence time is about \(T_c \approx 1/B_D\).
+
+\begin{definitionbox}{Channel Classification}
+For a signal of symbol time \(T_s\) and bandwidth \(B\approx 1/T_s\):
+\begin{itemize}
+    \item \textbf{flat} if \(B \ll B_c\), and \textbf{frequency selective} otherwise;
+    \item \textbf{slow} if \(T_s \ll T_c\), and \textbf{fast} otherwise.
+\end{itemize}
+\end{definitionbox}
+
+\begin{examplebox}{Example 1 (Three Paths)}
+Powers of 0, \(-3\) and \(-10\) dB arrive at delays 0, 1 and 3 \(\mu\)s.
+
+\medskip
+In linear units the powers are 1, 0.501 and 0.1. Using sums in place of the integrals, \(\mu_T = 0.50\) \(\mu\)s and \(\sigma_T = 0.79\) \(\mu\)s.
+
+So \(B_c \approx 1/(5\sigma_T) = 253\) kHz. A 25 kHz VHF channel is flat; a 20 MHz Wi-Fi channel is strongly frequency selective.
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch03-pdp.pdf}
+
+\textbf{Figure 3.3:} The power delay profile of Example~1.
+\end{center}

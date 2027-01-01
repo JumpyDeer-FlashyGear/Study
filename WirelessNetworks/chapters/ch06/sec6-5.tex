@@ -1,0 +1,50 @@
+\section{Performance and Fairness}
+\label{sec:6.5}
+
+A new congestion control must use fast paths well without starving the flows that share them.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compare the time between losses for Reno and CUBIC;
+    \item explain CUBIC's fairness across different RTTs; and
+    \item say where CUBIC helps and where it changes little.
+\end{itemize}
+
+\subsection*{Time Between Losses}
+\label{subsec:6.5.1}
+
+If the path holds \(W_{\max}\) segments, the time between losses is
+\[
+D_{\mathrm{CUBIC}}=K=\sqrt[3]{\frac{bW_{\max}}{C}},\qquad
+D_{\mathrm{Reno}}=\frac{W_{\max}}{2}\,\mathrm{RTT}.
+\]
+
+\begin{examplebox}{Example 1 (RTT of 50 ms)}
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+\(W_{\max}\) & Reno & CUBIC\\
+\midrule
+2000 & 50 s & 10 s\\
+250 & 6.25 s & 5 s\\
+54 & 1.35 s & 3 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+For large windows CUBIC recovers far sooner. For small ones the plain cubic curve is slower than Reno, which is why the friendly mode exists.
+\end{examplebox}
+
+\subsection*{Fairness}
+\label{subsec:6.5.2}
+
+\begin{itemize}
+    \item \textbf{Between CUBIC flows:} flows sharing a bottleneck and losing together have the same \(K\) and similar windows even if their RTTs differ. Their rates are then in proportion to \(1/\mathrm{RTT}\). Under some conditions Reno's ratio is \(1/\mathrm{RTT}^2\).
+    \item \textbf{With Reno on short paths} (8 ms in the lecture simulation): the two share the capacity evenly.
+    \item \textbf{With Reno on long paths} (82 ms and more): Reno cannot use its share, and CUBIC obtains much more.
+\end{itemize}
+
+The RFC's response table shows the same pattern. At 100 ms and \(p=10^{-4}\), the mean windows are 120 segments for Reno and 187 for CUBIC; at \(p=10^{-6}\), 1200 and 5926.
+
+\begin{remarkbox}{Remark (Only Half Friendly)}
+CUBIC never chooses a smaller window than Reno would, but nothing stops it from choosing a much larger one. Small BDP paths see Reno behaviour; large BDP paths see a more aggressive sender.
+\end{remarkbox}

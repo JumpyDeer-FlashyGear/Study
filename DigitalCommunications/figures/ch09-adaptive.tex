@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node (in) at (0,0) {data};
+\node[blk] (tx) at (2.8,0) {Adaptive coder\\and modulator};
+\node[blk] (ch) at (6.8,0) {Fading\\channel};
+\node[blk] (rx) at (10.6,0) {Demodulator\\and decoder};
+\node[blk] (est) at (10.6,-2.3) {Channel\\estimator};
+\draw[flow] (in) -- (tx); \draw[flow] (tx) -- (ch); \draw[flow] (ch) -- (rx);
+\draw[flow] (rx) -- (est);
+\draw[flow, rmkFrame] (est) -| node[below, pos=0.25] {feedback: channel state} (tx);
+\end{tikzpicture}
+\end{document}

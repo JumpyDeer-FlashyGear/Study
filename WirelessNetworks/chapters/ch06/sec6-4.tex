@@ -1,0 +1,80 @@
+\section{CUBIC Throughput}
+\label{sec:6.4}
+
+As for AIMD, assume that losses are regular, one every \(1/p\) segments. The window then repeats the concave part of the curve.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item derive the CUBIC window and send rate from \(p\) and RTT;
+    \item use the formula printed on the exam sheet; and
+    \item find when CUBIC behaves as Reno.
+\end{itemize}
+
+\subsection*{Deterministic Loss Model}
+\label{subsec:6.4.1}
+
+A cycle lasts \(K\) seconds and rises to a peak \(W\). Counting one window per RTT, the segments sent are
+\[
+S=\frac{1}{\mathrm{RTT}}\int_0^K W(t)\,dt=\frac{WK-CK^4/4}{\mathrm{RTT}}=\frac{WK\,(1-b/4)}{\mathrm{RTT}} .
+\]
+
+\begin{theorembox}{Theorem 1 (CUBIC Window and Rate)}
+Setting \(S=1/p\) and using \(K=\sqrt[3]{bW/C}\):
+\[
+W=\left(\frac{C}{b}\right)^{1/4}\left(1-\frac b4\right)^{-3/4}\left(\frac{\mathrm{RTT}}{p}\right)^{3/4}.
+\]
+The mean window is \((1-b/4)\,W\) and the send rate is \(G=(1-b/4)\,W/\mathrm{RTT}\), which is proportional to \(\mathrm{RTT}^{-1/4}p^{-3/4}\).
+\end{theorembox}
+
+The mean window equals the expression in RFC 8312, \(\bigl[C(4-b)/(4b)\bigr]^{1/4}(\mathrm{RTT}/p)^{3/4}\). For \(C=0.4\), \(b=0.3\) its constant is 1.054.
+
+\subsection*{The Exam Sheet Form}
+\label{subsec:6.4.2}
+
+\begin{definitionbox}{Expected Window on the Formula Sheet}
+The February 2026 paper gives the peak window as
+\[
+E[W]\approx\sqrt{\xi_c\left(\frac{\mathrm{RTT}}{p}\right)^{3/2}},\qquad
+\xi_c=\frac32\sqrt{\frac{C}{2b}}\,\frac{1}{(1-b/4)^{3/2}} .
+\]
+\end{definitionbox}
+
+For \(b=0.2\), \(C=0.4\) this gives \(\xi_c=1.620\) and \(E[W]=1.273\,(\mathrm{RTT}/p)^{3/4}\). The derivation above gives 1.236. The 3\% gap comes from a slightly different constant in the model. Use the sheet's formula in the exam.
+
+\subsection*{The TCP-Friendly Condition}
+\label{subsec:6.4.3}
+
+CUBIC follows Reno when its own window would be smaller than Reno's:
+\[
+\sqrt{\xi_c}\left(\frac{\mathrm{RTT}}{p}\right)^{3/4}\le\sqrt{\frac{8}{3p}}
+\quad\Longleftrightarrow\quad
+\mathrm{RTT}\le\left(\frac{8\sqrt p}{3\,\xi_c}\right)^{2/3}.
+\]
+Here \(p\) and RTT are end to end. If only the wired RTT is asked for, subtract the wireless delay.
+
+\begin{examplebox}{Example 2 (Which Mode, and How Fast?)}
+Take \(p=10^{-4}\). The limit is \(\mathrm{RTT}\le(8\times0.01/4.86)^{2/3}=64.7\) ms.
+
+At \(\mathrm{RTT}=100\) ms CUBIC is above the limit: \(\mathrm{RTT}/p=1000\), so \(E[W]=1.273\times1000^{3/4}=226\), against \(\sqrt{8/(3p)}=163\) for Reno. The rates are \(0.95\times226/0.1=2150\) and \(0.75\times163/0.1=1225\) segments/s.
+\end{examplebox}
+
+With a largest window \(W_{\max}^{\mathrm{adv}}\) set by the receiver, the rate is also capped at \(W_{\max}^{\mathrm{adv}}/\mathrm{RTT}\).
+
+\subsection*{Send Rate Curves}
+\label{subsec:6.4.4}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch06-rate-rtt.pdf}
+
+\textbf{Figure 6.4:} Send rate against RTT for \(p=0.01\).
+\end{center}
+
+Without timeouts, Reno's rate falls as \(1/\mathrm{RTT}\) and grows without limit as the RTT shrinks. With timeouts it levels off. CUBIC depends much less on RTT, and the two CUBIC curves merge for long paths.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch06-rate-p.pdf}
+
+\textbf{Figure 6.5:} Send rate against \(p\) for \(\mathrm{RTT}=50\) ms and a largest window of 64 segments.
+\end{center}
+
+On this short path the friendly mode coincides with Reno. At small \(p\) every protocol reaches the window limit.

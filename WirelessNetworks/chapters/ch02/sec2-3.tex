@@ -1,0 +1,66 @@
+\section{A Single-Carrier Sensing System}
+\label{sec:2.3}
+
+This section follows one complete example, from the pilot signal to the position and speed of a target.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item detect paths by cross-correlation;
+    \item turn relative delays and an angle into a distance; and
+    \item estimate the Doppler shift of a detected path.
+\end{itemize}
+
+\subsection*{Detecting the Paths}
+\label{subsec:2.3.1}
+
+The transmitter sends a known binary pilot \(s[k]\) of length \(L\) at symbol rate \(B=1.76\) GHz. Common choices are Golay, Gold and Zadoff--Chu sequences; low-order modulation makes them robust.
+The receiver gets several delayed and weakened copies plus noise, which can hide the echoes. It slides the known pilot along the received signal \(r\):
+\[
+R[m] = \sum_{k=0}^{L-1} r[k+m]\,s^*[k].
+\]
+This is pattern matching: \(R[m]\) is large when a copy of the pilot starts at sample \(m\). The result is an estimate of the channel impulse response (CIR).
+
+\begin{center}
+\includegraphics{figures/ch02-xcorr.pdf}
+
+\textbf{Figure 2.2:} Cross-correlation with three paths.
+\end{center}
+
+Peaks above a threshold are counted as paths. Their positions give delays only \emph{relative} to the first (LoS) peak, \(\Delta\tau_n = \tau_n-\tau_0\), because TX and RX share no absolute clock.
+
+\subsection*{Locating a Target}
+\label{subsec:2.3.2}
+
+If the TX--RX distance \(d_0\) is known, the reflected path length is \(s = d_0 + c\,\Delta\tau_n\). With the \emph{angle of departure} \(\theta\) (at the TX, between the LoS and the target, assumed estimated), the law of cosines gives:
+
+\begin{theorembox}{Theorem 1 (Bistatic Localisation)}
+\[
+d_{\mathrm{tx}} = \frac{s^2-d_0^2}{2(s-d_0\cos\theta)},
+\qquad
+d_{\mathrm{rx}} = s-d_{\mathrm{tx}} .
+\]
+\end{theorembox}
+
+\subsection*{Estimating the Speed}
+\label{subsec:2.3.3}
+
+Repeat the pilot many times, record the complex value of the CIR at the target's peak each time, apply a DFT to that sequence and locate the maximum. This gives \(f_D\), and \(v_n=\lambda f_D\). Noise, angle errors and finite resolution make each estimate uncertain.
+
+\begin{center}
+\includegraphics{figures/ch02-pipeline.pdf}
+
+\textbf{Figure 2.3:} The complete processing chain.
+\end{center}
+
+\begin{examplebox}{Example 2 (Position and Speed)}
+Let \(d_0=10\) m, \(\Delta\tau=10\) ns, \(\theta=30^\circ\), \(\lambda=5\) mm. The DFT of the peak peaks at \(f_D=400\) Hz.
+
+\medskip
+\textbf{Solution.} \(s = 10 + 3\times10^8\cdot10^{-8} = 13\) m, so
+\[
+d_{\mathrm{tx}} = \frac{13^2-10^2}{2(13-10\cos30^\circ)} = 7.95 \text{ m},
+\qquad
+d_{\mathrm{rx}} = 5.05\text{ m}.
+\]
+The path shortens at \(v = 0.005\cdot400 = 2\) m/s.
+\end{examplebox}

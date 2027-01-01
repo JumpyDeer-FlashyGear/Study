@@ -1,0 +1,57 @@
+\section{Signal Model and Signal Space}
+\label{sec:4.2}
+
+A modulator has a finite set of waveforms. Treating each waveform as a point makes detection a matter of geometry.
+
+\textbf{Textbook:} Goldsmith, Sec.~5.1, 5.1.1 and 5.1.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe the additive noise model used for detection;
+    \item represent signals as points using basis functions; and
+    \item compute symbol energy and distances between points.
+\end{itemize}
+
+\subsection*{The System Model}
+\label{subsec:4.2.1}
+
+Every \(T\) seconds the transmitter picks one of \(M = 2^K\) messages \(m_i\) (\(K\) bits each) and sends the waveform \(s_i(t)\). The receiver gets
+\[
+r(t) = s_i(t) + n(t),
+\]
+where \(n(t)\) is \textbf{additive white Gaussian noise} (AWGN) with power spectral density \(N_0/2\). The symbol rate is \(R_s = 1/T\) and the bit rate is \(R_b = K R_s\).
+
+\subsection*{Signals as Vectors}
+\label{subsec:4.2.2}
+
+\begin{definitionbox}{Orthonormal Basis}
+Functions \(\phi_1,\dots,\phi_N\) on \([0,T)\) form an orthonormal basis if \(\int_0^T \phi_j(t)\phi_k(t)\,dt\) is 1 when \(j=k\) and 0 otherwise. Each signal can then be written as
+\[
+s_i(t) = \sum_{j=1}^{N}s_{ij}\,\phi_j(t),
+\qquad
+s_{ij} = \int_0^T s_i(t)\,\phi_j(t)\,dt .
+\]
+\end{definitionbox}
+
+The vector \(\symbf{s}_i = (s_{i1},\dots,s_{iN})\) is a \textbf{constellation point}. Energies become squared lengths, \(E_i = \|\symbf{s}_i\|^2\), and \(\int (s_i-s_k)^2\,dt = \|\symbf{s}_i-\symbf{s}_k\|^2\).
+
+The \textbf{Gram--Schmidt procedure} builds a basis: take one signal and scale it to unit energy; for each next signal, subtract its projections on the functions already found and scale what remains.
+
+For carrier modulation two basis functions usually suffice:
+\[
+\phi_1(t) = \sqrt{\tfrac{2}{T}}\cos 2\pi f_c t,
+\qquad
+\phi_2(t) = \sqrt{\tfrac{2}{T}}\sin 2\pi f_c t,
+\]
+assuming a rectangular pulse and \(f_c T \gg 1\).
+
+\begin{examplebox}{Example 1 (Gram--Schmidt)}
+Let \(s_1(t) = 1\) on \([0,2]\) and \(s_2(t) = 1\) on \([0,1]\), both zero elsewhere.
+
+\medskip
+\(E_1 = 2\), so \(\phi_1 = s_1/\sqrt2\). The projection of \(s_2\) on \(\phi_1\) is \(1/\sqrt2\). The remainder \(s_2 - \phi_1/\sqrt2\) equals \(+1/2\) on \([0,1]\) and \(-1/2\) on \((1,2]\), with energy \(1/2\). Scaling it gives \(\phi_2\), and
+\[
+\symbf{s}_1 = (\sqrt2,\,0),\qquad \symbf{s}_2 = \left(\tfrac{1}{\sqrt2},\,\tfrac{1}{\sqrt2}\right).
+\]
+The squared distance is \(1/2+1/2 = 1\), the energy of \(s_1-s_2\).
+\end{examplebox}

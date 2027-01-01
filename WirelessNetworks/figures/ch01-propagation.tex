@@ -1,0 +1,19 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk] (bs) at (0,0) {Base station};
+\node[blk] (ue) at (11,0) {User\\equipment};
+\draw[flow, primaryColor] (bs) -- node[above, pos=0.5] {A: line of sight} (ue);
+\fill[exFrame!40] (3.2,2.2) rectangle (6,2.5);
+\draw[flow, thmFrame] (bs.north) -- (4.6,2.2) -- (ue.north);
+\node[above] at (4.6,2.5) {B: reflection (large surface)};
+\fill[exFrame] (3.6,-1.8) circle (2pt);
+\draw[flow, rmkFrame] (bs.south east) -- (3.6,-1.8) -- (ue.south west);
+\foreach \a in {220,260,300} \draw[->, rmkFrame] (3.6,-1.8) -- ++(\a:0.6);
+\node[below] at (3.6,-2.4) {C: scattering (small object)};
+\fill[exFrame!40] (8,-2.6) -- (8.6,-1.4) -- (9.2,-2.6) -- cycle;
+\draw[flow, defFrame, dashed] (bs.south) to[out=-80, in=180] (4,-3.3) -- (8.6,-1.4) -- (ue.south);
+\node[below] at (9,-3.3) {D: diffraction (edge)};
+\end{tikzpicture}
+\end{document}

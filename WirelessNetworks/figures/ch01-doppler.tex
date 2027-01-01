@@ -1,0 +1,16 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[ax] (0,0) -- (7,0) node[right] {direction of motion};
+\fill[primaryColor] (1,0) circle (3pt) node[below] {$t$};
+\fill[primaryColor] (4,0) circle (3pt) node[below] {$t+\Delta t$};
+\draw[flow, thmFrame] (1,0) -- (4,0) node[midway, below] {$v\,\Delta t$};
+\draw[flow, rmkFrame] (5,4) -- (1,0);
+\draw[flow, rmkFrame] (8,4) -- (4,0);
+\draw[dashed, thick] (4,0) -- (2.5,1.5);
+\draw (1.8,0) arc (0:45:0.8); \node at (2.05,0.35) {$\theta$};
+\node[left] at (1.9,1.15) {$\Delta d = v\,\Delta t\cos\theta$};
+\node[above] at (6.5,4) {incoming wave};
+\end{tikzpicture}
+\end{document}

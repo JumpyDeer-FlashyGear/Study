@@ -1,0 +1,59 @@
+\section{Receiver Diversity}
+\label{sec:6.2}
+
+With several receive antennas, the receiver decides how to use the copies.
+
+\textbf{Textbook:} Goldsmith, Sec.~7.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe selection, threshold, maximal-ratio and equal-gain combining;
+    \item compute outage for selection and maximal-ratio combining; and
+    \item compare their gains.
+\end{itemize}
+
+\subsection*{Combining Methods}
+\label{subsec:6.2.1}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth]{figures/ch06-combiner.pdf}
+
+\textbf{Figure 6.1:} A linear combiner with \(M\) branches.
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Selection (SC):} use only the strongest branch.
+    \item \textbf{Threshold:} stay on one branch until it falls below a level, then switch. No need to watch all branches.
+    \item \textbf{Maximal-ratio (MRC):} weight each branch by the conjugate of its channel gain. This is optimal, and the combined SNR is the sum \(\gamma_\Sigma = \sum_i\gamma_i\).
+    \item \textbf{Equal-gain (EGC):} only align the phases. Nearly as good as MRC and simpler.
+\end{itemize}
+
+\subsection*{Outage Under Rayleigh Fading}
+\label{subsec:6.2.2}
+
+\begin{theorembox}{Theorem 1 (SC and MRC)}
+With \(M\) independent branches of mean SNR \(\bar\gamma\) and \(x = \gamma_0/\bar\gamma\),
+\[
+P_{\mathrm{out}}^{\mathrm{SC}} = \bigl(1-e^{-x}\bigr)^M,
+\qquad
+P_{\mathrm{out}}^{\mathrm{MRC}} = 1-e^{-x}\sum_{k=0}^{M-1}\frac{x^k}{k!}.
+\]
+The mean combined SNR is \(\bar\gamma\sum_{i=1}^{M}1/i\) for SC and \(M\bar\gamma\) for MRC.
+\end{theorembox}
+
+Both methods have diversity order \(M\). MRC has the larger array gain.
+
+\begin{center}
+\includegraphics{figures/ch06-outage.pdf}
+
+\textbf{Figure 6.2:} Outage against mean branch SNR.
+\end{center}
+
+\begin{examplebox}{Example 2 (Two Antennas)}
+\(\bar\gamma = 20\) dB and \(\gamma_0 = 10\) dB, so \(x = 0.1\).
+
+\medskip
+One antenna: \(P_{\mathrm{out}} = 0.095\). SC with two: \(0.095^2 = 0.0091\). MRC with two: \(1-e^{-0.1}(1.1) = 0.0047\).
+
+The second antenna cuts outage by a factor of 10 to 20. The first extra branch brings the largest improvement.
+\end{examplebox}

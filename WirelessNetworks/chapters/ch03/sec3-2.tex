@@ -1,0 +1,99 @@
+\section{A Markov Model of Rayleigh Fading}
+\label{sec:3.2}
+
+This section follows Wang and Moayeri (1995), the first to compute such a Markov chain from physical parameters.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item split the SNR range into states and find their probabilities;
+    \item compute transition probabilities from level crossing rates; and
+    \item compute the PDU error probability of each state.
+\end{itemize}
+
+\begin{remarkbox}{Exam Focus}
+These steps turn distance, power and mobility into packet error statistics. In the reverse direction, a required error rate gives a required SNR threshold or \(\gamma_0\), and then a distance or power.
+\end{remarkbox}
+
+\subsection*{States from SNR Intervals}
+\label{subsec:3.2.1}
+
+Choose thresholds \(0=\Gamma_0<\Gamma_1<\dots<\Gamma_K=\infty\). The channel is in state \(k\) when the SNR lies in \([\Gamma_k,\Gamma_{k+1})\).
+
+\begin{center}
+\includegraphics{figures/ch03-quantisation.pdf}
+
+\textbf{Figure 3.1:} A fading SNR trace split into four states.
+\end{center}
+
+\begin{theorembox}{Theorem 1 (State Probabilities)}
+\[
+\pi_k = \int_{\Gamma_k}^{\Gamma_{k+1}}\frac1{\gamma_0}e^{-\gamma/\gamma_0}\,d\gamma = e^{-\Gamma_k/\gamma_0}-e^{-\Gamma_{k+1}/\gamma_0}.
+\]
+\end{theorembox}
+
+The \textbf{equal probability method} sets \(\pi_k=1/K\). Solving for \(\Gamma_1\), then \(\Gamma_2\), and so on, gives
+\[
+\Gamma_k = \gamma_0\ln\frac{K}{K-k}.
+\]
+The intervals are not equally wide. Both \(T\) and the thresholds decide how well the chain matches the real channel.
+
+\subsection*{Transition Probabilities}
+\label{subsec:3.2.2}
+
+Assume fading is slow compared with \(T\), so the chain only stays or moves to a neighbouring state.
+
+\begin{theorembox}{Theorem 2 (Level Crossing Approximation)}
+\[
+P_{k,k+1}\approx\frac{N(\Gamma_{k+1})\,T}{\pi_k},
+\qquad
+P_{k,k-1}\approx\frac{N(\Gamma_k)\,T}{\pi_k},
+\]
+\[
+P_{k,k} = 1-P_{k,k+1}-P_{k,k-1},
+\qquad
+P_{ij}=0 \text{ if } |i-j|>1,
+\]
+with \(N(\Gamma)\) from Section~\ref{sec:1.5}.
+\end{theorembox}
+
+This is the number of crossings per second divided by the number of slots per second spent in state \(k\) (\(\pi_k/T\)). It is valid only if the results are much smaller than 1.
+
+\begin{center}
+\includegraphics{figures/ch03-fsmc.pdf}
+
+\textbf{Figure 3.2:} Only neighbouring states are connected.
+\end{center}
+
+\subsection*{PDU Error Probability per State}
+\label{subsec:3.2.3}
+
+Let \(f(\gamma)\) be the bit error rate at SNR \(\gamma\), set by modulation and coding (for coherent BPSK, \(f(\gamma)=Q(\sqrt{2\gamma})\)). With independent bit errors and a PDU of \(\ell\) bits, the PDU fails with probability \(P_{\mathrm{PDU}}(\gamma) = 1-(1-f(\gamma))^{\ell}\).
+
+\begin{theorembox}{Theorem 3 (State Error Probability)}
+\[
+P_e(k) = \frac{1}{\pi_k}\int_{\Gamma_k}^{\Gamma_{k+1}}\frac1{\gamma_0}e^{-\gamma/\gamma_0}\,P_{\mathrm{PDU}}(\gamma)\,d\gamma .
+\]
+\end{theorembox}
+
+The fraction is the density of the SNR \emph{given} that the channel is in state \(k\). The overall PDU error rate is \(\sum_k\pi_kP_e(k)\).
+For BPSK the average \emph{bit} error rate over all states has the closed form \(\tfrac12\bigl(1-\sqrt{\gamma_0/(1+\gamma_0)}\bigr)\).
+
+\begin{examplebox}{Example 4 (Four-State Chain)}
+Let \(K=4\), \(\gamma_0=10\), \(f_m=10\) Hz and \(T=1\) ms.
+
+\medskip
+\textbf{Thresholds.} \(\Gamma_1=10\ln\tfrac43=2.88\), \(\Gamma_2=10\ln2=6.93\), \(\Gamma_3=10\ln4=13.86\).
+
+\textbf{Crossing rates.} \(N(\Gamma_1)=10.08\), \(N(\Gamma_2)=10.43\), \(N(\Gamma_3)=7.38\) per second.
+
+\textbf{Matrix.} Since \(\pi_k=0.25\):
+\[
+\mathbf P\approx
+\begin{pmatrix}
+0.9597&0.0403&0&0\\
+0.0403&0.9180&0.0417&0\\
+0&0.0417&0.9288&0.0295\\
+0&0&0.0295&0.9705
+\end{pmatrix}.
+\]
+\end{examplebox}

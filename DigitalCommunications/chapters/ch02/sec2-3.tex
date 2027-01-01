@@ -1,0 +1,59 @@
+\section{General Ray Tracing}
+\label{sec:2.3}
+
+When the map of an area is known, the computer can follow many rays and add them up.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.8.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item list the kinds of rays a ray tracer follows;
+    \item estimate the loss caused by a sharp obstacle; and
+    \item state the limits of ray tracing.
+\end{itemize}
+
+\subsection*{Adding Rays}
+\label{subsec:2.3.1}
+
+The received signal is the sum of all rays, each with its own amplitude, delay and phase:
+\begin{itemize}
+    \item \textbf{Direct and reflected rays.} In a street between buildings, the \emph{ten-ray model} includes the direct ray and those with up to three wall or ground bounces.
+    \item \textbf{Diffracted rays}, which bend over roofs and around corners.
+    \item \textbf{Scattered rays}, whose power falls with the product of the two distances squared, so they matter only when the object is close to one end.
+\end{itemize}
+
+\subsection*{Knife-Edge Diffraction}
+\label{subsec:2.3.2}
+
+A hill or roof can be approximated by a thin wall (Figure~2.2).
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch02-knife.pdf}
+
+\textbf{Figure 2.2:} Knife-edge diffraction; \(h\) is the height above the direct line.
+\end{center}
+
+\begin{theorembox}{Theorem 1 (Knife-Edge Loss)}
+Define the Fresnel parameter
+\[
+v = h\sqrt{\frac{2(d+d')}{\lambda\,d\,d'}} .
+\]
+For \(v > -0.7\), the extra loss beyond free space is approximately
+\[
+J(v) = 6.9 + 20\log_{10}\!\left(\sqrt{(v-0.1)^2+1} + v - 0.1\right)\ \text{dB}.
+\]
+\end{theorembox}
+
+An edge that just touches the direct line (\(v=0\)) already costs 6 dB. This approximation is the one recommended in ITU-R P.526.
+
+\begin{examplebox}{Example 2 (A Building in the Way)}
+A 900 MHz link has a building half-way along a 1 km path, rising \(h=10\) m above the direct line.
+
+\medskip
+\(v = 10\sqrt{2\times1000/(0.333\times500\times500)} = 1.55\), so \(J = 17.0\) dB. The free-space loss is 91.5 dB, giving a total of about 108.5 dB.
+\end{examplebox}
+
+\subsection*{Limits}
+\label{subsec:2.3.3}
+
+Ray tracing needs accurate building shapes and materials, and it must be redone for each new TX position. It works when objects are large compared with the wavelength. It is popular for planning indoor networks and small urban cells.

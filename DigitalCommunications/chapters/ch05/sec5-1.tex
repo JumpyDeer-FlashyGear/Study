@@ -1,0 +1,40 @@
+\section{Capacity of the AWGN Channel}
+\label{sec:5.1}
+
+Capacity is the highest data rate that can be sent with an error probability as small as we like. It is a yardstick for every real system.
+
+\textbf{Textbook:} Goldsmith, Sec.~4.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item apply Shannon's capacity formula;
+    \item explain the minimum energy per bit; and
+    \item measure how far a real waveform is from capacity.
+\end{itemize}
+
+\subsection*{Shannon's Formula}
+\label{subsec:5.1.1}
+
+\begin{theorembox}{Theorem 1 (AWGN Capacity)}
+For bandwidth \(B\), received power \(P\) and noise density \(N_0/2\),
+\[
+C = B\log_2(1+\gamma),
+\qquad
+\gamma = \frac{P}{N_0 B}.
+\]
+\end{theorembox}
+
+Capacity grows with power only logarithmically: each extra bit/s/Hz needs about 3 dB more at high SNR. It grows with bandwidth at first, then levels off at \(1.44\,P/N_0\).
+
+Writing \(P = E_b C\) with spectral efficiency \(\eta = C/B\) gives \(E_b/N_0 \ge (2^{\eta}-1)/\eta\). As \(\eta\to0\) this tends to \(\ln 2 = -1.59\) dB: no system can work below it.
+
+\begin{examplebox}{Example 2 (VDES Against Capacity)}
+The waveform TER-MCS-5.25 (16-QAM, rate \(3/4\), 25 kHz) carries 1296 bits per 25.8 ms slot and needs \(E_s/N_0 = 10.2\) dB at 19.2 ksymbol/s.
+
+\medskip
+The rate is \(1296/0.0258 = 50.2\) kbit/s. The SNR in 25 kHz is \(10^{1.02}\times19.2/25 = 8.04\), so
+\[
+C = 25\,000\log_2(9.04) = 79.4\ \text{kbit/s}.
+\]
+The waveform reaches 63\% of capacity, including the cost of synchronisation and guard time.
+\end{examplebox}

@@ -1,0 +1,36 @@
+\section{The Spread-Spectrum Principle}
+\label{sec:12.1}
+
+\textbf{Spread spectrum} deliberately uses much more bandwidth than the data needs. This protects against interference and echoes.
+
+\textbf{Textbook:} Goldsmith, Sec.~13.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe direct-sequence and frequency-hopping systems;
+    \item compute the processing gain; and
+    \item despread a symbol.
+\end{itemize}
+
+\subsection*{Two Methods}
+\label{subsec:12.1.1}
+
+\begin{itemize}
+    \item \textbf{Direct sequence (DSSS):} multiply each symbol by a fast code of \(\pm1\) \emph{chips}. The receiver multiplies by the same code.
+    \item \textbf{Frequency hopping (FHSS):} jump between carriers following a code.
+\end{itemize}
+
+\begin{definitionbox}{Processing Gain}
+With symbol time \(T_s\) and chip time \(T_c\), \(G = T_s/T_c\). It is about the factor by which despreading suppresses narrowband interference.
+\end{definitionbox}
+
+Despreading collects the wanted signal back into its narrow band, while an interferer is spread out, so a filter removes most of it. It does not help against white noise. A good code also has low correlation with its own delayed copies, so echoes are suppressed, or collected separately by a \textbf{RAKE receiver}.
+
+\begin{examplebox}{Example 1 (Spreading and Despreading)}
+The code is \((1,-1,1,1)\) and the bit is \(-1\).
+
+\medskip
+Sent chips: \((-1,1,-1,-1)\). An interferer adds \(+1\) to every chip, giving \((0,2,0,0)\). Multiply by the code: \((0,-2,0,0)\). The average is \(-0.5\), so the decision is \(-1\), correct.
+
+\textbf{VDES.} The satellite waveform with 33.6 kchip/s and 2.1 ksymbol/s has \(G = 16\), or 12 dB.
+\end{examplebox}

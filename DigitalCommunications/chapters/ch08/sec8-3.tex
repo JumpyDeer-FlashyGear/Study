@@ -1,0 +1,45 @@
+\section{Convolutional Codes}
+\label{sec:8.3}
+
+A convolutional code encodes a continuous stream, using the current bit and a few earlier ones.
+
+\textbf{Textbook:} Goldsmith, Sec.~8.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item encode with a shift-register encoder; and
+    \item explain how the Viterbi algorithm decodes.
+\end{itemize}
+
+\subsection*{Encoder and Trellis}
+\label{subsec:8.3.1}
+
+\begin{center}
+\includegraphics[width=0.75\linewidth]{figures/ch08-conv.pdf}
+
+\textbf{Figure 8.1:} A rate \(1/2\) encoder with two memory cells.
+\end{center}
+
+The contents \((s_1,s_2)\) are the \textbf{state}. The \textbf{trellis} is a drawing of all states over time, with a branch for each input bit. Every codeword is one path through it. The \textbf{free distance} \(d_{\mathrm{free}}\), the smallest distance between two paths that split and rejoin, is 5 for this code.
+
+\subsection*{Viterbi Decoding}
+\label{subsec:8.3.2}
+
+The decoder looks for the path closest to the received sequence. At each step, only the best path into each state is kept (the \emph{survivor}), because any continuation adds the same cost to all paths entering that state. The work grows linearly with the length, but exponentially with the memory.
+
+\begin{examplebox}{Example 1 (Encode and Decode)}
+Encode 1011, then two zeros to return to state 00.
+
+\medskip
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+input & 1 & 0 & 1 & 1 & 0 & 0\\
+state before & 00 & 10 & 01 & 10 & 11 & 01\\
+output & 11 & 10 & 00 & 01 & 01 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Suppose 11 11 00 01 01 11 is received. The path of 1011 differs in one bit. Every other message differs in at least four bits, so the Viterbi decoder returns 1011.
+\end{examplebox}

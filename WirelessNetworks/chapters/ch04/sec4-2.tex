@@ -1,0 +1,111 @@
+\section{Packets, Plain ARQ and Packet Length}
+\label{sec:4.2}
+
+This section sets up the packet format, then finds the throughput of ARQ without coding and the best packet length. These are standard exam tools.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe the HARQ packet and its three levels of error detection;
+    \item use first step analysis to count retransmissions; and
+    \item compute ARQ throughput efficiency and the optimal packet length.
+\end{itemize}
+
+\subsection*{Packet Format}
+\label{subsec:4.2.1}
+
+User data plus CRC (Cyclic Redundancy Check, an error-detecting code) is split into \(M\) segments, each encoded with an RS code. The header is protected separately by a binary BCH code.
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figures/ch04-pdu.pdf}
+
+\textbf{Figure 4.2:} Building the encoded packet.
+\end{center}
+
+The \((255,139)\) BCH code adds 116 parity bits (14.5 bytes) and corrects \(t=15\) bit errors, so the header fails with probability
+\[
+P_h = \sum_{e=16}^{n}\binom{n}{e}P_b^e(1-P_b)^{n-e},\qquad n=255.
+\]
+RS alternatives of similar rate, (31,17) and (42,23), correct only 7 and 9 symbols. With bursts, (31,17) with 8-bit symbols could fix up to 56 bits, but with isolated errors just 7. The binary code is better for independent errors.
+
+\subsection*{Detecting Errors}
+\label{subsec:4.2.2}
+
+The receiver checks the header (BCH), then each segment (RS, which finds type F), then the whole packet (CRC, which catches the remaining type E errors).
+A random error slips past a CRC-16 with probability about \(2^{-16}=1.5\times10^{-5}\), and past a CRC-32 with about \(2^{-32}=2.3\times10^{-10}\). The analysis assumes every leftover error is caught.
+
+\subsection*{First Step Analysis}
+\label{subsec:4.2.3}
+
+Assume ideal \textbf{Selective Repeat (SR) ARQ}: only failed packets are resent, and feedback arrives after \(m\) slots while other packets keep being sent.
+
+\begin{theorembox}{Theorem 1 (Expected Transmissions)}
+If each attempt fails independently with probability \(p\), then \(\mathrm E[N_{\mathrm{tx}}] = 1 + p\,\mathrm E[N_{\mathrm{tx}}]\), so
+\[
+\mathrm E[N_{\mathrm{tx}}] = \frac{1}{1-p}.
+\]
+\end{theorembox}
+
+One transmission always happens. With probability \(p\) we are back where we started. This ``condition on the first outcome'' trick solves all the HARQ schemes too.
+
+\subsection*{Throughput of Plain ARQ}
+\label{subsec:4.2.4}
+
+\begin{definitionbox}{Throughput Efficiency}
+Useful information bits per packet divided by the expected number of bits sent to deliver it.
+\end{definitionbox}
+
+Let MTU be the maximum payload, CRC the CRC length, \(C\) the CRC plus IP header overhead, \(H\) the MAC header (with BCH parity) and \(O\) the physical layer overhead. Then
+\[
+L_{\mathrm{inf}} = \mathrm{MTU}+\mathrm{CRC}-C,\qquad
+L_{\mathrm{pkt}} = \mathrm{MTU}+\mathrm{CRC}+H+O .
+\]
+The packet is resent if the header or the uncoded payload fails:
+\[
+P_R^{\mathrm{no}} = 1-(1-P_h)(1-P_b)^{\mathrm{MTU}+\mathrm{CRC}},
+\qquad
+\eta_{\mathrm{no}} = \frac{L_{\mathrm{inf}}\,(1-P_R^{\mathrm{no}})}{L_{\mathrm{pkt}}}.
+\]
+
+\begin{examplebox}{Example 2 (ARQ Efficiency)}
+In all numerical examples: CRC \(=32\), \(C=192\), \(H=252\) and, as an assumed value, \(O=144\) bits. Let MTU \(=12000\) bits.
+
+\medskip
+\textbf{Solution.} \(L_{\mathrm{inf}}=11840\) and \(L_{\mathrm{pkt}}=12428\). The header term is negligible here.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(P_b\) & \(P_R^{\mathrm{no}}\) & \(\eta_{\mathrm{no}}\)\\
+\midrule
+\(10^{-5}\) & 0.113 & 0.845\\
+\(10^{-4}\) & 0.700 & 0.286\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch04-arq.pdf}
+
+\textbf{Figure 4.3:} Long packets win on clean channels, short packets on noisy ones.
+\end{center}
+
+\subsection*{Optimal Packet Length}
+\label{subsec:4.2.5}
+
+Let \(x\) be the PDU length, \(o\) its overhead and \(B_{\mathrm{LL}}\) the link rate. Ignoring other losses,
+\[
+\eta(x) = B_{\mathrm{LL}}\,\frac{x-o}{x}\,(1-P_b)^x .
+\]
+Setting the derivative to zero and writing \(\xi=\ln(1-P_b)<0\) gives \(o+\xi x(x-o)=0\).
+
+\begin{theorembox}{Theorem 3 (Optimal Length)}
+\[
+x^\star = \frac{o+\sqrt{o^2-4o/\ln(1-P_b)}}{2}.
+\]
+\end{theorembox}
+
+The plus sign gives the positive root, and it is a maximum. The logarithm is natural.
+
+\begin{examplebox}{Example 4 (Best Length)}
+For \(o=400\) bits and \(P_b=10^{-4}\): \(x^\star = 2210\) bits, with \(\eta/B_{\mathrm{LL}} = 0.657\). Compare 0.543 at 1000 bits and 0.558 at 5000 bits.
+\end{examplebox}

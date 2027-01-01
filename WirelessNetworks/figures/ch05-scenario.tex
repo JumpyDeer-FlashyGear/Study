@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk, minimum width=2.6cm] (ue) at (0,0) {Mobile\\station};
+\node[blk, minimum width=2.6cm] (ap) at (6,0) {Access\\point};
+\node[blk, minimum width=2.6cm] (fh) at (12,0) {Fixed\\host};
+\draw[thick, dashed, <->] (ue) -- node[above] {radio} node[below, font=\small] {SR-ARQ} (ap);
+\draw[thick, <->] (ap) -- node[above] {wired} node[below, font=\small] {i.i.d.\ losses} (fh);
+\draw[decorate, decoration={brace, amplitude=6pt}] (0,0.9) -- node[above=8pt] {$\mathrm{RTT}_1,\ P^{(1)}_{\mathrm{TCP}}$} (5.9,0.9);
+\draw[decorate, decoration={brace, amplitude=6pt}] (6.1,0.9) -- node[above=8pt] {$\mathrm{RTT}_2,\ P^{(2)}_{\mathrm{TCP}}$} (12,0.9);
+\draw[decorate, decoration={brace, amplitude=6pt, mirror}] (0,-1) -- node[below=8pt] {end-to-end TCP connection: $\mathrm{RTT},\ p$} (12,-1);
+\end{tikzpicture}
+\end{document}

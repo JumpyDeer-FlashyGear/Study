@@ -1,0 +1,133 @@
+\section{Radio Propagation and Free-Space Path Loss}
+\label{sec:1.1}
+
+A wireless link is limited by what happens to the radio wave between the transmitter (TX) and the receiver (RX).
+This section describes those effects, introduces the decibel units used to add up gains and losses, and derives the simplest attenuation model.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item name the ways in which a radio wave travels from TX to RX;
+    \item convert between linear values, dB, dBW and dBm; and
+    \item use the free-space formula to find a transmit power, a received power or a range.
+\end{itemize}
+
+\begin{remarkbox}{Exam Focus}
+The written exam is a dimensioning exercise. You either start from physical parameters (distance, power, modulation, mobility) and compute protocol performance, or start from a target performance and work back to distance or power.
+The \emph{link budget} of this chapter is the first step in both directions.
+\end{remarkbox}
+
+\subsection*{How Radio Waves Travel}
+\label{subsec:1.1.1}
+
+A signal can reach the receiver along several routes, shown in Figure~1.1:
+\begin{itemize}
+    \item \textbf{Line of sight (LoS):} a direct, unobstructed path.
+    \item \textbf{Reflection:} the wave bounces off a surface much larger than the wavelength.
+    \item \textbf{Scattering:} the wave hits objects smaller than the wavelength (or passes through narrow openings) and spreads in many directions.
+    \item \textbf{Diffraction:} the wave bends around an edge or corner whose size is comparable to the wavelength.
+\end{itemize}
+
+\begin{center}
+\includegraphics{figures/ch01-propagation.pdf}
+
+\textbf{Figure 1.1:} The four propagation mechanisms.
+\end{center}
+
+The wavelength is \(\lambda = c/f\), with \(c \approx 3\times10^{8}\) m/s. For example, 1 GHz gives 30 cm and 5 GHz gives 6 cm.
+Frequencies from 30 to 300 GHz have millimetre wavelengths (\emph{mmWave}).
+In the EU, the 5G bands are 694--790 MHz (wide and indoor coverage, IoT), 3.4--3.8 GHz (balance of coverage and speed) and 24.25--27.5 GHz (very high capacity in dense areas).
+
+\subsection*{Three Scales of Attenuation}
+\label{subsec:1.1.2}
+
+\begin{definitionbox}{Definition}
+\begin{itemize}
+    \item \textbf{Path loss} is the weakening due to distance, as the radiated power spreads out. It changes over 100--1000 m.
+    \item \textbf{Shadowing} is the extra loss caused by large obstacles that absorb, reflect or block the signal. It changes over 10--100 m.
+    \item \textbf{Multipath fading} is the result of many delayed copies of the signal adding up, sometimes helping and sometimes cancelling. It changes over distances of about one wavelength.
+\end{itemize}
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figures/ch01-three-scales.pdf}
+
+\textbf{Figure 1.2:} Path loss, then shadowing and multipath added on top (simulated).
+\end{center}
+
+A channel with a strong direct path plus weaker echoes is called a \textbf{LoS (Rician)} channel; it is typical of open areas and fluctuates moderately.
+A channel with only weak echoes and no direct path is called an \textbf{NLoS (Rayleigh)} channel; it is typical of city centres, is weaker and varies much more.
+
+\subsection*{Decibels}
+\label{subsec:1.1.3}
+
+\begin{definitionbox}{Decibel Units}
+A ratio \(x\) in decibels is \(x_{\mathrm{dB}} = 10\log_{10}x\), and back \(x = 10^{x_{\mathrm{dB}}/10}\).
+A power \(P\) can be expressed against a reference:
+\[
+P_{\mathrm{dBW}} = 10\log_{10}\frac{P}{1\,\mathrm{W}},
+\qquad
+P_{\mathrm{dBm}} = 10\log_{10}\frac{P}{1\,\mathrm{mW}} = P_{\mathrm{dBW}} + 30 .
+\]
+\end{definitionbox}
+
+In dB, multiplications become sums. Add gains and subtract losses, but never add two powers expressed in dBm.
+
+\subsection*{Path Loss and the Free-Space Model}
+\label{subsec:1.1.4}
+
+With transmitted power \(P_t\) and received power \(P_r\) (averaged over shadowing and fading), the \textbf{path loss} is
+\[
+\mathit{PL} = \frac{P_t}{P_r} \ge 1,
+\qquad
+\mathit{PL}_{\mathrm{dB}} = 10\log_{10}\frac{P_t}{P_r}.
+\]
+The \emph{path gain} is its inverse, so in dB it is \(-\mathit{PL}_{\mathrm{dB}}\). The channel contains no amplifiers, so it can only attenuate.
+
+\begin{theorembox}{Theorem 1 (Friis Free-Space Formula)}
+For a pure LoS link at distance \(d\), with \(G_l\) the product of the TX and RX antenna gains,
+\[
+P_r = P_t\,G_l\left(\frac{\lambda}{4\pi d}\right)^{\!2},
+\]
+\[
+P_{r,\mathrm{dBm}} = P_{t,\mathrm{dBm}} + 10\log_{10}G_l + 20\log_{10}\lambda - 20\log_{10}(4\pi) - 20\log_{10}d .
+\]
+\end{theorembox}
+
+Received power falls with the square of the distance, and also with the square of the carrier frequency (for fixed antenna gains).
+
+\begin{examplebox}{Example 2 (WLAN Transmit Power)}
+An indoor link has range \(d=100\) m, \(G_l=1\) and needs \(P_r=10\,\mu\)W. Find \(P_t\) at 900 MHz and at 5 GHz.
+
+\medskip
+\textbf{Solution.} Invert Friis: \(P_t = P_r\,(4\pi d/\lambda)^2/G_l\).
+\begin{align*}
+900\text{ MHz } (\lambda=0.333\text{ m}): &\quad P_t = 10^{-5}(4\pi\cdot100/0.333)^2 \approx 142 \text{ W}.\\
+5\text{ GHz } (\lambda=0.06\text{ m}): &\quad P_t = 10^{-5}(4\pi\cdot100/0.06)^2 \approx 4.39 \text{ kW}.
+\end{align*}
+Both are unrealistic for a WLAN, and the higher frequency is far worse.
+\end{examplebox}
+
+\begin{remarkbox}{Remark 3 (Slide Values)}
+The L01 slide quotes 1.45 W and 43.9 W (written there as kW) for this example. Those values correspond to \(P_r = 0.1\,\mu\)W, not \(10\,\mu\)W.
+\end{remarkbox}
+
+\begin{examplebox}{Example 4 (5G Base Station)}
+Take \(f_c=3.6\) GHz (\(\lambda=0.0833\) m), \(d=100\) m, antenna gain 25 dB and \(P_r = 10\,\mu\)W.
+
+\medskip
+\textbf{Transmit power.} \(G_l = 10^{25/10}=316.2\), so
+\[
+P_t = \frac{10^{-5}}{316.2}\left(\frac{4\pi\cdot 100}{0.0833}\right)^{\!2} \approx 7.2\text{ W}.
+\]
+
+\textbf{Radiated power.} A real 5G base station transmits about 200 W (23 dBW). Its \emph{equivalent isotropically radiated power} is the power an antenna with no gain would need to match it:
+\[
+\mathrm{EIRP}_{\mathrm{dBW}} = 23.0 + 25 = 48.0\text{ dBW} \approx 63.3\text{ kW}.
+\]
+
+\textbf{Range.} A phone can work with as little as \(P_r=0.3\) pW. Since the EIRP already includes the gain,
+\[
+d_{\max} = \frac{\lambda}{4\pi}\sqrt{\frac{\mathrm{EIRP}}{P_r}} \approx 3045\text{ km}.
+\]
+Real cells are far smaller because in real environments power falls roughly as \(d^{-3}\) to \(d^{-4}\), not \(d^{-2}\).
+\end{examplebox}

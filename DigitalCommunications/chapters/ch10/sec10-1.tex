@@ -1,0 +1,33 @@
+\section{ISI and Noise Enhancement}
+\label{sec:10.1}
+
+An \textbf{equaliser} is a filter at the receiver that removes inter-symbol interference (ISI). Undoing the channel can also amplify noise.
+
+\textbf{Textbook:} Goldsmith, Sec.~11.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item write a channel with ISI as a discrete filter; and
+    \item compute the noise amplification of an inverse filter.
+\end{itemize}
+
+\subsection*{The Problem}
+\label{subsec:10.1.1}
+
+After matched filtering and sampling, the received symbols are
+\[
+y[n] = \sum_{l}h[l]\,d[n-l] + w[n],
+\]
+where \(d\) are the sent symbols, \(h\) the channel taps and \(w\) the noise. All taps other than \(h[0]\) cause ISI. Equalisation is needed when the delay spread is comparable to the symbol time.
+
+The obvious cure is the inverse filter \(1/H(z)\). Where the channel gain \(|H(f)|\) is small, the inverse is large and boosts the noise. This is \textbf{noise enhancement}. With white noise, its variance grows by the average of \(1/|H(f)|^2\) over the band. A good equaliser balances leftover ISI against noise.
+
+The channel changes with time, so the equaliser must first be \emph{trained} with known symbols and then keep \emph{tracking}.
+
+\begin{examplebox}{Example 1 (A Two-Tap Channel)}
+Take \(h = (1, a)\) with \(|a|<1\). The inverse has taps \(1, -a, a^2, -a^3,\dots\), and the noise grows by
+\[
+\sum_{n=0}^{\infty}a^{2n} = \frac{1}{1-a^2}.
+\]
+For \(a = 0.5\) this is 1.33 (1.2 dB). For \(a = 0.9\) it is 5.26 (7.2 dB): a nearly cancelling echo creates a deep notch that is expensive to invert.
+\end{examplebox}

@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[blk] (tx) at (0,0) {TX};
+\node[blk] (rx) at (9,0) {RX};
+\node[stt] (s) at (4,3) {$n$};
+\draw[flow, primaryColor] (tx) -- node[below] {line of sight, $d_0$} (rx);
+\draw[flow, thmFrame] (tx) -- node[above left] {$d_{\mathrm{tx}}$} (s);
+\draw[flow, thmFrame] (s) -- node[above right] {$d_{\mathrm{rx}}$} (rx);
+\draw[flow, rmkFrame] (s) -- ++(1.8,0.7) node[right] {$\mathbf{v}_n$};
+\draw (1,0) arc (0:36.9:1); \node at (1.35,0.4) {$\theta$};
+\end{tikzpicture}
+\end{document}

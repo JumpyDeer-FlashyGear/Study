@@ -1,0 +1,64 @@
+\section{HARQ Types I and II}
+\label{sec:4.3}
+
+The three HARQ schemes differ in how many RS segments a packet has and what is resent after a problem.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item distinguish HARQ-I, II and III; and
+    \item compute the throughput of HARQ-I and HARQ-II.
+\end{itemize}
+
+\begin{definitionbox}{HARQ Schemes}
+\begin{itemize}
+    \item \textbf{HARQ-I:} one long code (\(M=1\)); resend the packet if it cannot be decoded.
+    \item \textbf{HARQ-II:} \(M>1\) segments; resend the \emph{whole} packet if any segment has an error (E or F).
+    \item \textbf{HARQ-III:} \(M>1\) segments; resend only the segments with failures (F), together in one frame.
+\end{itemize}
+In all three, an error caught by the final CRC triggers a full retransmission.
+\end{definitionbox}
+
+The throughput of scheme \(i\) is the information bits divided by \(\mathrm E[N^i_{\mathrm{tr}}]\), the mean number of bits sent per delivered packet. A packet with \(M\) segments has length \(L_{\mathrm{pkt}}(M)=MNb+H+O\), and it carries \(MKb-C\) information bits.
+
+\subsection*{HARQ-I}
+\label{subsec:4.3.1}
+
+\begin{theorembox}{Theorem 1 (HARQ-I)}
+\[
+P_R^{\mathrm I} = 1-(1-P_h)(1-P_T),\qquad
+\eta_{\mathrm I} = \frac{(Kb-C)(1-P_R^{\mathrm I})}{L_{\mathrm{pkt}}(1)}.
+\]
+\end{theorembox}
+
+\subsection*{HARQ-II}
+\label{subsec:4.3.2}
+
+The probability of \(e\) segments with decoding errors and \(f\) with failures, out of \(M\), is
+\[
+p_{e,f}(M) = \binom{M}{e}\binom{M-e}{f}P_E^e\,P_F^f\,(1-P_E-P_F)^{M-e-f}.
+\]
+
+\begin{theorembox}{Theorem 2 (HARQ-II)}
+\[
+P_R^{\mathrm{II}} = 1-(1-P_h)\,p_{0,0}(M),\qquad
+\eta_{\mathrm{II}} = \frac{(MKb-C)(1-P_R^{\mathrm{II}})}{L_{\mathrm{pkt}}(M)},
+\]
+with \(p_{0,0}(M) = (1-P_T)^M\).
+\end{theorembox}
+
+\begin{examplebox}{Example 3 (Type I against Type II)}
+Use the (255,229) code, \(M=6\) for type II, and the overheads of Section~\ref{sec:4.2}.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(P_b\) & \(P_T\) & \(\eta_{\mathrm I}\) & \(\eta_{\mathrm{II}}\)\\
+\midrule
+\(4\times10^{-3}\) & 0.033 & 0.651 & 0.698\\
+\(6\times10^{-3}\) & 0.314 & 0.462 & 0.089\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At \(4\times10^{-3}\), type II wins by spreading the headers over more data. At \(6\times10^{-3}\) it needs all six segments to succeed, which happens with probability \(0.686^6=0.10\).
+\end{examplebox}

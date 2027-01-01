@@ -1,0 +1,52 @@
+\section{Gains, Losses and Costs}
+\label{sec:7.3}
+
+How much splitting helps depends on the file size, the satellite rate and the errors on the wired links.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item estimate the transfer time of a file with and without splitting;
+    \item estimate the effect of wired packet losses; and
+    \item state what is given up by splitting.
+\end{itemize}
+
+\subsection*{File Transfer Time}
+\label{subsec:7.3.1}
+
+A simple estimate, ignoring losses and connection set-up, is: count slow-start rounds while the window is the limit, then send the rest at the steady rate.
+
+\begin{examplebox}{Example 1 (A File of 1024 Segments)}
+Segments are 1024 bytes.
+
+\textbf{2 Mbit/s satellite.} End to end, windows of 1 to 32 carry 63 segments in 6 rounds (3.48 s). The other 961 need \(961/64=15.0\) rounds (8.71 s): total 12.2 s. Split: 0.3 s of slow start, \(1024\times8192/(2\times10^6)=4.19\) s of sending and about 0.29 s for the last data to cross: total 4.8 s.
+
+\textbf{384 kbit/s satellite.} Now the link limits both cases. End to end, a full pipe holds \(384\,000\times0.58/8192=27\) segments, reached after windows 1 to 16 (31 segments, 2.9 s). The other 993 take 21.2 s: total 24.1 s. Split: about 22.4 s.
+
+Splitting gives 2.5 times the speed in the first case but only 8\% in the second.
+\end{examplebox}
+
+\subsection*{Errors on the Wired Links}
+\label{subsec:7.3.2}
+
+A loss seen by an end-to-end sender is repaired on the long loop. After splitting, it is repaired on the short segment where it happened. The rate of each connection follows from Theorem~1 of Section~\ref{sec:6.1}.
+
+\begin{examplebox}{Example 2 (1\% Loss on Each Wired Link)}
+Use Reno with one acknowledgement per segment, \(G=\sqrt{3/(2p)}/\mathrm{RTT}\), and segments of 8192 bits.
+
+\textbf{End to end.} \(p=1-0.99^2=0.0199\) and \(\mathrm{RTT}=0.58\) s: \(G=15.0\) segments/s, or 123 kbit/s.
+
+\textbf{Split.} Each wired connection has \(p=0.01\) and \(\mathrm{RTT}=0.05\) s: \(G=245\) segments/s, or 2.0 Mbit/s.
+
+The split path can still fill the 2 Mbit/s satellite, about 16 times more than end to end.
+\end{examplebox}
+
+\subsection*{The Price}
+\label{subsec:7.3.3}
+
+Splitting breaks end-to-end meaning. AP1 acknowledges data that the receiver does not yet have, so a failure at an access point can lose data that the sender believes delivered. The access points must also keep state and buffer data for every connection. Research on split designs that keep end-to-end guarantees addresses this.
+
+Beyond the lecture: a proxy can only split TCP if it can read the TCP headers, so it cannot do so when they are encrypted.
+
+\begin{remarkbox}{Remark (When to Split)}
+Splitting pays off when one segment has a much longer delay than the others and the TCP window, slow start or losses keep TCP from filling it. It gains little when the slow link already limits an end-to-end connection.
+\end{remarkbox}

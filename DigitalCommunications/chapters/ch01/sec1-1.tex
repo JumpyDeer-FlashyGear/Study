@@ -1,0 +1,70 @@
+\section{Radio Waves and Signal Models}
+\label{sec:1.1}
+
+A wireless link is shaped by what happens to the radio wave between the transmitter (TX) and the receiver (RX).
+This section describes the signals sent and received, and the units used to compare their powers.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.1--2.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe how a radio wave can travel from TX to RX;
+    \item write a transmitted signal in its complex baseband form; and
+    \item convert between linear powers and decibels, and compute a Doppler shift.
+\end{itemize}
+
+\subsection*{How Radio Waves Travel}
+\label{subsec:1.1.1}
+
+A wave has wavelength \(\lambda = c/f\), where \(f\) is the frequency and \(c\approx 3\times10^8\) m/s is the speed of light. It can reach the receiver in four ways:
+\begin{itemize}
+    \item \textbf{Direct path:} nothing blocks the line of sight (LoS).
+    \item \textbf{Reflection:} the wave bounces off a surface much larger than \(\lambda\), such as a wall or the ground.
+    \item \textbf{Diffraction:} the wave bends around an edge, so some energy reaches places hidden from the transmitter.
+    \item \textbf{Scattering:} the wave hits an object about the size of \(\lambda\) or smaller, and spreads in many directions.
+\end{itemize}
+
+Solving Maxwell's equations for a whole city is not practical, so we use simplified models. They describe three effects: the average loss over distance (\emph{path loss}), the loss caused by large obstacles (\emph{shadowing}), and fast changes caused by copies of the signal adding up (\emph{multipath fading}).
+
+\subsection*{Transmitted and Received Signals}
+\label{subsec:1.1.2}
+
+The transmitted signal is a real wave centred on a high \emph{carrier frequency} \(f_c\). It is easier to work with a slowly varying complex signal \(u(t)\) that carries the information.
+
+\begin{definitionbox}{Complex Baseband Signal}
+\[
+s(t) = \operatorname{Re}\{u(t)\,e^{j2\pi f_c t}\} = s_I(t)\cos(2\pi f_c t) - s_Q(t)\sin(2\pi f_c t),
+\]
+where \(u(t) = s_I(t) + j\,s_Q(t)\). The real part \(s_I\) is the \textbf{in-phase} component and \(s_Q\) is the \textbf{quadrature} component. If \(u\) has average power \(P_u\), then \(s\) has power \(P_t = P_u/2\).
+\end{definitionbox}
+
+The received signal has the same form, \(r(t) = \operatorname{Re}\{v(t)\,e^{j2\pi f_c t}\}\) plus noise. A channel model tells us how \(v(t)\) is obtained from \(u(t)\). Working with \(u\) and \(v\) removes the carrier from all calculations.
+
+\subsection*{Doppler Shift}
+\label{subsec:1.1.3}
+
+If the receiver moves at speed \(v\) and the wave arrives at angle \(\theta\) to the direction of motion, the path length changes over time, and the received frequency shifts by
+\[
+f_D = \frac{v}{\lambda}\cos\theta .
+\]
+The largest possible value, \(v/\lambda\), occurs when the receiver moves straight towards or away from the source.
+
+\subsection*{Decibels and Path Loss}
+\label{subsec:1.1.4}
+
+A ratio \(x\) in decibels is \(10\log_{10}x\). A power in dBW is measured against 1 W and in dBm against 1 mW, so \(P_{\mathrm{dBm}} = P_{\mathrm{dBW}}+30\). In decibels, products become sums.
+
+\begin{definitionbox}{Path Loss and Path Gain}
+With transmit power \(P_t\) and average received power \(P_r\), the \textbf{path loss} is \(\mathit{PL}_{\mathrm{dB}} = 10\log_{10}(P_t/P_r)\). The \textbf{path gain} is \(-\mathit{PL}_{\mathrm{dB}}\).
+\end{definitionbox}
+
+\begin{examplebox}{Example 1 (Signal Power and Doppler)}
+A transmitter uses \(u(t) = 0.4\,e^{j\pi/4}\) V for one symbol (normalised to a 1 \(\Omega\) load) at \(f_c=2.4\) GHz. The receiver moves at 30 m/s.
+
+\medskip
+\textbf{Power.} \(P_u = |u|^2 = 0.16\) W, so the radio signal has \(P_t = P_u/2 = 0.08\) W, which is \(-11\) dBW or 19 dBm.
+
+\textbf{Components.} \(s_I = s_Q = 0.4\cos45^\circ = 0.283\) V.
+
+\textbf{Doppler.} \(\lambda = 0.125\) m, so the largest shift is \(30/0.125 = 240\) Hz. At \(\theta = 60^\circ\) it is \(240\cos 60^\circ = 120\) Hz.
+\end{examplebox}

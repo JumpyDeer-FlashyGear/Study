@@ -1,0 +1,72 @@
+\section{Free-Space and Two-Ray Models}
+\label{sec:1.2}
+
+The simplest path loss models follow one or two rays. They show why received power falls with distance, and how quickly.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.3--2.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item apply the free-space formula;
+    \item explain the two-ray model and its critical distance; and
+    \item choose which of the two formulas applies at a given distance.
+\end{itemize}
+
+\subsection*{Free-Space Path Loss}
+\label{subsec:1.2.1}
+
+With a clear line of sight and no reflections, the power spreads over a sphere, and the receive antenna collects a small part of it.
+
+\begin{theorembox}{Theorem 1 (Friis Free-Space Formula)}
+With \(G_l\) the product of the transmit and receive antenna gains,
+\[
+P_r = P_t\,G_l\left(\frac{\lambda}{4\pi d}\right)^{\!2}.
+\]
+\end{theorembox}
+
+Doubling the distance costs 6 dB. For fixed antenna gains, doubling the carrier frequency also costs 6 dB.
+
+\subsection*{The Two-Ray Model}
+\label{subsec:1.2.2}
+
+Above flat ground, the receiver gets the direct ray and one ground reflection (Figure~1.1).
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch01-tworay.pdf}
+
+\textbf{Figure 1.1:} The two-ray geometry.
+\end{center}
+
+The reflected ray travels further by \(x+x'-l\), so it arrives with a phase difference \(\Delta\phi = 2\pi(x+x'-l)/\lambda\). For large \(d\), \(\Delta\phi \approx 4\pi h_t h_r/(\lambda d)\), and the ground reflects almost like a mirror with a sign change (coefficient \(-1\)). The two rays then nearly cancel.
+
+\begin{theorembox}{Theorem 2 (Two-Ray Far-Distance Power)}
+For \(d \gg h_t, h_r\),
+\[
+P_r \approx P_t\left(\frac{\sqrt{G_l}\,h_t h_r}{d^2}\right)^{\!2}.
+\]
+The power falls as \(d^{-4}\) (12 dB per doubling) and no longer depends on the wavelength.
+\end{theorembox}
+
+\begin{center}
+\includegraphics{figures/ch01-tworay-plot.pdf}
+
+\textbf{Figure 1.2:} Two-ray gain at 900 MHz with \(h_t=30\) m and \(h_r=2\) m.
+\end{center}
+
+Close to the transmitter the two rays add and cancel in turn, giving sharp peaks and dips. Beyond the \textbf{critical distance}
+\[
+d_c = \frac{4 h_t h_r}{\lambda},
+\]
+there are no more peaks and the \(d^{-4}\) fall takes over. System designers use \(d_c\) to size small cells.
+
+\begin{examplebox}{Example 3 (Choosing the Formula)}
+A 900 MHz base station (\(\lambda = 0.333\) m) with \(h_t = 10\) m sends \(P_t = 5\) W to a phone at \(h_r = 2\) m, with \(G_l=1\). Find the received power at 2 km.
+
+\medskip
+\textbf{Critical distance.} \(d_c = 4\times10\times2/0.333 = 240\) m. Since \(2000 \gg 240\) m, use the two-ray formula:
+\[
+P_r = 5\left(\frac{10\times 2}{2000^2}\right)^{\!2} = 1.25\times10^{-10}\ \text{W} = -99\ \text{dBW}.
+\]
+
+\textbf{Comparison.} Free space would predict \(-90.6\) dBW, which is 8.4 dB too optimistic.
+\end{examplebox}

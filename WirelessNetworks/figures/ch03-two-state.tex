@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[stt] (g) at (0,0) {G};
+\node[stt] (b) at (4,0) {B};
+\draw[flow] (g) to[bend left=25] node[above] {$P_{GB}$} (b);
+\draw[flow] (b) to[bend left=25] node[below] {$P_{BG}$} (g);
+\draw[flow] (g) to[out=150, in=210, looseness=6] node[left] {$P_{GG}$} (g);
+\draw[flow] (b) to[out=30, in=-30, looseness=6] node[right] {$P_{BB}$} (b);
+\node[below=3mm of g] {error rate $P_{eG}$};
+\node[below=3mm of b] {error rate $P_{eB}$};
+\end{tikzpicture}
+\end{document}

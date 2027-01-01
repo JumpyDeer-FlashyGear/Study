@@ -1,0 +1,77 @@
+\section{Results and Design Choices}
+\label{sec:5.6}
+
+This section applies the whole chain to see how the number of attempts, the Doppler frequency and the distance affect performance.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain the trends with \(M\), \(f_m\), \(d\) and \(n\);
+    \item choose link layer parameters to meet a TCP target; and
+    \item recognise when retransmitting later helps or harms.
+\end{itemize}
+
+\begin{remarkbox}{Remark (About the Curves)}
+The curves were recomputed from the formulas of this chapter. With the listed parameters, \(\gamma_0\) at 100 m is so low that almost every packet is lost, unlike the lecture plots at that distance. The curves here therefore use \(d=50\) m, which shows the behaviour described in the lecture. The difference may come from how the noise bandwidth or SNR was defined in the original code.
+\end{remarkbox}
+
+\subsection*{Residual Loss and Delay}
+\label{subsec:5.6.1}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch05-residual.pdf}
+
+\textbf{Figure 5.5:} Residual TCP loss at 50 m.
+\end{center}
+
+Each extra allowed attempt lowers the loss, so retransmission hides the radio errors from TCP. With \(M\ge2\), faster fading also helps, because a retry is more likely to meet a Good channel. With \(M=1\) there is no retry, so \(f_m\) has no effect.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch05-rounds.pdf}
+
+\textbf{Figure 5.6:} Average rounds per packet at 50 m.
+\end{center}
+
+The average number of rounds stays near 2 even for large \(M\): the extra attempts are rarely needed, but they matter for the rare packets that would otherwise be lost.
+
+\subsection*{TCP Throughput}
+\label{subsec:5.6.2}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch05-tcp-doppler.pdf}
+
+\textbf{Figure 5.7:} TCP throughput against Doppler frequency at 50 m.
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch05-tcp-distance.pdf}
+
+\textbf{Figure 5.8:} TCP throughput against distance at \(f_m=2\) Hz. Dashed curves resend after \(n=10\) frames.
+\end{center}
+
+\begin{itemize}
+    \item A larger \(M\) extends the usable range.
+    \item Near the edge of the range, \(n=10\) helps: at 70 m with \(M=15\) throughput rises from 0.46 to 0.76 Mbit/s.
+    \item Where losses are already negligible, \(n=10\) only adds delay: at 50 m with \(M=15\) throughput falls from 1.19 to 0.94 Mbit/s.
+    \item Far from the access point even large \(M\) cannot keep TCP near the link layer limit.
+\end{itemize}
+
+\begin{examplebox}{Example 1 (Working Backwards)}
+At 50 m and \(f_m=2\) Hz, how many attempts give at least \(\eta'_{\mathrm{TCP}}=1\) Mbit/s?
+
+\textbf{Target rate.} \(B\ge 10^6/12000=83.3\) segments/s, so the denominator of \(B\) must be at most 0.012 s.
+
+\textbf{Target loss.} Using \(\mathrm{RTT}\approx0.27\) s, a few trial values show that \(p\lesssim0.0014\). Removing the wired loss leaves \(P^{(1)}_{\mathrm{TCP}}\lesssim0.0004\).
+
+\textbf{Attempts.} The recursion gives:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\(M\) & 4 & 5 & 6 & 7\\
+\midrule
+\(P^{(1)}_{\mathrm{TCP}}\) & 0.025 & 0.0048 & 0.00092 & 0.00018\\
+\(\eta'_{\mathrm{TCP}}\) [Mbit/s] & 0.16 & 0.45 & 0.84 & 1.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+So \(M\ge7\). The link limit of 1.29 Mbit/s also allows the target.
+\end{examplebox}

@@ -1,0 +1,41 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\draw[ax] (-1.9,0) -- (1.9,0); \draw[ax] (0,-1.9) -- (0,1.9);
+\node[below] at (0,-2.1) {QPSK};
+\fill[primaryColor] (0.849,0.849) circle (2.5pt);
+\fill[primaryColor] (-0.849,0.849) circle (2.5pt);
+\fill[primaryColor] (-0.849,-0.849) circle (2.5pt);
+\fill[primaryColor] (0.849,-0.849) circle (2.5pt);
+\draw[ax] (2.6999999999999997,0) -- (6.5,0); \draw[ax] (4.6,-1.9) -- (4.6,1.9);
+\node[below] at (4.6,-2.1) {8-PSK};
+\fill[primaryColor] (5.900,0.000) circle (2.5pt);
+\fill[primaryColor] (5.519,0.919) circle (2.5pt);
+\fill[primaryColor] (4.600,1.300) circle (2.5pt);
+\fill[primaryColor] (3.681,0.919) circle (2.5pt);
+\fill[primaryColor] (3.300,0.000) circle (2.5pt);
+\fill[primaryColor] (3.681,-0.919) circle (2.5pt);
+\fill[primaryColor] (4.600,-1.300) circle (2.5pt);
+\fill[primaryColor] (5.519,-0.919) circle (2.5pt);
+\draw[ax] (7.299999999999999,0) -- (11.1,0); \draw[ax] (9.2,-1.9) -- (9.2,1.9);
+\node[below] at (9.2,-2.1) {16-QAM};
+\fill[primaryColor] (7.850,-1.350) circle (2.5pt);
+\fill[primaryColor] (7.850,-0.450) circle (2.5pt);
+\fill[primaryColor] (7.850,0.450) circle (2.5pt);
+\fill[primaryColor] (7.850,1.350) circle (2.5pt);
+\fill[primaryColor] (8.750,-1.350) circle (2.5pt);
+\fill[primaryColor] (8.750,-0.450) circle (2.5pt);
+\fill[primaryColor] (8.750,0.450) circle (2.5pt);
+\fill[primaryColor] (8.750,1.350) circle (2.5pt);
+\fill[primaryColor] (9.650,-1.350) circle (2.5pt);
+\fill[primaryColor] (9.650,-0.450) circle (2.5pt);
+\fill[primaryColor] (9.650,0.450) circle (2.5pt);
+\fill[primaryColor] (9.650,1.350) circle (2.5pt);
+\fill[primaryColor] (10.550,-1.350) circle (2.5pt);
+\fill[primaryColor] (10.550,-0.450) circle (2.5pt);
+\fill[primaryColor] (10.550,0.450) circle (2.5pt);
+\fill[primaryColor] (10.550,1.350) circle (2.5pt);
+
+\end{tikzpicture}
+\end{document}

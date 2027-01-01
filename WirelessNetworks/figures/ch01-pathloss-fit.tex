@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=7cm, grid=both, grid style={gray!25}, legend cell align=left, legend style={font=\footnotesize}, xmode=log, xlabel={Distance $d$ [m]}, ylabel={$P_r/P_t$ [dB]}, xmin=8, xmax=400, log ticks with fixed point, xtick={10,20,50,100,200,300}]
+\addplot[rmkFrame, only marks, mark size=2.5pt] coordinates {(10,-70) (20,-75) (50,-90) (100,-110) (300,-125)};
+\addlegendentry{Measurements}
+\addplot[primaryColor, no marks, very thick] coordinates {(8,-65.045) (400,-128.08)};
+\addlegendentry{Fitted model, $\gamma=3.71$}
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

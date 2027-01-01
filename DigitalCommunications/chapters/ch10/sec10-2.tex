@@ -1,0 +1,38 @@
+\section{Equaliser Types and Structures}
+\label{sec:10.2}
+
+Equalisers differ in how they are built and in what they try to minimise.
+
+\textbf{Textbook:} Goldsmith, Sec.~11.2.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compare linear, decision-feedback and sequence equalisers;
+    \item design a short zero-forcing filter; and
+    \item explain the MMSE criterion and adaptive training.
+\end{itemize}
+
+\subsection*{Structures}
+\label{subsec:10.2.1}
+
+\begin{itemize}
+    \item \textbf{Linear:} a tapped delay line, \(\hat d[n] = \sum_i w_i\,y[n-i]\). Simple, but weak against deep notches.
+    \item \textbf{Decision feedback (DFE):} also subtracts the ISI of symbols already decided. Less noise enhancement, but a wrong decision can cause further errors.
+    \item \textbf{Maximum likelihood sequence estimation (MLSE):} uses the Viterbi algorithm to find the most likely symbol sequence. Best performance, with effort growing exponentially with the channel length.
+\end{itemize}
+
+\subsection*{Criteria and Training}
+\label{subsec:10.2.2}
+
+\begin{definitionbox}{ZF and MMSE}
+A \textbf{zero-forcing} (ZF) equaliser removes the ISI as far as its length allows. A \textbf{minimum mean square error} (MMSE) equaliser minimises \(\mathrm E|d[n]-\hat d[n]|^2\), counting both ISI and noise.
+\end{definitionbox}
+
+The \textbf{least mean squares} (LMS) algorithm updates the taps at each symbol: \(\symbf w \leftarrow \symbf w + \Delta\,e[n]\,\symbf y^*[n]\), where \(e[n] = d[n]-\hat d[n]\) and \(\Delta\) is a small step size. Faster methods such as recursive least squares cost more computation.
+
+\begin{examplebox}{Example 1 (Three-Tap Zero Forcing)}
+For \(h = (1, 0.5)\), choose \(\symbf w = (w_0,w_1,w_2)\) so that the first three outputs of the channel and equaliser together are \((1,0,0)\).
+
+\medskip
+The conditions are \(w_0 = 1\), \(w_1 + 0.5w_0 = 0\) and \(w_2+0.5w_1 = 0\), so \(\symbf w = (1,-0.5,0.25)\). The combined response is \((1,0,0,0.125)\): the ISI drops from 0.5 to 0.125. The noise grows by \(1+0.25+0.0625 = 1.31\).
+\end{examplebox}

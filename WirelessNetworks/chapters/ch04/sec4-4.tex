@@ -1,0 +1,87 @@
+\section{HARQ Type III}
+\label{sec:4.4}
+
+HARQ-III resends only what failed, so its analysis must follow the retransmitted segments.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item list the outcomes of a HARQ-III transmission; and
+    \item compute its throughput with the recursion for retransmitted segments.
+\end{itemize}
+
+\subsection*{Possible Outcomes}
+\label{subsec:4.4.1}
+
+\begin{center}
+\begin{tabular}{llc}
+\toprule
+Outcome & Action & Probability\\
+\midrule
+header error & resend all & \(P_h\)\\
+\(e=0,\ f=0\) & done & \((1-P_h)\,p_{0,0}\)\\
+\(e>0,\ f=0\) & resend all & \((1-P_h)\,p_{e,0}\)\\
+\(e=0,\ f>0\) & resend \(f\) segments & \((1-P_h)\,p_{0,f}\)\\
+\(e>0,\ f>0\) & resend \(f\), then all & \((1-P_h)\,p_{e,f}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The Two Helper Quantities}
+\label{subsec:4.4.2}
+
+\begin{definitionbox}{A(f) and B(f)}
+\(A(f)\) is the expected number of bits sent until all \(f\) failed segments pass the RS decoder without failure. \(B(f)\) is the probability that at least one of them then carries an undetected error, forcing a full retransmission.
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 1 (Recursion for A and B)}
+Using first step analysis, for \(f=1,\dots,M\),
+\[
+A(f) = \frac{L_{\mathrm{pkt}}(f) + (1-P_h)\sum_{x=1}^{f-1}\sum_{e=0}^{f-x}p_{e,x}(f)\,A(x)}{(1-P_h)\,(1-P_F^f)},
+\]
+\[
+B(f) = 1-\left(\frac{1-P_T}{1-P_T+P_E}\right)^{\!f}.
+\]
+\end{theorembox}
+
+The sum is empty for \(f=1\). The denominator is \(1-P_h-(1-P_h)p_{0,f}(f)\): attempts that change nothing (header lost, or all \(f\) fail again) are solved for directly. In \(B(f)\), each segment is already known not to have failed, so it is either correct or wrong.
+
+\subsection*{Throughput}
+\label{subsec:4.4.3}
+
+Adding the outcomes of the table gives
+\begin{align*}
+\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}] ={}& L_{\mathrm{pkt}}(M) + \Bigl(P_h+(1-P_h)\sum_{e=1}^{M}p_{e,0}\Bigr)\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}]\\
+&+(1-P_h)\sum_{f=1}^{M}p_{0,f}\bigl(A(f)+B(f)\,\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}]\bigr)\\
+&+(1-P_h)\sum_{f=1}^{M-1}\sum_{e=1}^{M-f}p_{e,f}\bigl(A(f)+\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}]\bigr).
+\end{align*}
+
+\begin{theorembox}{Theorem 2 (HARQ-III)}
+\[
+\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}] = \frac{L_{\mathrm{pkt}}(M)+(1-P_h)\sum_{f=1}^{M}\sum_{e=0}^{M-f}p_{e,f}(M)\,A(f)}{(1-P_h)\Bigl(1-\sum_{f=1}^{M}p_{0,f}(M)B(f)-\sum_{f=0}^{M-1}\sum_{e=1}^{M-f}p_{e,f}(M)\Bigr)},
+\]
+\[
+\eta_{\mathrm{III}} = \frac{MKb-C}{\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}]}.
+\]
+\end{theorembox}
+
+The lecture notes that the published paper has a mistake in combining these sums; use the expression above. For \(M=1\) it reduces to HARQ-I.
+
+\begin{examplebox}{Example 3 (Small Error Probability of Type E)}
+With the (255,229) code, \(P_E\) is so small that \(B(f)\approx0\) and \(p_{e,f}\approx0\) for \(e>0\). Take \(M=2\), \(P_b=6\times10^{-3}\) (\(P_F\approx0.314\), \(P_h\approx0\)).
+
+\medskip
+\textbf{Packet lengths.} \(L_{\mathrm{pkt}}(1)=2436\), \(L_{\mathrm{pkt}}(2)=4476\).
+
+\textbf{Recursion.} \(A(1)=2436/(1-0.314)=3553\). Then \(p_{0,1}(2) = 2(0.314)(0.686)=0.431\) and
+\[
+A(2) = \frac{4476+0.431\cdot3553}{1-0.314^2} = 6666 .
+\]
+
+\textbf{Throughput.} \(p_{0,2}=0.099\), so
+\[
+\mathrm E[N^{\mathrm{III}}_{\mathrm{tr}}] = 4476+0.431\cdot3553+0.099\cdot6666 = 6666,
+\quad
+\eta_{\mathrm{III}} = \frac{2\cdot229\cdot8-192}{6666}=0.52 .
+\]
+HARQ-II gives \(\eta_{\mathrm{II}} = 3472\cdot0.686^2/4476 = 0.37\). With \(M=6\), type III reaches 0.57 against 0.09 for type II.
+\end{examplebox}

@@ -1,0 +1,51 @@
+\section{Multiuser Channels}
+\label{sec:12.3}
+
+A cell has two kinds of link: one transmitter to many users, and many users to one receiver.
+
+\textbf{Textbook:} Goldsmith, Sec.~14.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item tell the downlink from the uplink;
+    \item explain the near--far problem; and
+    \item compare time division with superposition coding.
+\end{itemize}
+
+\subsection*{Downlink and Uplink}
+\label{subsec:12.3.1}
+
+\begin{itemize}
+    \item \textbf{Downlink} (broadcast channel): one transmitter shares its power among users. All signals reach a user through the same channel.
+    \item \textbf{Uplink} (multiple-access channel): each user has its own power and channel. A nearby user can drown a distant one, the \textbf{near--far problem}, solved by power control.
+\end{itemize}
+
+The \textbf{capacity region} is the set of rate combinations that can all be achieved at once.
+
+\subsection*{Superposition Coding}
+\label{subsec:12.3.2}
+
+On the downlink, add both users' signals, giving the weak user most of the power. The weak user treats the other signal as noise. The strong user first decodes the weak user's signal, subtracts it, then decodes its own (\emph{successive interference cancellation}).
+
+\begin{theorembox}{Theorem 1 (Two-User Downlink)}
+With full-power SNRs \(\gamma_1>\gamma_2\) and a power share \(a\) for user 1,
+\[
+R_1 = \log_2(1+a\gamma_1),
+\qquad
+R_2 = \log_2\!\left(1+\frac{(1-a)\gamma_2}{a\gamma_2+1}\right),
+\]
+in bit/s/Hz. This reaches the edge of the capacity region.
+\end{theorembox}
+
+\begin{center}
+\includegraphics{figures/ch12-region.pdf}
+
+\textbf{Figure 12.2:} Rate regions for \(\gamma_1 = 20\) dB and \(\gamma_2 = 0\) dB.
+\end{center}
+
+\begin{examplebox}{Example 2 (Both Users Gain)}
+With \(\gamma_1 = 100\) and \(\gamma_2 = 1\):
+
+\medskip
+Equal time shares give \(R_1 = 3.33\) and \(R_2 = 0.50\). Superposition with \(a = 0.2\) gives \(R_1 = 4.39\) and \(R_2 = 0.74\). Both users are better off.
+\end{examplebox}

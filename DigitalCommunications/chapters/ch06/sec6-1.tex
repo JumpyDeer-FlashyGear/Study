@@ -1,0 +1,38 @@
+\section{Independent Fading Paths}
+\label{sec:6.1}
+
+\textbf{Diversity} means sending or receiving the same information over several paths that fade independently. It is unlikely that all of them fade together.
+
+\textbf{Textbook:} Goldsmith, Sec.~7.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item list the ways to obtain independent copies;
+    \item compute the separation needed in space or time; and
+    \item tell array gain from diversity gain.
+\end{itemize}
+
+\subsection*{Sources of Diversity}
+\label{subsec:6.1.1}
+
+\begin{itemize}
+    \item \textbf{Space:} antennas at least about \(0.38\lambda\) apart under uniform scattering (often \(\lambda/2\)).
+    \item \textbf{Frequency:} carriers more than \(B_c\) apart.
+    \item \textbf{Time:} repeats or coded bits more than \(T_c\) apart; useless if nothing moves.
+    \item \textbf{Polarisation:} vertical and horizontal waves scatter differently.
+    \item \textbf{Angle:} antennas pointing in different directions.
+\end{itemize}
+
+\subsection*{Two Kinds of Gain}
+\label{subsec:6.1.2}
+
+\begin{definitionbox}{Array and Diversity Gain}
+\textbf{Array gain} is the increase in average SNR from collecting more signal, even without fading. \textbf{Diversity gain} is the change in slope of the error curve: with \(\bar P_e \approx c\,\bar\gamma^{-M}\) at high SNR, \(M\) is the \textbf{diversity order}.
+\end{definitionbox}
+
+\begin{examplebox}{Example 1 (How Far Apart?)}
+\textbf{Space.} At 900 MHz, \(0.38\lambda = 13\) cm, which fits on a laptop. At 162 MHz (VDES), it is 70 cm, too large for a handheld but easy on a ship.
+
+\medskip
+\textbf{Time.} With \(f_D = 10\) Hz, copies must be about \(0.38/f_D = 38\) ms apart. A delay-sensitive service may not be able to wait that long.
+\end{examplebox}

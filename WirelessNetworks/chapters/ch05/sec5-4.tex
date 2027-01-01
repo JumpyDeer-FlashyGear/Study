@@ -1,0 +1,81 @@
+\section{Residual Error and Link Round-Trip Time}
+\label{sec:5.4}
+
+A real link layer gives up eventually. Let each PDU be sent at most \(M\) times. If any PDU is still missing after \(M\) rounds, the TCP packet is discarded.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute the TCP packet loss left after link layer retransmission;
+    \item compute the average number of rounds and the link round-trip time; and
+    \item combine the radio and wired parts.
+\end{itemize}
+
+\subsection*{Residual Loss}
+\label{subsec:5.4.1}
+
+Let \(\eta\) be the number of rounds needed to resolve all \(K\) PDUs. Then
+\[
+P[\eta>n]=\sum_{c\in\{G,B\}}\sum_{k=1}^{K}\Psi(n,k,c),\qquad P[\eta>0]=1,
+\]
+where the inner sum starts at \(k=1\): something is still missing. The packet is lost when more than \(M\) rounds would be needed:
+\[
+P^{(1)}_{\mathrm{TCP}}=P[\eta>M].
+\]
+
+\subsection*{Rounds and Round-Trip Time}
+\label{subsec:5.4.2}
+
+\begin{theorembox}{Theorem 1 (Average Rounds)}
+With \(P[\eta=n]=P[\eta>n-1]-P[\eta>n]\), the average number of rounds used per packet is
+\[
+E[\eta_M]=\sum_{n=1}^{M}n\,P[\eta=n]+M\,P^{(1)}_{\mathrm{TCP}}=\sum_{n=0}^{M-1}P[\eta>n].
+\]
+The link round-trip time is \(\mathrm{RTT}_1=E[\eta_M]\,T\). With \(n\) frames between rounds, \(\mathrm{RTT}_1=\bigl(1+n\,(E[\eta_M]-1)\bigr)T\).
+\end{theorembox}
+
+\(\eta_M=\min(\eta,M)\): discarded packets count as \(M\) rounds. The lecture writes this as \(E[\eta\,|\,n_{tx}\le M]\), but it is not a conditional average over delivered packets only. The last form, a plain sum of the tail probabilities, is the quickest by hand.
+
+\subsection*{End to End}
+\label{subsec:5.4.3}
+
+Times add, and a packet survives only if it survives both parts:
+\[
+\mathrm{RTT}=\mathrm{RTT}_1+\mathrm{RTT}_2,\qquad
+p = 1-(1-P^{(1)}_{\mathrm{TCP}})(1-P^{(2)}_{\mathrm{TCP}}).
+\]
+
+\begin{examplebox}{Example 2 (Finishing the Small Case)}
+For Example~2 of Section~\ref{sec:5.3} with \(M=2\), add the round 1 values to get \(P[\eta>1]=0.47\), and the round 2 values to get
+\[
+P^{(1)}_{\mathrm{TCP}}=P[\eta>2]=0.2025 .
+\]
+Then \(E[\eta_2]=1+0.47=1.47\) and, with \(T=10\) ms, \(\mathrm{RTT}_1=14.7\) ms. With \(\mathrm{RTT}_2=250\) ms and \(P^{(2)}_{\mathrm{TCP}}=0.001\): \(\mathrm{RTT}=264.7\) ms and \(p=0.2033\).
+\end{examplebox}
+
+\subsection*{A Shortcut and a Check}
+\label{subsec:5.4.4}
+
+This shortcut is not in the lecture. Fix the sequence of channel states \(c_1,\dots,c_M\). A given PDU is then still missing with probability \(q=\prod_{i=1}^{M}P_{ec_i}\), independently of the other PDUs. Averaging over sequences,
+\[
+P[\eta>M]=\sum_{c_1,\dots,c_M}\pi_{c_1}\prod_{i=2}^{M}P_{c_{i-1}c_i}\;\Bigl(1-(1-q)^K\Bigr).
+\]
+It has \(2^M\) terms, so it suits \(M\le 3\).
+
+\begin{examplebox}{Example 3 (Same Result, Faster)}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Sequence & probability & \(q\) & \(1-(1-q)^2\)\\
+\midrule
+GG & 0.4 & 0.01 & 0.0199\\
+GB, BG & 0.1 each & 0.05 & 0.0975\\
+BB & 0.4 & 0.25 & 0.4375\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weighted sum is \(0.2025\), as before. With independent frames every sequence has probability 0.25 and the result drops to 0.163: clustered errors make retransmission less effective.
+\end{examplebox}
+
+\begin{remarkbox}{Remark (Fully Independent Attempts)}
+If every attempt of every PDU fails independently with the same probability \(P_e\), then \(P[\eta>M]=1-(1-P_e^{\,M})^K\). This ignores channel memory and is optimistic for slow fading.
+\end{remarkbox}

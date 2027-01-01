@@ -1,0 +1,113 @@
+\section{Multipath Channels}
+\label{sec:1.4}
+
+Reflections give the receiver many copies of the signal, each with its own delay, strength and phase. This section turns that picture into a channel model.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item represent signals and channels at baseband;
+    \item compute Doppler shifts and path phases; and
+    \item decide whether a channel is narrowband (flat) or frequency selective.
+\end{itemize}
+
+\subsection*{Baseband Representation}
+\label{subsec:1.4.1}
+
+Transmitted signals are real waves at a high carrier frequency \(f_c\). They are easier to handle through a slowly varying complex signal:
+\[
+s(t) = \operatorname{Re}\{u(t)\,e^{j2\pi f_c t}\},
+\qquad
+r(t) = \operatorname{Re}\{v(t)\,e^{j2\pi f_c t}\}.
+\]
+\(u(t) = x(t) + j\,y(t)\) is the \textbf{complex baseband} (or \emph{lowpass equivalent}) signal, with in-phase part \(x\) and quadrature part \(y\); \(v(t)\) is its received counterpart.
+The channel is a linear filter that turns \(u\) into \(v\).
+
+\begin{definitionbox}{Distortion-Free Channel}
+The channel \(h(t) = \alpha e^{j\Delta}\delta(t-\tau)\) only scales, rotates and delays the signal. Its frequency response \(H(f) = \alpha e^{j(\Delta - 2\pi f\tau)}\) has constant magnitude and a phase that is linear in \(f\). All three effects can be undone at the receiver.
+\end{definitionbox}
+
+\subsection*{Doppler Shift}
+\label{subsec:1.4.2}
+
+If the receiver moves at speed \(v\), and the wave arrives at angle \(\theta\) to the direction of motion, the path shortens by \(\Delta d = v\,\Delta t\cos\theta\) in a time \(\Delta t\) (Figure~1.4). The phase changes by \(\Delta\phi = 2\pi\Delta d/\lambda\), so the observed frequency shifts.
+
+\begin{definitionbox}{Doppler Frequency}
+\[
+f_D = \frac{v}{\lambda}\cos\theta,
+\qquad
+f_m = \frac{v}{\lambda} = \frac{v f_c}{c}\quad\text{(maximum Doppler frequency)}.
+\]
+\(f_D>0\) when moving towards the transmitter and \(f_D<0\) when moving away.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figures/ch01-doppler.pdf}
+
+\textbf{Figure 1.4:} Geometry of the Doppler shift.
+\end{center}
+
+\begin{examplebox}{Example 1 (Maximum Doppler)}
+At \(f_c=1\) GHz (\(\lambda = 0.3\) m) and \(v = 75\) km/h \(=20.8\) m/s, \(f_m = 20.8/0.3 \approx 69\) Hz. Reaching 100 Hz needs 108 km/h.
+\end{examplebox}
+
+The L01 slide quotes 100 Hz for 75 km/h; the formula gives 69 Hz.
+
+\subsection*{The Multipath Signal}
+\label{subsec:1.4.3}
+
+With \(N(t)\) paths, path \(n\) having amplitude \(\alpha_n(t)\), length \(\ell_n(t)\), delay \(\tau_n(t)=\ell_n(t)/c\) and Doppler phase \(\phi_{D_n}(t)\), the received signal is
+\[
+r(t) = \operatorname{Re}\!\left\{\sum_{n=0}^{N(t)-1}\alpha_n(t)\,u\bigl(t-\tau_n(t)\bigr)\,e^{j\left(2\pi f_c (t-\tau_n(t)) + \phi_{D_n}(t)\right)}\right\}.
+\]
+For a constant speed and arrival angle, \(\phi_{D_n}(t) = 2\pi f_{D_n}t\), which repeats every \(1/f_{D_n}\) seconds.
+
+\begin{theorembox}{Theorem 2 (Time-Varying Impulse Response)}
+Define the path phase \(\phi_n(t) = 2\pi f_c\tau_n(t) - \phi_{D_n}(t)\). Then \(v(t) = \int c(\tau,t)\,u(t-\tau)\,d\tau\) with
+\[
+c(\tau,t) = \sum_{n}\alpha_n(t)\,e^{-j\phi_n(t)}\,\delta\bigl(\tau-\tau_n(t)\bigr),
+\]
+the response at time \(t\) to an impulse sent at time \(t-\tau\).
+\end{theorembox}
+
+Substituting \(c(\tau,t)\) into the integral, each delta picks out \(u(t-\tau_n)\), which gives back the sum above.
+
+\begin{examplebox}{Example 3 (Phase Sensitivity)}
+The path phase is \(2\pi f_c\tau\) taken modulo \(360^\circ\), with \(\tau = d/c\).
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(f_c\) & path length \(d\) & delay \(\tau\) & phase\\
+\midrule
+1 GHz & 100 m & 0.3333 \(\mu\)s & \(120^\circ\)\\
+1 GHz & 110 m & 0.3667 \(\mu\)s & \(240^\circ\)\\
+20 GHz & 100 m & 0.3333 \(\mu\)s & \(240^\circ\)\\
+20 GHz & 101 m & 0.3367 \(\mu\)s & \(120^\circ\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Tiny changes in path length change the phase completely, more so at higher carrier frequencies. Approximations involving phases therefore need care.
+\end{examplebox}
+
+\subsection*{Delay Spread and Bandwidth}
+\label{subsec:1.4.4}
+
+\begin{definitionbox}{Delay Spread and Coherence Bandwidth}
+The \textbf{delay spread} \(T_m\) is the time over which significant echoes keep arriving. The \textbf{coherence bandwidth} \(B_c \approx 1/T_m\) is the range of frequencies that the channel treats almost identically.
+\end{definitionbox}
+
+\begin{center}
+\includegraphics{figures/ch01-multipath.pdf}
+
+\textbf{Figure 1.5:} A delay profile: path strength against delay.
+\end{center}
+
+When echoes of earlier symbols arrive while a later symbol is being decoded, they disturb it. This is \textbf{inter-symbol interference (ISI)}. It matters when \(T_m\) is not small compared with the symbol time.
+
+\begin{itemize}
+    \item \textbf{Narrowband (flat) fading}, signal bandwidth \(B\ll B_c\): the echoes overlap within one symbol, so \(u(t-\tau_n)\approx u(t)\) and \(v(t) \approx g(t)\,u(t)\) with \(g(t) = \sum_n \alpha_n(t)e^{-j\phi_n(t)}\). At any instant the channel is distortion-free; estimating \(g(t)\) is enough to compensate it.
+    \item \textbf{Wideband (frequency-selective) fading}, \(B\) comparable to or larger than \(B_c\): different frequencies get different gains and phases, so the signal is distorted in a way that varies with time and frequency.
+\end{itemize}
+
+Measured delay profiles (typical urban, bad urban, rural non-hilly, rural hilly) differ mainly in how late strong echoes arrive: bad urban and hilly areas, with far reflectors, have the largest delay spreads.

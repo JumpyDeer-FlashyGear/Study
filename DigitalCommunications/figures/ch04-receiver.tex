@@ -1,0 +1,14 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node (r) at (0,0) {$r(t)$};
+\node[blk] (c1) at (3.5,1) {$\int_0^T(\cdot)\,\phi_1(t)\,dt$};
+\node[blk] (c2) at (3.5,-1) {$\int_0^T(\cdot)\,\phi_2(t)\,dt$};
+\node[blk] (d) at (8.5,0) {Pick the closest\\constellation point};
+\draw[flow] (r) -- (1.2,0) |- (c1); \draw[flow] (1.2,0) |- (c2);
+\draw[flow] (c1) -| node[above, pos=0.25] {$r_1$} (d.north);
+\draw[flow] (c2) -| node[below, pos=0.25] {$r_2$} (d.south);
+\draw[flow] (d) -- ++(3,0) node[right] {$\hat m$};
+\end{tikzpicture}
+\end{document}

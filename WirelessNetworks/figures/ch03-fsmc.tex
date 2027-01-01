@@ -1,0 +1,12 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i/\l in {0/0, 1/1, 2/2} \node[stt] (s\i) at (2.8*\i,0) {$\l$};
+\node (dots) at (8.4,0) {$\cdots$};
+\node[stt] (k) at (11.2,0) {\footnotesize$K{-}1$};
+\foreach \a/\b in {s0/s1, s1/s2, s2/dots, dots/k} { \draw[flow] (\a) to[bend left=25] (\b); \draw[flow] (\b) to[bend left=25] (\a); }
+\foreach \a in {s0,s1,s2,k} \draw[flow] (\a) to[out=60, in=120, looseness=5] (\a);
+\node at (1.4,0.8) {$P_{0,1}$}; \node at (1.4,-0.8) {$P_{1,0}$};
+\end{tikzpicture}
+\end{document}

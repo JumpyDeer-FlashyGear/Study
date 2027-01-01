@@ -1,0 +1,33 @@
+\section{The MIMO Channel}
+\label{sec:7.1}
+
+A \textbf{MIMO} (multiple-input multiple-output) link has \(M_t\) transmit and \(M_r\) receive antennas. It can give diversity, or several parallel data streams.
+
+\textbf{Textbook:} Goldsmith, Sec.~3.5 and 10.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item write the narrowband MIMO model; and
+    \item explain what the channel matrix depends on.
+\end{itemize}
+
+\subsection*{The Narrowband Model}
+\label{subsec:7.1.1}
+
+\begin{definitionbox}{MIMO Model}
+\[
+\symbf y = \symbf H\symbf x + \symbf n,
+\]
+where \(\symbf x\) holds the \(M_t\) transmitted symbols, \(\symbf y\) the \(M_r\) received samples, \(\symbf H\) is \(M_r\times M_t\) with entry \(h_{ij}\) the gain from antenna \(j\) to antenna \(i\), and \(\symbf n\) is white noise of variance \(\sigma^2\) per antenna.
+\end{definitionbox}
+
+The total transmit power is limited: \(\mathrm E\|\symbf x\|^2 \le P\). We write \(\rho = P/\sigma^2\).
+
+Each entry \(h_{ij}\) is a narrowband fading gain. With rich scattering and antennas at least about \(\lambda/2\) apart, the entries are nearly independent Gaussians. A strong LoS path or closely spaced antennas make them similar, which limits the number of streams. The receiver usually learns \(\symbf H\) from pilot symbols; the transmitter learns it through feedback, or from the reverse link when both use the same frequency.
+
+\begin{examplebox}{Example 1 (A Noiseless \(2\times2\) Link)}
+Let \(\symbf H = \begin{pmatrix}1 & 0.5\\ 0.5 & 1\end{pmatrix}\) and \(\symbf x = (1,-1)^{\mathsf T}\).
+
+\medskip
+\(\symbf y = \symbf H\symbf x = (0.5,-0.5)^{\mathsf T}\). Each antenna hears a mix of both streams. The receiver can undo the mix because \(\symbf H\) is invertible, but here the signals partly cancel, so noise will be amplified.
+\end{examplebox}

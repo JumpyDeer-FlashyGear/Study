@@ -1,0 +1,50 @@
+\section{Folded Spectrum and ISI-Free Transmission}
+\label{sec:10.3}
+
+Sampling at the symbol rate adds together all parts of the spectrum that lie \(1/T_s\) apart. This sum decides whether ISI exists.
+
+\textbf{Textbook:} Goldsmith, Sec.~11.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item define the folded spectrum;
+    \item test a system for ISI; and
+    \item write the best linear ZF and MMSE equalisers.
+\end{itemize}
+
+\subsection*{The Folded Spectrum}
+\label{subsec:10.3.1}
+
+Let \(F(f)\) be the combined response of pulse and channel, and use the filter matched to it. The response before sampling is then \(G(f) = |F(f)|^2\).
+
+\begin{definitionbox}{Folded Spectrum}
+\[
+H_\Sigma(f) = \frac{1}{T_s}\sum_{n=-\infty}^{\infty}G\!\left(f+\frac{n}{T_s}\right).
+\]
+\end{definitionbox}
+
+\begin{theorembox}{Theorem 1 (ISI and Equalisers)}
+There is no ISI if and only if \(H_\Sigma(f)\) is constant (the Nyquist criterion of Section~\ref{sec:4.5}). Otherwise, with noise level \(N_0\) and unit symbol energy, the best linear equalisers after the sampler are
+\[
+H_{\mathrm{ZF}}(f) = \frac{1}{H_\Sigma(f)},
+\qquad
+H_{\mathrm{MMSE}}(f) = \frac{1}{H_\Sigma(f)+N_0}.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Example 2 (Two-Tap Channel Again)}
+In discrete form, a matched filter for \(h = (1,0.5)\) gives
+\[
+H_\Sigma(f) = \bigl|1+0.5e^{-j2\pi fT_s}\bigr|^2 = 1.25+\cos 2\pi fT_s .
+\]
+It ranges from 2.25 down to 0.25, so there is ISI.
+
+\medskip
+The ZF noise variance is proportional to the average of \(1/H_\Sigma\), which is \(1/\sqrt{1.25^2-1} = 4/3\). This matches Example~1 of Section~\ref{sec:10.1}. MMSE limits the gain at the weak frequencies (Figure~10.1).
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch10-folded.pdf}
+
+\textbf{Figure 10.1:} Folded spectrum and equaliser responses.
+\end{center}

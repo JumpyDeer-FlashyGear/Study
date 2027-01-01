@@ -1,0 +1,57 @@
+\section{Shadowing}
+\label{sec:2.1}
+
+Two receivers at the same distance can see very different powers, because buildings and hills block them differently. This random variation is called shadowing.
+
+\textbf{Textbook:} Goldsmith, Sec.~2.6.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item describe the log-normal shadowing model;
+    \item compute an outage probability; and
+    \item explain the decorrelation distance.
+\end{itemize}
+
+\subsection*{The Log-Normal Model}
+\label{subsec:2.1.1}
+
+A signal passing through several obstacles is weakened by a product of random factors. In decibels this product becomes a sum, and a sum of many random terms is close to Gaussian.
+
+\begin{definitionbox}{Log-Normal Shadowing}
+The extra gain \(\psi_{\mathrm{dB}}\) is a Gaussian random variable with zero mean and standard deviation \(\sigma\), usually 4--13 dB outdoors.
+\end{definitionbox}
+
+Nearby points are blocked by the same obstacles, so their shadowing values are similar. The correlation is often modelled as \(\sigma^2 e^{-\delta/X_c}\) for two points \(\delta\) apart, where \(X_c\) is the \textbf{decorrelation distance}, typically 50--100 m outdoors.
+
+\subsection*{Outage Probability}
+\label{subsec:2.1.2}
+
+A receiver needs at least a minimum power \(P_{\min}\). The \(Q\) function, \(Q(z) = P[X>z]\) for a standard Gaussian \(X\), gives the probability of falling below it.
+
+\begin{theorembox}{Theorem 1 (Outage Probability)}
+If \(\bar P_r(d)\) is the mean received power in dBm,
+\[
+p_{\mathrm{out}}(d) = P\bigl[P_r(d) < P_{\min}\bigr] = Q\!\left(\frac{\bar P_r(d) - P_{\min}}{\sigma}\right).
+\]
+\end{theorembox}
+
+The difference \(\bar P_r(d) - P_{\min}\) is called the \textbf{shadowing margin}.
+
+\begin{examplebox}{Example 2 (Outage at Two Distances)}
+Take \(P_t = 30\) dBm, \(K_{\mathrm{dB}}=-40\), \(d_0 = 1\) m, \(\gamma = 3.5\), \(\sigma = 6\) dB and \(P_{\min} = -90\) dBm.
+
+\medskip
+\textbf{At 100 m.} \(\bar P_r = 30 - 40 - 35\log_{10}100 = -80\) dBm, so \(p_{\mathrm{out}} = Q(10/6) = 0.048\).
+
+\textbf{At 150 m.} \(\bar P_r = -86.2\) dBm, so \(p_{\mathrm{out}} = Q(0.64) = 0.261\).
+
+A 50\% longer link loses 6 dB of margin, and outage grows more than five times.
+\end{examplebox}
+
+\begin{center}
+\includegraphics{figures/ch02-outage.pdf}
+
+\textbf{Figure 2.1:} Outage probability against distance for the values of Example~2.
+\end{center}
+
+A larger \(\sigma\) raises outage at short range, where the mean is safely above \(P_{\min}\), and lowers it at long range, where only lucky locations work.

@@ -1,0 +1,67 @@
+\section{Estimation and Resolution Limits}
+\label{sec:2.2}
+
+Sensing is done in two steps: estimate the channel, then extract target parameters from it. The signal's bandwidth and duration limit how finely this can be done.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item outline the sensing steps;
+    \item compute range resolution from the bandwidth; and
+    \item compute Doppler and velocity resolution from the observation time.
+\end{itemize}
+
+\subsection*{The Sensing Framework}
+\label{subsec:2.2.1}
+
+Step one is routine in communications. The transmitter sends a known \textbf{pilot} signal, and the receiver compares it with what arrives: by correlation in single-carrier systems, or by element-wise division in OFDM (multi-carrier) systems.
+Step two, estimating the parameters, is harder. \emph{Accuracy} is judged against the Cramér--Rao bound (the lowest mean squared error an unbiased estimator can reach), while \emph{resolution} is the ability to tell two targets apart.
+Unsynchronised transmitters and receivers, gaps in the transmitted signal and complex environments are active research problems.
+
+\begin{definitionbox}{Time--Frequency Uncertainty}
+The duration spread \(\sigma_t\) and bandwidth spread \(\sigma_f\) of any signal satisfy \(\sigma_t\sigma_f\ge 1/(4\pi)\). Short pulses need wide bandwidth, and narrowband signals are long.
+\end{definitionbox}
+
+\subsection*{Range Resolution}
+\label{subsec:2.2.2}
+
+Two echoes can be separated only if their delays differ by about \(1/B\), so path lengths must differ by \(c/B\).
+
+\begin{theorembox}{Theorem 1 (Bistatic Range Resolution)}
+\[
+\Delta R = \frac{c}{2B\cos(\beta/2)},
+\]
+where \(\beta\) is the angle at the target between the directions to TX and RX.
+\end{theorembox}
+
+The best case is \textbf{monostatic} (TX and RX together, \(\beta=0\)): \(\Delta R = c/2B\). The worst is \textbf{forward scattering} (target between TX and RX, \(\beta=180^\circ\)), where targets cannot be separated in range.
+
+\subsection*{Doppler Resolution}
+\label{subsec:2.2.3}
+
+Take \(K\) samples of one path, \(x(kT_s) = e^{j2\pi f^\star kT_s}\), and apply the Discrete Fourier Transform with frequency step \(\Delta f = 1/(KT_s)\):
+\[
+X(m\Delta f) = \sum_{k=0}^{K-1}x(kT_s)e^{-j2\pi km/K} = \sum_{k=0}^{K-1}e^{j2\pi(f^\star - m\Delta f)kT_s}.
+\]
+All terms add in phase when \(m\Delta f\approx f^\star\), so \(|X|\) peaks there. Two targets are resolved only if they fall in different bins.
+
+\begin{definitionbox}{Doppler and Velocity Resolution}
+\[
+\Delta f_D = \frac{1}{KT_s} = \frac{1}{T_{\mathrm{obs}}},
+\qquad
+\Delta v_n = \lambda\,\Delta f_D = \frac{\lambda}{T_{\mathrm{obs}}} .
+\]
+Here \(v_n\) is the path-shortening speed. In the monostatic case it is twice the target's radial speed, whose resolution is therefore \(\lambda/(2T_{\mathrm{obs}})\).
+\end{definitionbox}
+
+\begin{examplebox}{Example 2 (60 GHz Sensing)}
+A monostatic sensor uses \(B=1.76\) GHz at 60 GHz (\(\lambda=5\) mm) and observes for 50 ms.
+
+\medskip
+\textbf{Solution.}
+\begin{align*}
+\Delta R &= \frac{3\times10^8}{2\cdot1.76\times10^9} = 8.5\text{ cm},\\
+\Delta f_D &= 1/0.05 = 20 \text{ Hz},\\
+\Delta v_{\mathrm{radial}} &= \frac{0.005}{2\cdot 0.05} = 5 \text{ cm/s}.
+\end{align*}
+More bandwidth sharpens distance; a longer observation sharpens velocity.
+\end{examplebox}

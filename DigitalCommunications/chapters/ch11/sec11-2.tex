@@ -1,0 +1,31 @@
+\section{Dealing with Subcarrier Fading}
+\label{sec:11.2}
+
+Each subcarrier is flat, but some of them sit in deep fades. Without help, these few would dominate the errors.
+
+\textbf{Textbook:} Goldsmith, Sec.~12.3.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item name the remedies for weak subcarriers; and
+    \item load power across subcarriers.
+\end{itemize}
+
+\subsection*{Remedies}
+\label{subsec:11.2.1}
+
+\begin{itemize}
+    \item \textbf{Coding with interleaving} over frequency and time, so that good subcarriers help recover bad ones.
+    \item \textbf{Frequency equalisation:} divide each subcarrier by its gain. This also divides the noise, so it does not improve the SNR.
+    \item \textbf{Precoding:} invert the channel at the transmitter, spending more power on weak subcarriers.
+    \item \textbf{Adaptive loading:} give each subcarrier its own power and constellation, by water-filling (Section~\ref{sec:9.1}, now over frequency). It needs CSI at the transmitter.
+\end{itemize}
+
+\begin{examplebox}{Example 1 (Loading Four Subcarriers)}
+With unit power, the four SNRs are 40, 20, 10 and 2.5. The total power is 4.
+
+\medskip
+Water-filling sets \(P_i = \mu - 1/g_i\). All four are used, with \(\mu = 1.144\) and powers 1.12, 1.09, 1.04 and 0.74. The total rate \(\sum\log_2(1+g_iP_i)\) is 15.06 bit per subchannel use, against 15.02 with equal power.
+
+At high SNR, power loading gains little. The main gain comes from choosing the \emph{constellation} of each subcarrier.
+\end{examplebox}

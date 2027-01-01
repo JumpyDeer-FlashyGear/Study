@@ -1,0 +1,50 @@
+\section{TCP over a Long-Delay Link}
+\label{sec:7.1}
+
+A geostationary satellite orbits 35\,786 km above the Earth, so radio signals take a long time to reach it. This section shows that TCP then cannot fill the link, whatever its version.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item compute the delays of a satellite path;
+    \item find the largest TCP rate allowed by the window; and
+    \item measure how well the satellite link is used.
+\end{itemize}
+
+\subsection*{The Scenario}
+\label{subsec:7.1.1}
+
+A sender reaches a receiver over a wired segment, a satellite segment between two access points, and another wired segment (Figure~7.1).
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/ch07-scenario.pdf}
+
+\textbf{Figure 7.1:} Two wired segments joined by a satellite.
+\end{center}
+
+One hop to the satellite takes \(\tau_{\mathrm{sat}}=35\,786\,\mathrm{km}/(3\times10^8\,\mathrm{m/s})\approx120\) ms. A round trip between the access points crosses four such hops:
+\[
+\mathrm{RTT}_{\mathrm{sat}}=4\,\tau_{\mathrm{sat}}=480\ \mathrm{ms},
+\]
+plus processing time, neglected here.
+
+\subsection*{The Window Limit}
+\label{subsec:7.1.2}
+
+\begin{theorembox}{Theorem 1 (Largest TCP Rate)}
+With a largest window of \(W_{\max}\) segments of SS bytes,
+\[
+R_{\max}=\frac{8\,W_{\max}\,\mathrm{SS}}{\mathrm{RTT_{tot}}}\quad[\mathrm{bit/s}].
+\]
+\end{theorembox}
+
+No congestion control can exceed this, because at most \(W_{\max}\) segments are sent before the first acknowledgement returns.
+
+\begin{examplebox}{Example 2 (How Full Is the Satellite?)}
+Take \(W_{\max}=64\), SS \(=1024\) bytes, wired RTTs of 50 ms each and a satellite rate \(B_{\mathrm{sat}}=2\) Mbit/s. The wired links are much faster.
+\[
+\mathrm{RTT_{tot}}=50+480+50=580\ \mathrm{ms},\qquad R_{\max}=\frac{8\times64\times1024}{0.58}=903\,945\ \mathrm{bit/s}.
+\]
+The satellite could use a rate of \(B_{\mathrm{sat}}\), so it is only \(0.904/2=45.2\%\) used. Its \textbf{pipe}, \(B_{\mathrm{sat}}\,\mathrm{RTT_{sat}}=960\,000\) bits, is never full. Filling the end-to-end path would need \(2\times10^6\times0.58/8192=142\) segments.
+\end{examplebox}
+
+The satellite is shared and expensive, so this waste matters.

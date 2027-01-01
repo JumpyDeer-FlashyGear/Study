@@ -1,0 +1,55 @@
+\section{Discrete Implementation: OFDM}
+\label{sec:11.3}
+
+\textbf{OFDM} (orthogonal frequency division multiplexing) builds all subcarriers digitally with the fast Fourier transform (FFT), instead of \(N\) oscillators.
+
+\textbf{Textbook:} Goldsmith, Sec.~12.4.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item draw the OFDM transmitter and receiver;
+    \item explain the role of the cyclic prefix; and
+    \item follow a small block through the system.
+\end{itemize}
+
+\subsection*{The Chain}
+\label{subsec:11.3.1}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch11-ofdm.pdf}
+
+\textbf{Figure 11.2:} OFDM transmitter and receiver.
+\end{center}
+
+The symbols \(X[i]\) are turned into time samples by an inverse discrete Fourier transform,
+\[
+x[n] = \frac1N\sum_{i=0}^{N-1}X[i]\,e^{j2\pi ni/N}.
+\]
+
+\subsection*{The Cyclic Prefix}
+\label{subsec:11.3.2}
+
+The last \(\mu\) samples of the block are copied to its front, where \(\mu+1\) is at least the number of channel taps. The prefix absorbs the echoes of the previous block. It also makes the channel act as a \emph{circular} convolution on the block.
+
+\begin{theorembox}{Theorem 1 (One Tap per Subcarrier)}
+After removing the prefix and applying the FFT, without noise,
+\[
+Y[i] = H[i]\,X[i],
+\]
+where \(H[i]\) is the \(N\)-point DFT of the channel taps.
+\end{theorembox}
+
+The price is a fraction \(\mu/(N+\mu)\) of time and energy that carries no new data.
+
+\begin{examplebox}{Example 2 (\(N = 4\))}
+Send \(X = (1,1,-1,-1)\) over \(h = (1, 0.5)\).
+
+\medskip
+\(x = (0,\ 0.5+0.5j,\ 0,\ 0.5-0.5j)\). With \(\mu = 1\), send \(0.5-0.5j\) first, then \(x\).
+
+After the channel and prefix removal:
+\[
+y = (0.25-0.25j,\ 0.5+0.5j,\ 0.25+0.25j,\ 0.5-0.5j).
+\]
+The FFT gives \(Y = (1.5,\ 1-0.5j,\ -0.5,\ -1-0.5j)\). Since \(H = (1.5,\ 1-0.5j,\ 0.5,\ 1+0.5j)\), dividing \(Y\) by \(H\) returns \((1,1,-1,-1)\).
+\end{examplebox}

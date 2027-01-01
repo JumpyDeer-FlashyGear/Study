@@ -1,0 +1,15 @@
+\documentclass[tikz, border=4pt]{standalone}
+\input{figstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\node (x) at (0,0) {$\tilde{x}$};
+\node[blk] (v) at (2,0) {$V$};
+\node[blk] (h) at (5,0) {Channel\\$H=U\Sigma V^{\mathsf{H}}$};
+\node[stt] (n) at (7.8,0) {$+$};
+\node[blk] (u) at (10,0) {$U^{\mathsf{H}}$};
+\node (y) at (12,0) {$\tilde{y}$};
+\node (noise) at (7.8,1.5) {noise};
+\draw[flow] (x) -- (v); \draw[flow] (v) -- node[above] {$x$} (h); \draw[flow] (h) -- (n);
+\draw[flow] (noise) -- (n); \draw[flow] (n) -- node[above] {$y$} (u); \draw[flow] (u) -- (y);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,57 @@
+\section{Spatial Dimensions and Capacity}
+\label{sec:7.2}
+
+The singular value decomposition shows how many independent streams a channel can carry.
+
+\textbf{Textbook:} Goldsmith, Sec.~10.2 and 10.3.1.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item decompose a MIMO channel into parallel channels;
+    \item share power among them by water-filling; and
+    \item compute the capacity of a fixed channel.
+\end{itemize}
+
+\subsection*{Parallel Channels}
+\label{subsec:7.2.1}
+
+Any matrix can be written as \(\symbf H = \symbf U\symbf\Sigma\symbf V^{\mathsf H}\), with \(\symbf U\), \(\symbf V\) unitary and \(\symbf\Sigma\) holding the \textbf{singular values} \(\sigma_i\). If the transmitter sends \(\symbf x = \symbf V\tilde{\symbf x}\) and the receiver forms \(\tilde{\symbf y} = \symbf U^{\mathsf H}\symbf y\), then
+\[
+\tilde y_i = \sigma_i\tilde x_i + \tilde n_i,\qquad i = 1,\dots,R_H .
+\]
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/ch07-svd.pdf}
+
+\textbf{Figure 7.1:} Transmit precoding and receiver shaping.
+\end{center}
+
+The rank \(R_H\le\min(M_t,M_r)\) is the number of streams. It is called the \textbf{multiplexing gain}.
+
+\subsection*{Capacity of a Static Channel}
+\label{subsec:7.2.2}
+
+\begin{theorembox}{Theorem 1 (Capacity with Channel Knowledge at Both Ends)}
+Let \(\gamma_i = \sigma_i^2\rho\). Then
+\[
+C = \max_{\sum P_i\le P} \sum_i B\log_2\!\left(1+\gamma_i\frac{P_i}{P}\right),
+\]
+achieved by \textbf{water-filling}:
+\[
+\frac{P_i}{P} = \begin{cases}\dfrac1{\gamma_0}-\dfrac1{\gamma_i}, & \gamma_i\ge\gamma_0\\ 0, & \text{otherwise,}\end{cases}
+\]
+with the cutoff \(\gamma_0\) set so that the powers add to \(P\).
+\end{theorembox}
+
+Strong channels get more power, and very weak ones get none. Without channel knowledge at the transmitter, power is split equally and \(C = B\log_2\det\bigl(\symbf I + \tfrac{\rho}{M_t}\symbf H\symbf H^{\mathsf H}\bigr)\).
+
+\begin{examplebox}{Example 2 (Water-Filling)}
+Take the \(\symbf H\) of Section~\ref{sec:7.1} with \(\rho = 10\).
+
+\medskip
+The singular values are 1.5 and 0.5, so \(\gamma_1 = 22.5\) and \(\gamma_2 = 2.5\). Using both channels, \(2/\gamma_0 = 1 + 1/22.5 + 1/2.5\), so \(1/\gamma_0 = 0.722\). Then \(P_1 = 0.678P\) and \(P_2 = 0.322P\), and
+\[
+C/B = \log_2(16.25) + \log_2(1.806) = 4.88\ \text{bit/s/Hz}.
+\]
+Equal power gives \(\log_2(12.25)+\log_2(2.25) = 4.78\). The gain from knowing the channel is small at this SNR and larger at low SNR.
+\end{examplebox}

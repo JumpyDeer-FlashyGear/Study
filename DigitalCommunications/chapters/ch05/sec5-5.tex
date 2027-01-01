@@ -1,0 +1,32 @@
+\section{Effect of Frequency Selectivity}
+\label{sec:5.5}
+
+When echoes last as long as a symbol, each symbol disturbs the next ones.
+
+\textbf{Textbook:} Goldsmith, Sec.~6.5.
+
+By the end of this section, the student will be able to:
+\begin{itemize}
+    \item explain the error floor caused by inter-symbol interference (ISI); and
+    \item find the largest symbol rate for a given delay spread.
+\end{itemize}
+
+\subsection*{ISI as Self-Noise}
+\label{subsec:5.5.1}
+
+The interference grows with the transmit power, just like the useful signal, so their ratio stays fixed. The result is again an error floor. For binary and quaternary modulation with \(\sigma_{T} \ll T_s\), simulations show
+\[
+\bar P_{b,\mathrm{floor}} \approx \left(\frac{\sigma_{T}}{T_s}\right)^{\!2},
+\]
+as an order of magnitude; the exact value depends on the pulse and the delay profile.
+
+There are three remedies: equalisation (Chapter~10), multicarrier modulation (Chapter~11) and spread spectrum (Chapter~12).
+
+\begin{examplebox}{Example 1 (Rate Limit Without Equalisation)}
+A channel has \(\sigma_T = 2\) \(\mu\)s and the floor must be at most \(10^{-3}\).
+
+\medskip
+\(T_s \ge \sigma_T/\sqrt{10^{-3}} = 63\) \(\mu\)s, so \(R_s \le 15.8\) ksymbol/s.
+
+Sending much faster requires one of the three remedies.
+\end{examplebox}
